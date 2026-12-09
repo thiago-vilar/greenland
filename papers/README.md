@@ -6,7 +6,7 @@ Documentos e conjuntos de dados citados neste estudo. Os artigos não são distr
 
 | Referência | Link de acesso | Acesso | Uso no estudo |
 |---|---|---|---|
-| Spindler, M. (ed.) (1989). *Die Expedition ARKTIS V/1a, 1b und 2 mit FS "Polarstern" 1988.* Berichte zur Polarforschung 59, 197 pp. | https://doi.org/10.2312/BzP_0059_1989 | aberto | Relatório oficial da expedição. A seção 3.3.5.3 descreve os experimentos de produção de ovos de *C. finmarchicus* em 48 estações de 4 transectos, correspondentes ao conteúdo de `ARKV.csv`. A posição da estação 105 foi obtida do Anexo A.2 (p. 185). |
+| Spindler, M. (ed.) (1989). *Die Expedition ARKTIS V/1a, 1b und 2 mit FS "Polarstern" 1988.* Berichte zur Polarforschung 59, 197 pp. | https://doi.org/10.2312/BzP_0059_1989 | aberto | Relatório oficial da expedição. A seção 3.3.5.3 descreve os experimentos de produção de ovos de *C. finmarchicus* em 48 estações de 4 transectos, correspondentes ao conteúdo de `ARKV.csv`. O Anexo A.2 (p. 185) registra as posições de início e fim da estação 105, usadas para conferir a posição do PANGAEA. |
 | Hirche, H.-J., Baumann, M.E.M., Kattner, G. & Gradinger, R. (1991). Plankton distribution and the impact of copepod grazing on primary production in Fram Strait, Greenland Sea. *Journal of Marine Systems* 2, 477–494. | https://doi.org/10.1016/0924-7963(91)90048-Y | restrito | Analisa o transecto T4 (estações 96–114, 79 °N, 26–30 jun 1988) e identifica limitação por alimento. Também fornece o critério de Água Polar (T < 0 °C, S < 34,4) e o traçado esquemático das correntes (Figuras 1 e 7). Fundamenta H1 e H2. |
 | Hirche, H.-J. (1990). Egg production of *Calanus finmarchicus* at low temperature. *Marine Biology* 106, 53–58. | https://doi.org/10.1007/BF02114674 | restrito | Fêmeas coletadas na ARK V/2 (11 jun 1988) produziram ovos a 0 °C com alimento abundante. Fundamenta H3. |
 | Hirche, H.-J. & Bohrer, R.N. (1987). Reproduction of the Arctic copepod *Calanus glacialis* in Fram Strait. *Marine Biology* 94, 11–17. | https://doi.org/10.1007/BF00392894 | restrito | Descreve o método de incubação de fêmeas e a dependência da produção de ovos em relação ao alimento. Fundamenta H1. |
@@ -26,6 +26,13 @@ Documentos e conjuntos de dados citados neste estudo. Os artigos não são distr
 |---|---|---|---|
 | Fahrbach, E. (2010). Physical oceanography during POLARSTERN cruise ARK-V/2. PANGAEA. | https://doi.org/10.1594/PANGAEA.742613 | CC-BY 3.0 | Posição, data e profundidade de 47 das 48 estações; perfis de temperatura e salinidade (Figura 7). Arquivo: `data/raw/pangaea/Fahrbach_2010_ARK-V2_CTD_stations_PANGAEA-742613.tab`. |
 | Miller, H. (2015). Station list and links to master tracks of POLARSTERN cruise ARK-V/2. PANGAEA. | https://doi.org/10.1594/PANGAEA.855904 | CC-BY 3.0 | Rota do navio (Figura 1). Arquivo: `data/raw/pangaea/Miller_2015_ARK-V2_cruise_track_PANGAEA-855904.tab`. |
+| Kattner, G., Becker, H. & Rüte, S. (2016). Inorganic nutrients measured on water bottle samples during POLARSTERN cruise ARK-V/2. PANGAEA. | https://doi.org/10.1594/PANGAEA.867129 | CC-BY 3.0 | Posição, data e profundidade das 48 estações (posiciona a estação 105 e confere as demais). Os valores de nutrientes (NO₃⁻, NO₂⁻, NH₄⁺, Si(OH)₄, PO₄³⁻) estão em espera. Arquivo: `data/raw/pangaea/Kattner_2016_ARK-V2_nutrients_PANGAEA-867129.tab`. |
+
+## Conjunto de dados complementar (não incluído; sugerido para a próxima fase)
+
+| Referência | Link de acesso | Licença | Possível uso |
+|---|---|---|---|
+| König-Langlo, G. (2005). Meteorological observations during POLARSTERN cruise ARK-V/2. PANGAEA. | https://doi.org/10.1594/PANGAEA.269593 | CC-BY 3.0 | vento e condições meteorológicas, para avaliar a mistura da coluna d'água |
 
 ## Camadas cartográficas (incluídas em `data/raw/basemap/`)
 

@@ -68,7 +68,8 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 | Bloco | Observe |
 |---|---|
 | 1. Cabeçalho do PANGAEA | Abra o arquivo `.tab` no painel *Files* (botão *View File*) e localize uma linha como `PS13/039-1 * LATITUDE: 71.658330 …`. O script extrai esses valores com uma "expressão regular" (um molde de texto). Console: `72` estações de CTD. |
-| 2. Estação 105 | Ela não está no PANGAEA. Abra `data/raw/cruise_report/station105_Spindler1989_annexA2.csv`: a posição foi copiada do relatório do navio (Spindler 1989, Anexo A.2, p. 185; link em `papers/README.md`). |
+| 2. Conferência cruzada | O mesmo cabeçalho é lido em dois arquivos do PANGAEA: CTD e nutrientes. Console: `idênticas em posição, data e profundidade: 47`. Se alguma estação divergisse, o `stopifnot()` interromperia o script. |
+| 3. Estação 105 | Ela não tem CTD; a posição vem do arquivo de nutrientes. Console: a distância até a posição de início anotada no relatório (`data/raw/cruise_report/`), cerca de 1,8 km, porque o PANGAEA registra o fim da estação. |
 | 3. Juntar | `merge()` une as duas tabelas pela coluna `station`. Console: `48 de 48`. |
 | 4. Distância | Para cada transecto, calcula os km até a estação mais a oeste. No Environment, abra `arkv_geo` e ordene por `dist_km`. |
 | 5. Rota do navio | Cria `cruise_track.csv` (3669 posições). |
@@ -156,7 +157,19 @@ Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
 
 ---
 
-## Passo 10 · Das figuras às hipóteses
+## Passo 10 · Qual camada de água a temperatura média representa?
+
+**Script:** `analysis/10_check_temperature_layer.R`
+
+O `ARKV.csv` não diz sobre qual camada `temp_mean` foi calculada. O script calcula a temperatura média do CTD em várias camadas e compara cada uma com `temp_mean`.
+
+**Observe:** no Console, a tabela com uma linha por camada. A menor `mean_abs_diff_C` indica a camada mais provável.
+**Verifique:** qual camada vence? Ela coincide com a profundidade em que as fêmeas foram coletadas (80 m)?
+**Commit:** `Passo 10: verificação da camada de temperatura`
+
+---
+
+## Passo 11 · Das figuras às hipóteses
 
 Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypotheses.md` e compare com as respostas do seu diário. Para cada hipótese, anote:
 
@@ -164,7 +177,7 @@ Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypothes
 2. qual referência de `papers/README.md` sustenta a hipótese;
 3. qual seria a hipótese nula.
 
-**Commit:** `Passo 10: hipóteses revisadas`
+**Commit:** `Passo 11: hipóteses revisadas`
 
 ---
 

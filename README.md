@@ -88,7 +88,7 @@ O grupo de zooplâncton da etapa (H.-J. Hirche, K. Knickmeier, N. Mumm e S. Nehr
 A origem e a localização dos dados se apoiam em três fontes independentes e verificáveis, que concordam entre si:
 
 1. **Relatório oficial da expedição**, publicado na série institucional *Berichte zur Polarforschung* do AWI (Spindler 1989). Descreve o número de estações e de transectos e o método de medição.
-2. **Banco de dados PANGAEA** (Fahrbach 2010; Miller 2015), repositório de dados ambientais com DOI, mantido pelo AWI e pelo MARUM. Os números de estação do `ARKV.csv` coincidem com a numeração oficial do navio, e as posições e datas registradas ali reproduzem a cronologia acima.
+2. **Banco de dados PANGAEA** (Fahrbach 2010; Kattner et al. 2016; Miller 2015), repositório de dados ambientais com DOI, mantido pelo AWI e pelo MARUM. Os números de estação do `ARKV.csv` coincidem com a numeração oficial do navio, e as posições e datas registradas ali reproduzem a cronologia acima. Dois conjuntos independentes (perfis CTD e amostras de nutrientes) registram posição, data e profundidade idênticas para as 47 estações que têm em comum.
 3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 26–30 de junho de 1988) foram analisados por Hirche et al. (1991), com datas e estações compatíveis com as deste conjunto de dados.
 
 ## 4. Dados
@@ -111,8 +111,10 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | Dados biológicos | `data/raw/ARKV.csv` | 48 estações, 4 transectos, sem coordenadas geográficas |
 | Posições e perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | posição, data e profundidade de 47 estações; perfis de temperatura e salinidade |
 | Rota do navio | `data/raw/pangaea/Miller_2015_…` | posições a cada 10 minutos |
-| Estação 105 | `data/raw/cruise_report/…` | posição transcrita do Anexo A.2 de Spindler (1989), p. 185 (estação sem perfil CTD) |
+| Posições complementares (nutrientes) | `data/raw/pangaea/Kattner_2016_…` | posição, data e profundidade das 48 estações, inclusive a 105 (sem CTD); usadas para posicionar a estação 105 e conferir as demais. Os valores de nutrientes estão **em espera** e não são analisados |
+| Conferência da estação 105 | `data/raw/cruise_report/…` | posição de início da estação, transcrita do Anexo A.2 de Spindler (1989), p. 185, usada para conferir a posição registrada no PANGAEA |
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
+| Planilhas complementares | `data/raw/camaroes.csv`, `d3.csv`, `larvas.csv` | fornecidas junto com `ARKV.csv` no conjunto de dados original; não são utilizadas nesta fase do estudo (ver [`data/raw/README.md`](data/raw/README.md)) |
 
 As referências completas, com links de acesso e licenças, estão em [`papers/README.md`](papers/README.md). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
 
@@ -131,7 +133,7 @@ Em todos os transectos, o navio trabalhou de leste (mar aberto) para oeste (plat
 
 ## 6. Métodos
 
-O processamento é feito em nove scripts de R, executados em sequência:
+O processamento é feito em dez scripts de R, executados em sequência:
 
 | Passo | Script | Procedimento | Produto |
 |---|---|---|---|
@@ -144,6 +146,7 @@ O processamento é feito em nove scripts de R, executados em sequência:
 | 7 | `07_fig5_distributions.R` | distribuições por transecto | Figura 5 |
 | 8 | `08_fig6_relationships.R` | relações entre as variáveis | Figura 6 |
 | 9 | `09_fig7_ts_sections.R` | cortes de temperatura e salinidade (interpolação linear dos perfis CTD) | Figura 7 |
+| 10 | `10_check_temperature_layer.R` | comparação de `temp_mean` com a temperatura média do CTD em camadas de 0–20 m a 0–500 m, para identificar a camada de referência | Tabela 3 |
 
 Todos os mapas usam a projeção Lambert Azimutal Equivalente centrada em 76 °N, 4 °W. A descrição completa de cada procedimento (parâmetros, escalas, critérios) está em [`docs/methods.md`](docs/methods.md).
 
@@ -196,11 +199,16 @@ A descrição de cada figura está em [`docs/figures.md`](docs/figures.md).
 
 ## 8. Limitações
 
-- **Profundidades não informadas.** O arquivo de dados não informa a profundidade de integração da clorofila nem a camada sobre a qual a temperatura média foi calculada.
-- **Fundo marinho esquemático.** O perfil do fundo na Figura 2 liga as profundidades medidas em cada estação.
-- **Local e data confundidos.** Os transectos foram amostrados em datas diferentes; as diferenças entre eles refletem, ao mesmo tempo, a localização e o avanço da estação do ano.
-- **Estação 105.** Não tem perfil CTD: sua posição vem do relatório da expedição, e os cortes da Figura 7 são interpolados nesse ponto.
-- **Tamanho amostral.** 48 estações, com 8 a 19 por transecto.
+Esta seção indica o que os dados não permitem afirmar com segurança, e o que foi feito para reduzir cada limitação.
+
+| Limitação | O que significa | Consequência | Situação |
+|---|---|---|---|
+| **Camada da temperatura média** | O `ARKV.csv` não informa sobre qual camada `temp_mean` foi calculada. | Sem essa informação, não se sabe a qual massa d'água a temperatura corresponde. | **Reduzida.** A comparação com os perfis CTD (script 10, Tabela 3) mostra que `temp_mean` coincide melhor com a média de 0–80 m (diferença absoluta média de 0,24 °C), camada em que as fêmeas foram coletadas. A concordância não é exata, o que indica pequenas diferenças de cálculo ou de horário entre as medições. |
+| **Profundidade de integração da clorofila** | O arquivo não informa até que profundidade a clorofila foi somada. | Valores integrados em camadas diferentes não seriam comparáveis entre si. | **Em aberto.** Hirche et al. (1991) trabalham com os 100 m superiores, o que torna provável a integração em 0–100 m, mas isso não está declarado para a ARK V/2. Não foram encontrados perfis de clorofila desta etapa no PANGAEA. |
+| **Fundo marinho esquemático** | O perfil do fundo na Figura 2 liga, por retas, as profundidades medidas em cada estação. | Relevos entre estações (cânions, elevações) não aparecem. | **Em aberto.** Pode ser reduzida com uma grade batimétrica completa ao longo dos transectos (ver seção 10.2). |
+| **Local e data confundidos** | Cada transecto foi amostrado em lugar e semana diferentes (9 a 29 de junho). | Diferenças entre transectos misturam o efeito da região com o do avanço da estação do ano. | **Inerente ao delineamento.** Não pode ser eliminada; deve ser considerada na interpretação de qualquer efeito de transecto. |
+| **Estação 105** | É a única estação sem perfil CTD. | Na Figura 7, temperatura e salinidade nesse ponto são interpoladas entre as estações 104 e 106. | **Reduzida.** A posição, a data e a profundidade vêm do PANGAEA (registro de coleta de nutrientes, Kattner et al. 2016), como as demais estações, e concordam com o relatório da expedição. Só os dados de CTD continuam ausentes. |
+| **Tamanho amostral** | 48 estações, com 8 a 19 por transecto; estações vizinhas são semelhantes. | Baixo poder para detectar efeitos fracos; estimativas menos precisas nos transectos com poucas estações. | **Inerente aos dados.** Deve orientar a escolha de modelos simples na fase inferencial. |
 
 ## 9. Reprodutibilidade
 
@@ -220,13 +228,13 @@ Para executar e compreender cada etapa separadamente, siga o roteiro [`docs/tuto
 greenland/
 ├── README.md
 ├── R/setup.R                       configurações comuns (pacotes, projeção, cores, estilo)
-├── analysis/                       scripts 01 a 09 e run_all.R
+├── analysis/                       scripts 01 a 10 e run_all.R
 ├── data/
-│   ├── raw/                        dados originais (não editados)
+│   ├── raw/                        dados originais (não editados), incluindo as 4 planilhas fornecidas
 │   └── processed/                  tabelas geradas pelos scripts
 ├── output/
 │   ├── figures/                    Figuras 1 a 7 (PNG, 300 dpi)
-│   └── tables/                     dicionário de dados e resumo por transecto
+│   └── tables/                     Tabelas 1 a 3
 ├── docs/
 │   ├── methods.md                  descrição científica dos procedimentos
 │   ├── figures.md                  descrição das figuras
@@ -256,13 +264,24 @@ As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da próp
 - **Comparações múltiplas.** Com quatro hipóteses e possíveis comparações entre transectos, a taxa de erro tipo I global deve ser controlada.
 - **Variável derivada.** Os perfis CTD permitem classificar cada estação pela massa d'água da camada superficial (Polar ou Atlântica). Essa classificação pode substituir a temperatura média ou complementá-la no teste de H3.
 
+### 10.2 Dados complementares que podem reduzir as limitações
+
+| Necessidade | Fonte possível | O que resolveria |
+|---|---|---|
+| Batimetria contínua ao longo dos transectos | grade ETOPO 2022 completa (NOAA), obtida no R, por exemplo com o pacote `marmap` | fundo marinho real entre estações (Figura 2) |
+| Profundidade de integração da clorofila | relatório de dados biológicos da ARK V/2 ou contato com o AWI | confirmar a camada (provavelmente 0–100 m) |
+| Nutrientes inorgânicos das mesmas estações | já arquivado em `data/raw/pangaea/` (Kattner et al. 2016), em espera | explicar diferenças de clorofila (nutrientes limitam o fitoplâncton), se essa análise for incluída |
+| Vento e condições meteorológicas | König-Langlo (2005), PANGAEA, https://doi.org/10.1594/PANGAEA.269593 | avaliar a mistura da coluna d'água pelo vento |
+
 ## 11. Referências
 
 - Fahrbach, E. (2010). Physical oceanography during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.742613
 - Hirche, H.-J. (1990). Egg production of *Calanus finmarchicus* at low temperature. *Marine Biology* 106, 53–58. https://doi.org/10.1007/BF02114674
 - Hirche, H.-J. & Bohrer, R.N. (1987). Reproduction of the Arctic copepod *Calanus glacialis* in Fram Strait. *Marine Biology* 94, 11–17. https://doi.org/10.1007/BF00392894
 - Hirche, H.-J., Baumann, M.E.M., Kattner, G. & Gradinger, R. (1991). Plankton distribution and the impact of copepod grazing on primary production in Fram Strait, Greenland Sea. *Journal of Marine Systems* 2, 477–494. https://doi.org/10.1016/0924-7963(91)90048-Y
+- Kattner, G., Becker, H. & Rüte, S. (2016). Inorganic nutrients measured on water bottle samples during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.867129
 - Knust, R. (2017). Polar Research and Supply Vessel POLARSTERN operated by the Alfred-Wegener-Institute. *Journal of Large-Scale Research Facilities* 3, A119. https://doi.org/10.17815/jlsrf-3-163
+- König-Langlo, G. (2005). Meteorological observations during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.269593
 - Miller, H. (2015). Station list and links to master tracks of POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.855904
 - NOAA National Centers for Environmental Information (2022). ETOPO 2022 15 Arc-Second Global Relief Model. https://doi.org/10.25921/fd45-gt74
 - Spindler, M. (ed.) (1989). Die Expedition ARKTIS V/1a, 1b und 2 mit FS "Polarstern" 1988. *Berichte zur Polarforschung* 59. https://doi.org/10.2312/BzP_0059_1989

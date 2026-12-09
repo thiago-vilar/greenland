@@ -31,11 +31,13 @@ Descrição científica do processamento dos dados e da construção das figuras
   - `arkv_clean.csv`;
   - o conjunto de dados de oceanografia física da ARK V/2 (Fahrbach 2010, PANGAEA 742613);
   - a rota do navio (Miller 2015, PANGAEA 855904);
-  - a posição da estação 105, transcrita do relatório da expedição (Spindler 1989, Anexo A.2, p. 185).
+  - o registro de coleta de nutrientes da ARK V/2 (Kattner et al. 2016, PANGAEA 867129), do qual são usados apenas os metadados de posição, data e profundidade; os valores de nutrientes não são analisados nesta fase;
+  - a posição de início da estação 105, transcrita do relatório da expedição (Spindler 1989, Anexo A.2, p. 185), usada só como conferência.
 - **Procedimentos:**
   - Os números de estação do arquivo de dados (39–114) correspondem à numeração do navio (PS13/039–PS13/114).
   - Do cabeçalho do arquivo PANGAEA são extraídos, por expressão regular, o rótulo do evento, a latitude, a longitude, a data/hora (UTC) e a elevação (profundidade local) de cada estação de CTD (72 eventos).
-  - As posições são associadas aos dados biológicos pelo número da estação (*join*). 47 estações são localizadas pelo PANGAEA; a estação 105, sem perfil de CTD, pela posição de início registrada no relatório.
+  - Os mesmos campos são extraídos do arquivo de nutrientes (48 estações do estudo). Para as 47 estações presentes nos dois arquivos, exige-se que posição, data/hora e profundidade sejam idênticas; o script é interrompido se houver qualquer divergência.
+  - As posições são associadas aos dados biológicos pelo número da estação (*join*): 47 estações pelo arquivo de CTD e a estação 105, sem perfil de CTD, pelo arquivo de nutrientes. A posição registrada no PANGAEA para a estação 105 (78,963 °N; 0,295 °E) corresponde à posição de fim da estação no relatório; a distância até a posição de início é calculada e informada.
   - Para cada estação, calcula-se a distância geodésica (WGS84) até a estação mais ocidental do mesmo transecto. Essa distância é a coordenada horizontal comum das Figuras 2, 4 e 7.
   - A rota do navio (posições a cada 10 min, de 8 de junho a 5 de julho de 1988) é convertida em tabela.
 - **Produtos:** `data/processed/arkv_with_coordinates.csv` e `data/processed/cruise_track.csv`.
@@ -89,11 +91,18 @@ Descrição científica do processamento dos dados e da construção das figuras
 - **Massas d'água:** são identificadas pela isoterma de 0 °C e pela isoalina de 34,4. A Água Polar é definida por T < 0 °C e S < 34,4 (Hirche et al. 1991).
 - **Produto auxiliar:** `data/processed/ctd_profiles_study_stations.csv`.
 
+## 10. Verificação da camada de `temp_mean` (`10_check_temperature_layer.R`)
+
+- **Objetivo:** identificar a camada da coluna d'água a que se refere a temperatura média do arquivo de dados, que não é informada.
+- **Procedimento:** para cada estação com perfil CTD (n = 47), calcula-se a temperatura média entre a superfície e profundidades crescentes (20, 30, 50, 80, 100, 150, 200, 300 e 500 m) e compara-se com `temp_mean` pela diferença absoluta (média, mediana e fração de estações com diferença ≤ 0,1 °C).
+- **Natureza:** comparação descritiva; nenhum teste é aplicado.
+- **Produto:** `output/tables/table3_temperature_layer_check.csv`. A menor diferença média ocorre para 0–80 m (0,24 °C), seguida de 0–100 m (0,25 °C). Isso é compatível com a coleta das fêmeas nos 80 m superiores (Spindler 1989).
+
 ---
 
 ## Reprodutibilidade
 
-- **Execução:** `analysis/run_all.R` executa os passos 1 a 9 em sequência, a partir apenas dos arquivos em `data/raw/`.
+- **Execução:** `analysis/run_all.R` executa os passos 1 a 10 em sequência, a partir apenas dos arquivos em `data/raw/`.
 - **Dados de entrada:** nenhum dado de entrada é alterado; todos os produtos intermediários são regenerados.
 - **Rede:** nenhuma etapa requer acesso à internet.
 

@@ -84,8 +84,8 @@ save_fig <- function(fig, nome, height) {
 # Rodapé padrão com a fonte dos dados (vai em todas as figuras)
 SOURCE_NOTE <- paste(
   "Data: ARKV.csv (48 stations, 4 transects), RV Polarstern cruise ARK V/2, June 1988.",
-  "Station positions: PANGAEA (Fahrbach 2010, doi:10.1594/PANGAEA.742613) and",
-  "Spindler (1989, Annex A.2) for station 105."
+  "Station positions: PANGAEA (Fahrbach 2010, doi:10.1594/PANGAEA.742613; station 105 from",
+  "Kattner et al. 2016, doi:10.1594/PANGAEA.867129)."
 )
 
 # 5. Função para quebrar legendas longas em várias linhas ----------------------
