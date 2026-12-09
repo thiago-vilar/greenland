@@ -1,0 +1,12 @@
+# Arquivos de sessão do RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Artigos em PDF: sujeitos a direitos autorais, não são distribuídos.
+# Referências completas, com DOI, em papers/README.md.
+papers/*.pdf
+
+# Camadas cartográficas completas (não utilizadas; recortes em data/raw/basemap/)
+data/external/

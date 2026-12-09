@@ -1,0 +1,178 @@
+# Roteiro de execução no RStudio
+
+Este roteiro serve para **executar e entender** cada etapa, e não apenas gerar as figuras. Para cada script, ele indica: o objetivo, como rodar bloco a bloco, o que observar no RStudio, como conferir o resultado e o que registrar no GitHub.
+
+Tempo estimado: 2 a 3 horas para percorrer tudo com calma.
+
+---
+
+## Antes de começar
+
+### Os quatro painéis do RStudio
+
+| Painel | Posição padrão | Para que serve neste roteiro |
+|---|---|---|
+| **Source** (editor) | superior esquerdo | onde os scripts são abertos e lidos |
+| **Console** | inferior esquerdo | onde aparecem os resultados e as mensagens de cada comando |
+| **Environment** | superior direito | lista dos objetos criados (tabelas, mapas); clicar numa tabela abre a visualização |
+| **Files / Plots / Viewer** | inferior direito | navegar pelas pastas e ver as figuras |
+
+### Duas formas de executar
+
+- **Bloco a bloco (recomendada para aprender).** Selecione as linhas de um bloco com o mouse e pressione `Ctrl + Enter`. Só as linhas selecionadas rodam. Os scripts estão divididos em blocos marcados por `# BLOCO 1.`, `# BLOCO 2.` etc., ou por seções numeradas `# 1.`, `# 2.`.
+- **Script inteiro.** Botão **Source**, no canto superior direito do editor. Use depois de entender o script.
+
+### Regra de ouro
+
+Sempre abra o projeto pelo arquivo `greenland.Rproj`. Assim, o R "enxerga" a pasta do projeto, e os caminhos como `data/raw/ARKV.csv` funcionam. O nome *greenland* deve aparecer no canto superior direito do RStudio.
+
+### Diário de bordo
+
+Crie o arquivo `docs/diario.md`. Ao final de cada passo, escreva de 3 a 5 linhas com as suas palavras, seguindo o modelo:
+
+```markdown
+## Passo N – título (data)
+- O que foi feito:
+- O que observei:
+- Dúvida ou decisão tomada:
+```
+
+Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os arquivos novos ou alterados e usando a mensagem sugerida. O histórico de commits passa a documentar, no GitHub, o que foi feito em cada etapa.
+
+---
+
+## Passo 1 · Importar e conferir os dados
+
+**Script:** `analysis/01_import_check.R`
+**Objetivo:** ler o arquivo bruto, dar nomes simples às colunas e verificar se os dados estão completos e coerentes.
+
+| Bloco | Execute | Observe |
+|---|---|---|
+| `source("R/setup.R")` | `Ctrl + Enter` na linha | Console: pacotes carregados (ou instalados, na primeira vez). Environment: aparecem `COL_TRANSECT`, `PROJ` e as funções `load_stations`, `save_fig` etc. |
+| 1. Ler o arquivo | linhas do bloco 1 | Console: `48 6` e a estrutura (`str`). Repare que os nomes originais têm espaços. |
+| 2. Nomes simples | bloco 2 | Clique em `arkv` no Environment: os nomes mudaram. `transect` agora é um fator (T1–T4). |
+| 3. Conferências | bloco 3 | Se nada aparecer em vermelho, todas as condições do `stopifnot()` são verdadeiras. Console: `10 11 8 19` e `6` estações com produção zero. |
+| 4–6. Salvar | blocos 4 a 6 | Painel *Files*: surgem `data/processed/arkv_clean.csv` e duas tabelas em `output/tables/`. |
+
+**Verifique:** abra `output/tables/table2_summary_by_transect.csv`. Qual transecto tem a maior mediana de clorofila?
+**Experimente:** mude uma condição do `stopifnot()` para algo falso (por exemplo, `nrow(arkv) == 50`) e rode de novo. Veja a mensagem de erro e depois desfaça a mudança.
+**Commit:** `Passo 1: importação e controle de qualidade do ARKV.csv`
+
+---
+
+## Passo 2 · Encontrar a posição de cada estação
+
+**Script:** `analysis/02_station_coordinates.R`
+**Objetivo:** associar cada estação à sua latitude e longitude reais, usando o número da estação.
+
+| Bloco | Observe |
+|---|---|
+| 1. Cabeçalho do PANGAEA | Abra o arquivo `.tab` no painel *Files* (botão *View File*) e localize uma linha como `PS13/039-1 * LATITUDE: 71.658330 …`. O script extrai esses valores com uma "expressão regular" (um molde de texto). Console: `72` estações de CTD. |
+| 2. Estação 105 | Ela não está no PANGAEA. Abra `data/raw/cruise_report/station105_Spindler1989_annexA2.csv`: a posição foi copiada do relatório do navio (Spindler 1989, Anexo A.2, p. 185; link em `papers/README.md`). |
+| 3. Juntar | `merge()` une as duas tabelas pela coluna `station`. Console: `48 de 48`. |
+| 4. Distância | Para cada transecto, calcula os km até a estação mais a oeste. No Environment, abra `arkv_geo` e ordene por `dist_km`. |
+| 5. Rota do navio | Cria `cruise_track.csv` (3669 posições). |
+
+**Verifique:** em `arkv_geo`, qual a latitude das estações do T4? Por que o T4 é chamado de transecto do Estreito de Fram?
+**Commit:** `Passo 2: coordenadas das 48 estações (PANGAEA + relatório)`
+
+---
+
+## Passo 3 · Figura 1, área de estudo
+
+**Script:** `analysis/03_fig1_study_area_map.R`
+
+Um mapa em `ggplot2` é construído em **camadas**, somadas com `+`, de baixo para cima: batimetria → continentes → geleiras → rota → correntes → estações → rótulos.
+
+**Para entender as camadas:** rode os blocos 1 e 2. Depois, no Console, rode só o início do mapa e vá acrescentando uma camada de cada vez:
+
+```r
+ggplot() + geom_sf(data = base$bathy, aes(fill = depth_class), colour = NA) +
+  coord_sf(crs = PROJ, xlim = LIM_STUDY$x, ylim = LIM_STUDY$y)
+```
+
+Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, depois `+ geom_sf(data = est_sf)`.
+
+**Rode o script inteiro** (Source) e abra `output/figures/fig1_study_area_map.png`.
+**Experimente:** troque `COL_TRANSECT` em `R/setup.R` por outras cores e rode de novo. Desfaça depois.
+**Commit:** `Passo 3: Figura 1 – mapa da área de estudo`
+
+---
+
+## Passo 4 · Figura 2, desenho esquemático dos transectos
+
+**Script:** `analysis/04_fig2_transect_schematic.R`
+
+| Bloco | Ideia |
+|---|---|
+| 1 | Monta o título de cada painel com latitude, datas e n. |
+| 2 | Cria o "fundo do mar": um polígono que liga as profundidades medidas em cada estação. |
+| 3 | Cria a faixa de gelo: um retângulo por estação, colorido pela fração de gelo. |
+| 4 | Desenha. `facet_wrap(~ painel, ncol = 1)` gera um painel por transecto, todos com a mesma escala horizontal. |
+
+**Verifique:** qual transecto é o mais longo? Em qual deles a plataforma continental (fundo raso) aparece com mais clareza?
+**Commit:** `Passo 4: Figura 2 – perfis esquemáticos dos transectos`
+
+---
+
+## Passo 5 · Figura 3, mapas das variáveis
+
+**Script:** `analysis/05_fig3_variable_maps.R`
+
+O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variável. O bloco 3 chama a função quatro vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
+
+**Experimente:** rode só `pa` no Console para ver um painel isolado. Depois troque `trans = "sqrt"` por nada (apague o argumento) e compare.
+**Commit:** `Passo 5: Figura 3 – mapas das variáveis`
+
+---
+
+## Passos 6 a 8 · Figuras 4, 5 e 6
+
+| Passo | Script | Pergunta a responder olhando a figura |
+|---|---|---|
+| 6 | `06_fig4_along_transects.R` | Do lado do gelo (0 km) para o mar aberto, o que acontece com a clorofila e com os ovos? |
+| 7 | `07_fig5_distributions.R` | Que transecto se destaca em clorofila? E em temperatura? |
+| 8 | `08_fig6_relationships.R` | Os ovos acompanham melhor a clorofila, o gelo ou a temperatura? T1 segue o mesmo padrão dos outros? |
+
+Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
+**Commits:** `Passo 6: Figura 4`, `Passo 7: Figura 5`, `Passo 8: Figura 6`
+
+---
+
+## Passo 9 · Figura 7, cortes de temperatura e salinidade
+
+**Script:** `analysis/09_fig7_ts_sections.R`
+
+| Bloco | Observe |
+|---|---|
+| 1. Ler os perfis | Console: cerca de 24 700 medições. No Environment, abra `ctd`: cada linha é uma profundidade de uma estação. |
+| 2. Filtrar | Console: `47 de 48` e `Sem CTD: 105`. |
+| 3. Interpolar | Rode a função `interpola_transecto()` e depois `g_temp <- grade("temp")`. Abra `g_temp`: é uma grade regular (distância × profundidade). Para ver um perfil bruto, rode: `plot(temp ~ depth, data = ctd[ctd$station == 39, ], type = "l")` |
+| 4–5. Desenhar | `geom_raster` pinta a grade; `geom_contour` traça a linha de 0 °C (ou 34,4). |
+
+**Verifique:** em qual transecto a água atlântica (vermelha) chega mais perto da superfície? A água polar (azul, acima da linha preta) é mais espessa do lado da Groenlândia ou do lado do mar aberto?
+**Experimente:** mude `PROF_MAX <- 500` para `200` e rode de novo.
+**Commit:** `Passo 9: Figura 7 – cortes de temperatura e salinidade`
+
+---
+
+## Passo 10 · Das figuras às hipóteses
+
+Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypotheses.md` e compare com as respostas do seu diário. Para cada hipótese, anote:
+
+1. qual figura sustenta a hipótese;
+2. qual referência de `papers/README.md` sustenta a hipótese;
+3. qual seria a hipótese nula.
+
+**Commit:** `Passo 10: hipóteses revisadas`
+
+---
+
+## Quando algo dá errado
+
+| Mensagem | Causa provável | Solução |
+|---|---|---|
+| `cannot open file 'data/raw/ARKV.csv'` | projeto não foi aberto pelo `.Rproj` | feche e abra `greenland.Rproj` |
+| `object 'arkv' not found` | um bloco anterior não foi executado | rode o script desde o início |
+| `cannot open file 'data/processed/…'` | passo anterior não foi executado | rode os passos em ordem (ou `run_all.R`) |
+| `there is no package called …` | pacote ausente | `install.packages("nome")` no Console |
