@@ -9,7 +9,7 @@ Este repositório reúne materiais de origens diferentes, cada um com a sua lice
 | Dados do PANGAEA (`data/raw/pangaea/`) | CC-BY 3.0, dos respectivos autores (ver `data/raw/MANIFEST.csv`) |
 | Camadas cartográficas (`data/raw/basemap/`) | domínio público (ETOPO 2022, NOAA NCEI; Natural Earth), via ggOceanMapsLargeData |
 | Fotografia do navio (`docs/img/`) | CC-BY 4.0, Alfred-Wegener-Institut / Folke Mehrtens |
-| `data/raw/ARKV.csv`, `camaroes.csv`, `d3.csv`, `larvas.csv` | **direitos dos fornecedores originais**; não são relicenciados por este repositório (ver `data/raw/MANIFEST.csv`) |
+| `data/raw/ARKV.csv` | **direitos dos fornecedores originais**; não são relicenciados por este repositório (ver `data/raw/MANIFEST.csv`) |
 
 Os materiais de terceiros devem ser citados conforme indicado em `data/raw/MANIFEST.csv` e `papers/README.md`.
 

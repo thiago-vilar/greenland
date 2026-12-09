@@ -64,7 +64,6 @@ Resumo de `data/raw/MANIFEST.csv`; o manifesto completo inclui o MD5 e o tamanho
 | `pangaea/Miller_2015_…` | PANGAEA, doi:10.1594/PANGAEA.855904 | download em 2026-12-09, sem edição | CC-BY 3.0 | 02, 03 |
 | `cruise_report/station105_…` | Spindler (1989), Anexo A.2, p. 185 | **transcrição manual** em 2026-12-09 | fato extraído de documento aberto | 02 (conferência) |
 | `basemap/*.gpkg` | ggOceanMapsLargeData (`dd_bathy.rda`, `dd_glacier.rda`; MD5 registrados no script 00) | gerado por `analysis/00_prepare_basemap.R`; a reconstrução a partir da fonte reproduz a geometria de forma idêntica | domínio público | 03, 05 |
-| `camaroes.csv`, `d3.csv`, `larvas.csv` | não documentada | recebidos com `ARKV.csv` em 2026-12-08 | **a confirmar** | não usados |
 
 A linha de costa vem do pacote R `rnaturalearthdata` (Natural Earth, domínio público); a versão fica registrada em `output/session_info.txt`.
 
@@ -83,7 +82,6 @@ A linha de costa vem do pacote R `rnaturalearthdata` (Natural Earth, domínio p�
 | Pendência | Ação necessária | Responsável |
 |---|---|---|
 | Fonte primária e condições de uso de `ARKV.csv` | confirmar com o docente: quem compilou os dados, a partir de qual documento ou base, e se podem ser redistribuídos publicamente | autor do repositório |
-| Origem de `camaroes.csv`, `d3.csv`, `larvas.csv` | mesma consulta | autor do repositório |
 | Identificador permanente (DOI) | arquivar uma versão (*release*) do repositório no Zenodo | autor do repositório |
 
 ## 5. Como atualizar a cadeia

@@ -115,7 +115,6 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | Posições complementares (nutrientes) | `data/raw/pangaea/Kattner_2016_…` | posição, data e profundidade das 48 estações, inclusive a 105 (sem CTD); usadas para posicionar a estação 105 e conferir as demais. Os valores de nutrientes estão **em espera** e não são analisados |
 | Conferência da estação 105 | `data/raw/cruise_report/…` | posição de início da estação, transcrita do Anexo A.2 de Spindler (1989), p. 185, usada para conferir a posição registrada no PANGAEA |
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
-| Planilhas complementares | `data/raw/camaroes.csv`, `d3.csv`, `larvas.csv` | fornecidas junto com `ARKV.csv` no conjunto de dados original; não são utilizadas nesta fase do estudo (ver [`data/raw/README.md`](data/raw/README.md)) |
 
 Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv), com origem, DOI, licença, data de obtenção e impressão digital (MD5); ver a seção 11. As referências completas, com links de acesso e licenças, estão em [`papers/README.md`](papers/README.md). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
 
@@ -290,7 +289,7 @@ A rastreabilidade da fonte até cada resultado é garantida por três registros,
 | Dado bruto → resultado | scripts de `analysis/` e `output/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas |
 | Ambiente | `output/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
 
-**Pendência.** A fonte primária e as condições de redistribuição de `ARKV.csv` (e das três planilhas complementares) ainda precisam ser confirmadas com quem forneceu os dados. Até lá, esses arquivos não são relicenciados por este repositório.
+**Pendência.** A fonte primária e as condições de redistribuição de `ARKV.csv` ainda precisam ser confirmadas com quem forneceu os dados. Até lá, esse arquivo não é relicenciado por este repositório.
 
 **Licença.** Código sob MIT; documentação, figuras e tabelas geradas sob CC-BY 4.0; dados de terceiros sob as licenças originais. Detalhes em [`LICENSE.md`](LICENSE.md).
 
