@@ -181,6 +181,18 @@ Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypothes
 
 ---
 
+## Rastreabilidade: o que o `run_all.R` confere e registra
+
+Ao rodar `analysis/run_all.R`:
+
+1. **Antes da análise**, o Console mostra `Arquivos de entrada conferidos com data/raw/MANIFEST.csv: 11 de 11`. Cada arquivo de dados é comparado com a sua "impressão digital" (MD5) registrada no manifesto.
+2. **Depois da análise**, aparecem `output/lineage.csv` (cada figura e tabela, o script que a gerou e as entradas usadas) e `output/session_info.txt` (versões do R e dos pacotes).
+
+Abra os dois arquivos no painel *Files* e localize, em `lineage.csv`, a linha da Figura 3: quais arquivos de entrada ela usa? Confira em `data/raw/MANIFEST.csv` de onde vem cada um.
+**Commit:** `Registro de execução (linhagem e versões)`
+
+---
+
 ## Quando algo dá errado
 
 | Mensagem | Causa provável | Solução |
@@ -189,3 +201,4 @@ Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypothes
 | `object 'arkv' not found` | um bloco anterior não foi executado | rode o script desde o início |
 | `cannot open file 'data/processed/…'` | passo anterior não foi executado | rode os passos em ordem (ou `run_all.R`) |
 | `there is no package called …` | pacote ausente | `install.packages("nome")` no Console |
+| `Arquivo(s) de entrada ausente(s) ou diferente(s) do registrado` | um arquivo de `data/raw/` foi alterado, movido ou apagado | restaure o original com `git checkout -- data/raw/` ou, se a mudança for intencional, atualize `data/raw/MANIFEST.csv` |

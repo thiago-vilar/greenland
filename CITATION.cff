@@ -1,0 +1,82 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o como indicado abaixo e cite também as fontes de dados listadas em 'references'."
+title: "Produção de ovos de Calanus finmarchicus e condições ambientais no Mar da Groenlândia (junho de 1988): fase descritiva"
+type: software
+authors:
+  - family-names: Vilar
+    given-names: Thiago
+version: 0.1.0
+date-released: "2026-12-09"
+repository-code: "https://github.com/thiago-vilar/greenland"
+license: MIT
+keywords:
+  - Calanus finmarchicus
+  - egg production
+  - Greenland Sea
+  - Fram Strait
+  - sea ice
+  - Polarstern ARK V/2
+references:
+  - type: report
+    title: "Die Expedition ARKTIS V/1a, 1b und 2 mit FS Polarstern 1988"
+    authors:
+      - family-names: Spindler
+        given-names: Michael
+    year: 1989
+    collection-title: "Berichte zur Polarforschung"
+    volume: 59
+    doi: "10.2312/BzP_0059_1989"
+  - type: dataset
+    title: "Physical oceanography during POLARSTERN cruise ARK-V/2"
+    authors:
+      - family-names: Fahrbach
+        given-names: Eberhard
+    year: 2010
+    publisher:
+      name: PANGAEA
+    doi: "10.1594/PANGAEA.742613"
+  - type: dataset
+    title: "Station list and links to master tracks in different resolutions of POLARSTERN cruise ARK-V/2"
+    authors:
+      - family-names: Miller
+        given-names: Heinrich
+    year: 2015
+    publisher:
+      name: PANGAEA
+    doi: "10.1594/PANGAEA.855904"
+  - type: dataset
+    title: "Inorganic nutrients measured on water bottle samples during POLARSTERN cruise ARK-V/2"
+    authors:
+      - family-names: Kattner
+        given-names: Gerhard
+      - family-names: Becker
+        given-names: Holger
+      - family-names: Rüte
+        given-names: S.
+    year: 2016
+    publisher:
+      name: PANGAEA
+    doi: "10.1594/PANGAEA.867129"
+  - type: article
+    title: "Plankton distribution and the impact of copepod grazing on primary production in Fram Strait, Greenland Sea"
+    authors:
+      - family-names: Hirche
+        given-names: H.-J.
+      - family-names: Baumann
+        given-names: M. E. M.
+      - family-names: Kattner
+        given-names: G.
+      - family-names: Gradinger
+        given-names: R.
+    year: 1991
+    journal: "Journal of Marine Systems"
+    volume: 2
+    start: 477
+    end: 494
+    doi: "10.1016/0924-7963(91)90048-Y"
+  - type: dataset
+    title: "ETOPO 2022 15 Arc-Second Global Relief Model"
+    authors:
+      - name: "NOAA National Centers for Environmental Information"
+    year: 2022
+    doi: "10.25921/fd45-gt74"

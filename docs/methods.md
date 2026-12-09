@@ -12,6 +12,12 @@ Descrição científica do processamento dos dados e da construção das figuras
 - **Identidade visual.** Os transectos são identificados por cores da paleta Okabe-Ito, distinguível por pessoas com deficiência de visão de cores. As figuras são exportadas com 18,3 cm de largura (página inteira), em PNG a 300 dpi.
 - **Camadas cartográficas.** Batimetria do ETOPO 2022 (NOAA NCEI 2022), vetorizada em classes de profundidade (ggOceanMapsLargeData), e geleiras do Natural Earth 1:10m. As duas camadas foram recortadas para 34 °W–24 °E, 67–83 °N e simplificadas com tolerância de 800 m (algoritmo de Douglas-Peucker, `sf::st_simplify`). A linha de costa é a do Natural Earth 1:50m.
 
+## 0. Preparo do mapa-base (`00_prepare_basemap.R`, fora da execução normal)
+
+- **Fonte:** `dd_bathy.rda` (ETOPO 2022 vetorizado em classes de profundidade) e `dd_glacier.rda` (Natural Earth 1:10m), do repositório de dados ggOceanMapsLargeData (M. Vihtakari), obtidos em 2026-12-08. Os MD5 dos arquivos de origem estão registrados no script, que avisa se a fonte mudar.
+- **Procedimento:** recorte a 34 °W–24 °E, 67–83 °N; projeção LAEA do projeto; união dos polígonos por classe de profundidade; simplificação Douglas-Peucker com tolerância de 800 m.
+- **Verificação:** por padrão, o script reconstrói as camadas numa pasta separada e compara a geometria (WKB) com as de `data/raw/basemap/`. A reconstrução de 2026-12-09 resultou idêntica.
+
 ## 1. Importação e controle de qualidade (`01_import_check.R`)
 
 - **Entrada:** `data/raw/ARKV.csv` (48 linhas × 6 colunas).
@@ -99,6 +105,13 @@ Descrição científica do processamento dos dados e da construção das figuras
 - **Produto:** `output/tables/table3_temperature_layer_check.csv`. A menor diferença média ocorre para 0–80 m (0,24 °C), seguida de 0–100 m (0,25 °C). Isso é compatível com a coleta das fêmeas nos 80 m superiores (Spindler 1989).
 
 ---
+
+## Rastreabilidade
+
+- **Conferência das entradas:** `run_all.R` chama `verify_inputs()` (`R/provenance.R`), que compara o MD5 de cada arquivo de `data/raw/` com `data/raw/MANIFEST.csv` e interrompe a execução em caso de diferença ou ausência.
+- **Registro da linhagem:** ao final, `record_run()` grava `output/lineage.csv` (produto, script, entradas e MD5 de cada produto) e `output/session_info.txt` (versões do R, dos pacotes e de GEOS/GDAL/PROJ).
+- **Integridade no Git:** `.gitattributes` desativa a conversão de fim de linha em `data/raw/`, preservando os MD5 em qualquer clone.
+- A cadeia completa está descrita em `docs/data_provenance.md`.
 
 ## Reprodutibilidade
 

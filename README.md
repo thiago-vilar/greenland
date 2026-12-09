@@ -18,7 +18,8 @@ Este repositório reúne os dados, os scripts em R, as figuras e a documentaçã
 8. [Limitações](#8-limitações)
 9. [Reprodutibilidade](#9-reprodutibilidade)
 10. [Próxima etapa: hipóteses para a fase inferencial](#10-próxima-etapa-hipóteses-para-a-fase-inferencial)
-11. [Referências](#11-referências)
+11. [Proveniência, licença e citação](#11-proveniência-licença-e-citação)
+12. [Referências](#12-referências)
 
 ---
 
@@ -116,7 +117,7 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
 | Planilhas complementares | `data/raw/camaroes.csv`, `d3.csv`, `larvas.csv` | fornecidas junto com `ARKV.csv` no conjunto de dados original; não são utilizadas nesta fase do estudo (ver [`data/raw/README.md`](data/raw/README.md)) |
 
-As referências completas, com links de acesso e licenças, estão em [`papers/README.md`](papers/README.md). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
+Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv), com origem, DOI, licença, data de obtenção e impressão digital (MD5); ver a seção 11. As referências completas, com links de acesso e licenças, estão em [`papers/README.md`](papers/README.md). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
 
 ## 5. Área de estudo
 
@@ -133,7 +134,7 @@ Em todos os transectos, o navio trabalhou de leste (mar aberto) para oeste (plat
 
 ## 6. Métodos
 
-O processamento é feito em dez scripts de R, executados em sequência:
+O processamento é feito em dez scripts de R, executados em sequência por `analysis/run_all.R`, que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
 
 | Passo | Script | Procedimento | Produto |
 |---|---|---|---|
@@ -218,7 +219,7 @@ Requisitos: R ≥ 4.3 e RStudio. Os pacotes necessários são instalados automat
 
 1. Clone o repositório: `git clone https://github.com/thiago-vilar/greenland.git`
 2. Abra `greenland.Rproj` no RStudio.
-3. Execute `analysis/run_all.R` (botão **Source**). Todas as tabelas e as sete figuras são geradas em menos de um minuto, a partir apenas dos arquivos de `data/raw/`, sem acesso à internet.
+3. Execute `analysis/run_all.R` (botão **Source**). O script confere os dados de entrada contra `data/raw/MANIFEST.csv`, gera todas as tabelas e as sete figuras em menos de um minuto, a partir apenas dos arquivos de `data/raw/` e sem acesso à internet, e registra a execução em `output/lineage.csv` e `output/session_info.txt`.
 
 Para executar e compreender cada etapa separadamente, siga o roteiro [`docs/tutorial_rstudio.md`](docs/tutorial_rstudio.md).
 
@@ -227,16 +228,22 @@ Para executar e compreender cada etapa separadamente, siga o roteiro [`docs/tuto
 ```
 greenland/
 ├── README.md
+├── LICENSE.md                      licenças (código, documentação, dados de terceiros)
+├── CITATION.cff                    como citar este repositório e as fontes de dados
 ├── R/setup.R                       configurações comuns (pacotes, projeção, cores, estilo)
-├── analysis/                       scripts 01 a 10 e run_all.R
+├── R/provenance.R                  conferência das entradas e registro da linhagem
+├── analysis/                       scripts 00 a 10 e run_all.R
 ├── data/
-│   ├── raw/                        dados originais (não editados), incluindo as 4 planilhas fornecidas
+│   ├── raw/                        dados originais (não editados) e MANIFEST.csv
 │   └── processed/                  tabelas geradas pelos scripts
 ├── output/
 │   ├── figures/                    Figuras 1 a 7 (PNG, 300 dpi)
-│   └── tables/                     Tabelas 1 a 3
+│   ├── tables/                     Tabelas 1 a 3
+│   ├── lineage.csv                 produto → script → entradas, com MD5
+│   └── session_info.txt            versões do R e dos pacotes da última execução
 ├── docs/
 │   ├── methods.md                  descrição científica dos procedimentos
+│   ├── data_provenance.md          cadeia completa: fonte → dado bruto → produto
 │   ├── figures.md                  descrição das figuras
 │   ├── hypotheses.md               desenvolvimento das hipóteses
 │   ├── tutorial_rstudio.md         roteiro de execução passo a passo
@@ -273,7 +280,23 @@ As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da próp
 | Nutrientes inorgânicos das mesmas estações | já arquivado em `data/raw/pangaea/` (Kattner et al. 2016), em espera | explicar diferenças de clorofila (nutrientes limitam o fitoplâncton), se essa análise for incluída |
 | Vento e condições meteorológicas | König-Langlo (2005), PANGAEA, https://doi.org/10.1594/PANGAEA.269593 | avaliar a mistura da coluna d'água pelo vento |
 
-## 11. Referências
+## 11. Proveniência, licença e citação
+
+A rastreabilidade da fonte até cada resultado é garantida por três registros, descritos em [`docs/data_provenance.md`](docs/data_provenance.md), que inclui o diagrama completo do fluxo de dados:
+
+| Elo | Registro |
+|---|---|
+| Fonte → dado bruto | [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv): origem, DOI, licença, data e forma de obtenção e MD5 de cada arquivo de entrada; conferido automaticamente no início de cada execução |
+| Dado bruto → resultado | scripts de `analysis/` e `output/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas |
+| Ambiente | `output/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
+
+**Pendência.** A fonte primária e as condições de redistribuição de `ARKV.csv` (e das três planilhas complementares) ainda precisam ser confirmadas com quem forneceu os dados. Até lá, esses arquivos não são relicenciados por este repositório.
+
+**Licença.** Código sob MIT; documentação, figuras e tabelas geradas sob CC-BY 4.0; dados de terceiros sob as licenças originais. Detalhes em [`LICENSE.md`](LICENSE.md).
+
+**Como citar.** Ver [`CITATION.cff`](CITATION.cff), que também lista as fontes de dados a citar.
+
+## 12. Referências
 
 - Fahrbach, E. (2010). Physical oceanography during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.742613
 - Hirche, H.-J. (1990). Egg production of *Calanus finmarchicus* at low temperature. *Marine Biology* 106, 53–58. https://doi.org/10.1007/BF02114674

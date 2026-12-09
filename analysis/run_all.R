@@ -2,8 +2,20 @@
 # run_all.R  –  roda o projeto inteiro, do zero, na ordem certa
 # -----------------------------------------------------------------------------
 # Abra greenland.Rproj no RStudio, abra este arquivo e clique em "Source".
-# Leva menos de 1 minuto. Ao final, as 7 figuras estão em output/figures/ e as 3 tabelas em output/tables/.
+# Leva menos de 1 minuto. Sequência:
+#   1. confere se os dados de entrada são exatamente os registrados
+#      em data/raw/MANIFEST.csv (se não forem, a execução para);
+#   2. roda os passos 01 a 10;
+#   3. grava output/lineage.csv (produto, script, entradas, MD5) e
+#      output/session_info.txt (versões do R e dos pacotes).
+# O passo 00 (preparo do mapa-base) não está aqui: precisa de internet e
+# só é necessário para refazer as camadas de data/raw/basemap/.
 # =============================================================================
+source("R/setup.R")
+source("R/provenance.R")
+
+verify_inputs()
+
 passos <- c("analysis/01_import_check.R",
             "analysis/02_station_coordinates.R",
             "analysis/03_fig1_study_area_map.R",
@@ -18,4 +30,8 @@ for (p in passos) {
   cat("\n================  ", p, "  ================\n")
   source(p, echo = FALSE)
 }
-cat("\nTudo pronto! Veja as figuras em output/figures/\n")
+
+source("R/provenance.R")   # recarrega as funções (os passos podem ter limpado o ambiente)
+record_run()
+cat("\nTudo pronto! Figuras em output/figures/, tabelas em output/tables/,",
+    "registro da execução em output/lineage.csv e output/session_info.txt\n")

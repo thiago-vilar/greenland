@@ -2,6 +2,8 @@
 
 Arquivos de entrada do estudo. Nenhum deles é editado pelos scripts; todos os produtos derivados são gravados em `data/processed/` e `output/`.
 
+**`MANIFEST.csv`** registra, para cada arquivo: origem, DOI ou URL, licença, data e forma de obtenção, scripts que o usam e a impressão digital (MD5). O `analysis/run_all.R` confere esses MD5 antes de cada execução. Não edite estes arquivos à mão; ver `docs/data_provenance.md`, seção 5.
+
 ## Planilhas fornecidas
 
 O conjunto de dados original foi entregue com quatro planilhas. Apenas `ARKV.csv` é usada nesta fase do estudo. As outras três são mantidas aqui para preservar o conjunto completo, tal como foi recebido.

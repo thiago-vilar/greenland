@@ -1,0 +1,5 @@
+# Dados de entrada são guardados byte a byte, sem conversão de fim de linha
+# (Windows CRLF <-> LF). Assim o MD5 registrado em data/raw/MANIFEST.csv vale
+# em qualquer computador que clonar o repositório.
+data/raw/** -text
+docs/img/** binary
