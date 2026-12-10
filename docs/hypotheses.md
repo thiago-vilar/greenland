@@ -19,6 +19,7 @@ A produção de ovos é uma medida direta da produção secundária: fêmeas bem
 | A água mais quente (> 0 °C) aparece quase só na parte leste do T4: é a água atlântica da Corrente de Spitsbergen Ocidental (WSC). A EPR mediana nas 13 estações quentes é 2,3; nas 35 frias, é 1,1. Só que justamente as estações frias de T1 têm as EPR mais altas. | Fig. 1, Fig. 4d, Fig. 6b |
 | Nos 500 m superiores, a Água Polar (< 0 °C, salinidade < 34,4) forma uma camada superficial mais espessa do lado da Groenlândia. Abaixo dela, e na metade leste do T4, aparece água de origem atlântica, mais quente e salgada. A camada superficial mais doce (degelo) é mais marcada no T4. | Fig. 7 |
 | Cada transecto foi feito numa data diferente, do sul para o norte: de 9 a 29 de junho. Estações vizinhas são parecidas entre si. | Fig. 2, Fig. 4 |
+| Sob o gelo sobra nutriente: nas 32 estações com gelo, o nitrato médio de 0–80 m tem mediana de 7,1 µmol L⁻¹ e a clorofila, de 16,8 mg m⁻²; nas 16 sem gelo, 6,0 µmol L⁻¹ e 26,3 mg m⁻². Os menores valores de nitrato (< 4 µmol L⁻¹) estão no mar aberto de T3 e T4 e junto à borda do gelo em T4 (estações 105 e 106). | Fig. 3e–f, Fig. 6e, Fig. 8 |
 
 ## Hipóteses
 
@@ -36,10 +37,16 @@ A produção de ovos é uma medida direta da produção secundária: fêmeas bem
 
 **H4 · Estrutura espacial e temporal.** Parte da variação é explicada pelo transecto, ou seja, pela região e pela data da coleta (a estação do ano avança de 9 para 29 de junho). Estações vizinhas não são independentes entre si.
 
+**H5 · Luz ou nutriente limitam a clorofila.** Sob o gelo, o fitoplâncton é limitado pela luz e os nutrientes sobram; em águas abertas, o crescimento consome os nutrientes da camada superior. A EPR responde à clorofila (H1), não diretamente aos nutrientes.
+- *H0:* nitrato e clorofila não diferem entre estações com e sem gelo.
+- *Por quê:* nas estações com gelo, o nitrato médio de 0–80 m é maior (mediana de 7,1 contra 6,0 µmol L⁻¹) e a clorofila é menor (16,8 contra 26,3 mg m⁻²) do que nas estações sem gelo (Fig. 3e, 6e). Os menores valores de nitrato ficam no mar aberto de T3 e T4 (Fig. 4e, 8). Hirche et al. (1991) descrevem o mesmo quadro no T4: sob o gelo havia nutriente e a luz era o provável fator limitante.
+- *Nesta fase:* os nutrientes são só descritos. Não entram como variável explicativa da EPR.
+
 ## O que isso significa para a próxima fase (estatística)
 
 - As explicativas estão ligadas entre si: gelo ↔ clorofila, temperatura ↔ massa d'água (Fig. 6d, Fig. 4). Por isso, testar uma variável de cada vez pode atribuir a uma delas o efeito de outra.
 - Se as 48 estações forem tratadas como independentes (H4), o número efetivo de observações fica superestimado. Isso aumenta a **probabilidade de erro tipo I**: achar um efeito que não existe. O transecto precisa entrar no modelo.
 - A EPR tem muitos valores perto de zero e 6 zeros exatos (Fig. 5a). Isso pesa na escolha do modelo.
+- H5 descreve o caminho gelo → luz/nutriente → clorofila → EPR. Se testada, os nutrientes entram para explicar a clorofila, não a EPR, o que evita somar explicativas correlacionadas no mesmo modelo.
 
 *Referências completas em [`papers/README.md`](../papers/README.md).*

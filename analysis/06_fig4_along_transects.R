@@ -1,16 +1,17 @@
 # =============================================================================
 # 06_fig4_along_transects.R  –  Figura 4: como as variáveis mudam ao longo do transecto
 # -----------------------------------------------------------------------------
-# O QUE A FIGURA MOSTRA: 4 gráficos empilhados, um por variável, todos com o mesmo
+# O QUE A FIGURA MOSTRA: 6 gráficos empilhados, um por variável, todos com o mesmo
 #   eixo x (distância a partir do lado da Groenlândia). Cada linha colorida é um
 #   transecto. Permite ver os GRADIENTES: do gelo (oeste) para o mar aberto (leste).
-# ENTRA : data/processed/arkv_with_coordinates.csv
+#   (e) e (f): nitrato e silicato médios de 0–80 m (descritivos; passo 11).
+# ENTRA : data/processed/arkv_with_coordinates.csv, data/processed/nutrients_0_80m.csv
 # SAI   : output/figures/fig4_along_transects.png
 # =============================================================================
 
 source("R/setup.R")
 
-est <- load_stations()
+est <- load_stations(nutrients = TRUE)
 
 # Função para um gráfico de linha + pontos de uma variável
 perfil <- function(variavel, log_y = FALSE, mostra_x = FALSE) {
@@ -28,7 +29,9 @@ perfil <- function(variavel, log_y = FALSE, mostra_x = FALSE) {
 fig4 <- perfil("egg_production") /
         perfil("ice_cover") /
         perfil("chl_integrated", log_y = TRUE) /
-        perfil("temp_mean", mostra_x = TRUE) +
+        perfil("temp_mean") /
+        perfil("no3_0_80") /
+        perfil("si_0_80", mostra_x = TRUE) +
   plot_layout(guides = "collect") +            # uma legenda só, para os 4 gráficos
   plot_annotation(
     title = "Figure 4. Egg production and environmental variables along each transect",
@@ -37,6 +40,8 @@ fig4 <- perfil("egg_production") /
       "x axis: distance of each station from the westernmost station of its transect, so 0 km is the",
       "Greenland (ice-covered) side and larger distances are towards the open sea. Lines join neighbouring",
       "stations of the same transect. (a) egg production; (b) ice cover; (c) integrated chlorophyll a,",
-      "log scale; (d) mean water-column temperature.", SOURCE_NOTE), 130))
+      "log scale; (d) mean water-column temperature; (e) nitrate and (f) silicate, mean of the upper 80 m",
+      "(Kattner et al. 2016, doi:10.1594/PANGAEA.867129), described here, not used as explanatory variables.",
+      SOURCE_NOTE), 130))
 
-save_fig(fig4, "fig4_along_transects", height = 7.6)
+save_fig(fig4, "fig4_along_transects", height = 10.2)

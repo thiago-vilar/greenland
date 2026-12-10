@@ -1,10 +1,12 @@
 # =============================================================================
 # 05_fig3_variable_maps.R  –  Figura 3: mapas das quatro variáveis
 # -----------------------------------------------------------------------------
-# O QUE A FIGURA MOSTRA: o mesmo mapa 4 vezes; em cada um, a cor das estações
-#   mostra uma variável: (a) produção de ovos, (b) gelo, (c) clorofila, (d) temperatura.
+# O QUE A FIGURA MOSTRA: o mesmo mapa 6 vezes; em cada um, a cor das estações
+#   mostra uma variável: (a) produção de ovos, (b) gelo, (c) clorofila, (d) temperatura,
+#   (e) nitrato e (f) silicato médios de 0–80 m (descritivos; passo 11).
 #   Lado a lado, dá para comparar os padrões espaciais.
-# ENTRA : data/processed/arkv_with_coordinates.csv, data/raw/basemap/*.gpkg
+# ENTRA : data/processed/arkv_with_coordinates.csv, data/processed/nutrients_0_80m.csv,
+#         data/raw/basemap/*.gpkg
 # SAI   : output/figures/fig3_variable_maps.png
 # =============================================================================
 
@@ -12,7 +14,7 @@ source("R/setup.R")
 suppressMessages(sf_use_s2(FALSE))
 
 # BLOCO 1. Dados e mapa-base ---------------------------------------------------------
-est    <- load_stations()
+est    <- load_stations(nutrients = TRUE)
 est_sf <- st_as_sf(est, coords = c("lon", "lat"), crs = 4326)
 base   <- load_basemap()
 n_classes <- nlevels(base$bathy$depth_class)
@@ -26,7 +28,7 @@ rot$lon <- rot$lon + 2.2
 rot_sf <- st_as_sf(rot, coords = c("lon", "lat"), crs = 4326)
 
 # BLOCO 2. Uma função que desenha UM painel ---------------------------------------------
-# Só mudam a variável, a escala de cor e o título. Uma função evita repetir o código 4 vezes.
+# Só mudam a variável, a escala de cor e o título. Uma função evita repetir o código 6 vezes.
 # O fundo é cinza (batimetria em tons de cinza) para não competir com as cores dos dados.
 painel <- function(variavel, escala, titulo) {
   ggplot() +
@@ -55,6 +57,7 @@ painel <- function(variavel, escala, titulo) {
 # - gelo: azul-escuro (mar aberto) até branco (gelo)
 # - clorofila: logarítmica (os valores vão de 7 a 210 mg m-2)
 # - temperatura: divergente, centrada em 0 °C (azul = frio, vermelho = quente)
+# - nitrato e silicato: amarelo (pouco, esgotado) a azul-escuro (muito)
 pa <- painel("egg_production",
              scale_fill_viridis_c(option = "magma", trans = "sqrt", breaks = c(0, 1, 4, 9),
                                   name = "eggs\nfemale⁻¹\nd⁻¹"),
@@ -71,17 +74,25 @@ pd <- painel("temp_mean",
              scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B",
                                   midpoint = 0, name = "°C"),
              "d  Mean water temperature")
+pe <- painel("no3_0_80",
+             scale_fill_distiller(palette = "YlGnBu", direction = 1, name = "µmol L⁻¹"),
+             "e  Nitrate, 0–80 m mean")
+pf <- painel("si_0_80",
+             scale_fill_distiller(palette = "YlGnBu", direction = 1, name = "µmol L⁻¹"),
+             "f  Silicate, 0–80 m mean")
 
 # BLOCO 4. Montar e salvar -----------------------------------------------------------------
-fig3 <- (pa + pb) / (pc + pd) +
+fig3 <- (pa + pb) / (pc + pd) / (pe + pf) +
   plot_annotation(
-    title = "Figure 3. Spatial distribution of egg production and of the explanatory variables",
+    title = "Figure 3. Maps of egg production and environmental variables",
     caption = wrap(paste(
       "Same map in every panel, zoomed to the sampled area (see Figure 1 for context); colour shows",
       "the value measured at each station. (a) Egg production rate of Calanus finmarchicus, square-root",
       "colour scale; (b) fraction of the sea surface covered by ice (0 = open water, 1 = closed ice);",
       "(c) chlorophyll a integrated over the water column, log colour scale; (d) mean water-column",
-      "temperature, colour scale centred at 0 °C. Grey shades: depth (darker = deeper, ETOPO 2022).",
+      "temperature, colour scale centred at 0 °C; (e) nitrate and (f) silicate, mean of the upper 80 m",
+      "(trapezoidal integral / 80 m) from bottle samples (Kattner et al. 2016, doi:10.1594/PANGAEA.867129);",
+      "described here, not used as explanatory variables. Grey shades: depth (darker = deeper, ETOPO 2022).",
       "Points with higher values are drawn on top.", SOURCE_NOTE)))
 
-save_fig(fig3, "fig3_variable_maps", height = 6.9)
+save_fig(fig3, "fig3_variable_maps", height = 9.8)

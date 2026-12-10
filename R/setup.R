@@ -84,8 +84,9 @@ save_fig <- function(fig, nome, height) {
 # Rodapé padrão com a fonte dos dados (vai em todas as figuras)
 SOURCE_NOTE <- paste(
   "Data: ARKV.csv (48 stations, 4 transects), RV Polarstern cruise ARK V/2, June 1988.",
-  "Station positions: PANGAEA (Fahrbach 2010, doi:10.1594/PANGAEA.742613; station 105 from",
-  "Kattner et al. 2016, doi:10.1594/PANGAEA.867129)."
+  "Station positions: cruise report (Spindler 1989, Annex A.2, doi:10.2312/BzP_0059_1989),",
+  "checked against PANGAEA (Fahrbach 2010, doi:10.1594/PANGAEA.742613; Kattner et al. 2016,",
+  "doi:10.1594/PANGAEA.867129)."
 )
 
 # 5. Função para quebrar legendas longas em várias linhas ----------------------
@@ -106,8 +107,10 @@ LIM_STUDY <- map_limits(lon = c(-23, -18, 14, 12), lat = c(71, 79.8, 79.8, 70.6)
 
 # 7. Ler a tabela final (dados + coordenadas) -----------------------------------
 # Usada por todos os scripts de figura a partir do passo 03.
-load_stations <- function() {
+# Com nutrients = TRUE, junta as médias de nutrientes de 0–80 m (passo 11).
+load_stations <- function(nutrients = FALSE) {
   d <- read.csv("data/processed/arkv_with_coordinates.csv")
+  if (nutrients) d <- merge(d, read.csv("data/processed/nutrients_0_80m.csv"), by = "station")
   d$transect <- factor(d$transect, levels = names(COL_TRANSECT))
   d[order(d$transect, d$dist_km), ]
 }
@@ -116,7 +119,11 @@ load_stations <- function() {
 LAB <- c(egg_production = "Egg production\n(eggs female⁻¹ d⁻¹)",
          ice_cover      = "Ice cover\n(fraction, 0–1)",
          chl_integrated = "Integrated chl a\n(mg m⁻²)",
-         temp_mean      = "Mean temperature\n(°C)")
+         temp_mean      = "Mean temperature\n(°C)",
+         no3_0_80       = "Nitrate, 0–80 m\n(µmol L⁻¹)",
+         si_0_80        = "Silicate, 0–80 m\n(µmol L⁻¹)",
+         po4_0_80       = "Phosphate, 0–80 m\n(µmol L⁻¹)",
+         nitracline_m   = "Nitracline depth\n(m)")
 
 # 8. Camadas do mapa-base -------------------------------------------------------
 # Batimetria (ETOPO 2022) e geleiras (Natural Earth), já recortadas para a área de

@@ -55,6 +55,11 @@ rot_corr <- st_as_sf(data.frame(nome = c("EGC", "WSC"), lon = c(-13.3, 12),
 lim <- LIM_STUDY   # retângulo do mapa, definido em R/setup.R
 n_classes <- nlevels(base$bathy$depth_class)
 
+# Paralelos (de 2 em 2°) e meridianos (de 10 em 10°), desenhados POR CIMA da batimetria.
+# Nesta projeção os paralelos são curvos: o número no eixo da esquerda vale só na borda.
+# As linhas mostram que, no centro do mapa, T4 está em ~79 °N.
+grade_geo <- st_graticule(lat = seq(68, 82, 2), lon = seq(-40, 30, 10), crs = 4326)
+
 mapa <- ggplot() +
   # camada 1: profundidade (cores do claro = raso ao escuro = fundo)
   geom_sf(data = base$bathy, aes(fill = depth_class), colour = NA) +
@@ -62,6 +67,8 @@ mapa <- ggplot() +
   # camada 2: continentes e geleiras
   geom_sf(data = base$land, fill = "#E3DCCB", colour = "grey45", linewidth = 0.2) +
   geom_sf(data = base$glaciers, fill = "white", colour = NA) +
+  # camada 2b: paralelos e meridianos
+  geom_sf(data = grade_geo, colour = alpha("white", 0.55), linewidth = 0.25) +
   # camada 3: rota do navio
   geom_sf(data = rota_sf, colour = "grey15", linewidth = 0.3, linetype = "22") +
   # camada 4: correntes
@@ -88,7 +95,10 @@ mapa <- ggplot() +
                    height = unit(2, "mm"), bar_cols = c("grey15", "white")) +
   annotation_north_arrow(location = "tl", height = unit(9, "mm"), width = unit(7, "mm"),
                          style = north_arrow_fancy_orienteering(text_size = 7)) +
-  coord_sf(crs = PROJ, xlim = lim$x, ylim = lim$y, expand = FALSE) +
+  coord_sf(crs = PROJ, xlim = lim$x, ylim = lim$y, expand = FALSE,
+           label_axes = list(left = "N", bottom = "E")) +
+  scale_x_continuous(breaks = seq(-40, 30, 10)) +
+  scale_y_continuous(breaks = seq(68, 82, 2)) +
   guides(colour = guide_legend(order = 1, override.aes = list(size = 3)),
          fill   = guide_legend(order = 2)) +
   labs(x = NULL, y = NULL) +
@@ -120,7 +130,9 @@ legenda <- wrap(paste(
   "Arrows: main currents, schematic, after Hirche et al. (1991): EGC = East Greenland Current (cold",
   "Polar water); WSC = West Spitsbergen Current (warm Atlantic water). Blue shades: depth classes",
   "(ETOPO 2022, via ggOceanMapsLargeData); white on land: glaciers and ice sheet (Natural Earth).",
-  "Inset: location in the Arctic. Lambert azimuthal equal-area projection.", SOURCE_NOTE))
+  "Thin white lines: parallels every 2° and meridians every 10° (parallels are curved in this",
+  "projection, so axis labels apply at the map edge). Inset: location in the Arctic. Lambert azimuthal",
+  "equal-area projection.", SOURCE_NOTE))
 
 fig1 <- mapa + inset_element(inset, left = 0.70, bottom = 0.02, right = 0.98, top = 0.29) +
   plot_annotation(title = "Figure 1. Study area: RV Polarstern cruise ARK V/2, Greenland Sea, June 1988",

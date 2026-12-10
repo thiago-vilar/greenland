@@ -3,23 +3,27 @@
 # -----------------------------------------------------------------------------
 # PROBLEMA : o ARKV.csv não tem latitude e longitude.
 # SOLUÇÃO  : o número da estação no ARKV.csv (39 a 114) é o mesmo número usado
-#            pelo navio Polarstern (PS13/039 ... PS13/114). O banco PANGAEA
-#            guarda a posição de cada estação dessa expedição.
-#            Basta "casar" (fazer o join) pelos números.
-# FONTES DE POSIÇÃO (todas do PANGAEA):
+#            pelo navio Polarstern (PS13/039 ... PS13/114). A posição de cada
+#            estação é tomada do relatório oficial da expedição.
+# FONTE DAS POSIÇÕES:
+#   - Spindler (1989), Anexo A.2 (p. 181–185): lista de estações da ARK V/2, com
+#     posição, hora e profundidade no INÍCIO e no FIM de cada estação. Usamos a
+#     posição de INÍCIO, para as 48 estações. A tabela foi transcrita à mão para
+#     data/raw/cruise_report/stations_Spindler1989_annexA2.csv.
+# CONFERÊNCIA (fonte independente, PANGAEA):
 #   - Fahrbach (2010), perfis CTD: 47 das 48 estações;
-#   - Kattner et al. (2016), nutrientes: as 48 estações, inclusive a 105, que não
-#     teve CTD. Deste arquivo usamos SÓ as posições (cabeçalho); os valores de
-#     nutrientes ficam em espera para uma fase futura.
-#   As 47 estações presentes nos dois arquivos são conferidas: posição, data e
-#   profundidade precisam ser idênticas.
+#   - Kattner et al. (2016), nutrientes: as 48 estações.
+#   As 47 estações presentes nos dois arquivos do PANGAEA devem ser idênticas
+#   entre si. Depois, a distância entre a posição do relatório e a do PANGAEA é
+#   calculada para cada estação; se alguma passar de 10 km, o script para.
 # ENTRA : data/processed/arkv_clean.csv                                   (passo 01)
-#         data/raw/pangaea/Fahrbach_2010_..._PANGAEA-742613.tab   (posições CTD)
-#         data/raw/pangaea/Kattner_2016_..._PANGAEA-867129.tab    (posições; estação 105)
+#         data/raw/cruise_report/stations_Spindler1989_annexA2.csv (posições)
+#         data/raw/pangaea/Fahrbach_2010_..._PANGAEA-742613.tab   (conferência)
+#         data/raw/pangaea/Kattner_2016_..._PANGAEA-867129.tab    (conferência)
 #         data/raw/pangaea/Miller_2015_..._PANGAEA-855904.tab     (rota do navio)
-#         data/raw/cruise_report/station105_Spindler1989_annexA2.csv (conferência da 105)
 # SAI   : data/processed/arkv_with_coordinates.csv
 #         data/processed/cruise_track.csv
+#         output/tables/table4_position_check.csv
 # =============================================================================
 
 source("R/setup.R")
@@ -71,19 +75,58 @@ cat("Estações do estudo nos dois arquivos:", nrow(comuns),
     "| idênticas em posição, data e profundidade:", sum(iguais), "\n")
 stopifnot(all(iguais))
 
-# 3. Posições finais: CTD para 47 estações; nutrientes para a que falta (105) -----------
-falta <- setdiff(arkv$station, ctd$station)
-cat("Estações sem CTD, posicionadas pelo arquivo de nutrientes:", falta, "\n")
-posicoes <- rbind(ctd, nut[nut$station %in% falta, ])
+# 3. Posições finais: início de cada estação no relatório (Spindler 1989, Anexo A.2) --
+# A transcrição guarda as posições como no papel, em graus e minutos decimais
+# (ex.: "71 39.7N", "13 19.6W"). gm_para_graus() converte para graus decimais;
+# Sul e Oeste ficam negativos.
+gm_para_graus <- function(x) {
+  graus   <- as.numeric(sub("^(\\d+) .*", "\\1", x))
+  minutos <- as.numeric(sub("^\\d+ ([0-9.]+)[NSEW]$", "\\1", x))
+  sinal   <- ifelse(grepl("[SW]$", x), -1, 1)
+  sinal * (graus + minutos / 60)
+}
+anexo <- read.csv("data/raw/cruise_report/stations_Spindler1989_annexA2.csv",
+                  colClasses = "character")
+posicoes <- data.frame(
+  station         = as.integer(anexo$station),
+  lat             = round(gm_para_graus(anexo$lat_start), 5),
+  lon             = round(gm_para_graus(anexo$lon_start), 5),
+  date_time_utc   = paste0(anexo$date_start, "T", anexo$time_start_gmt),
+  bottom_depth_m  = as.numeric(anexo$depth_start_m),
+  position_source = "Spindler (1989), Annex A.2: station start"
+)
+stopifnot(setequal(posicoes$station, arkv$station), !anyNA(posicoes$lat), !anyNA(posicoes$lon))
 
-# Conferência da 105 com o relatório da expedição (Spindler 1989, Anexo A.2):
-# o relatório dá a posição de INÍCIO da estação; o PANGAEA, a de FIM (78°57,8'N, 00°17,7'E).
-rel <- read.csv("data/raw/cruise_report/station105_Spindler1989_annexA2.csv")
-p105 <- posicoes[posicoes$station == 105, ]
-d105 <- as.numeric(st_distance(st_as_sf(p105, coords = c("lon", "lat"), crs = 4326),
-                               st_as_sf(rel,  coords = c("lon", "lat"), crs = 4326))) / 1000
-cat(sprintf("Estação 105: PANGAEA vs. início no relatório = %.1f km; profundidade %g m (relatório: %g m)\n",
-            d105, p105$bottom_depth_m, rel$bottom_depth_m))
+# Correção documentada: estação 108. O anexo registra 3987 m no início e 2567 m no fim.
+# O valor do início é incompatível com o do fim, com as estações vizinhas (107: 2741 m;
+# 109: 2250 m) e com o PANGAEA (2681 m); usamos a profundidade do fim da estação.
+# A posição e a hora continuam as do início. Ver docs/data_provenance.md, seção 4.1.
+i108 <- posicoes$station == 108
+posicoes$bottom_depth_m[i108] <- as.numeric(anexo$depth_end_m[anexo$station == "108"])
+cat("Estação 108: profundidade do início (", anexo$depth_start_m[anexo$station == "108"],
+    "m) substituída pela do fim (", posicoes$bottom_depth_m[i108], "m)\n")
+
+# Conferência com o PANGAEA: CTD para 47 estações; nutrientes para a 105 (sem CTD).
+pangaea <- rbind(ctd, nut[nut$station %in% setdiff(arkv$station, ctd$station), ])
+pangaea <- pangaea[pangaea$station %in% arkv$station, ]
+conf <- merge(posicoes[, c("station", "lat", "lon", "date_time_utc")],
+              pangaea[, c("station", "lat", "lon", "date_time_utc", "position_source")],
+              by = "station", suffixes = c("_report", "_pangaea"))
+p_rel <- st_as_sf(conf, coords = c("lon_report", "lat_report"),  crs = 4326)
+p_pan <- st_as_sf(conf, coords = c("lon_pangaea", "lat_pangaea"), crs = 4326)
+conf$distance_km <- round(as.numeric(st_distance(p_rel, p_pan, by_element = TRUE)) / 1000, 2)
+conf <- conf[order(conf$station), ]
+write.csv(conf, "output/tables/table4_position_check.csv", row.names = FALSE)
+cat(sprintf("Relatório vs. PANGAEA (48 estações): mediana %.1f km; máximo %.1f km (estação %d)\n",
+            median(conf$distance_km), max(conf$distance_km),
+            conf$station[which.max(conf$distance_km)]))
+cat("Estações a mais de 3 km:\n")
+print(conf[conf$distance_km > 3, c("station", "distance_km")], row.names = FALSE)
+LIMITE_KM <- 10
+if (any(conf$distance_km > LIMITE_KM))
+  stop("Estação(ões) com mais de ", LIMITE_KM, " km entre relatório e PANGAEA: ",
+       paste(conf$station[conf$distance_km > LIMITE_KM], collapse = ", "),
+       ". Confira a transcrição do Anexo A.2.")
 
 # 4. Juntar posições + dados biológicos -----------------------------------------
 # merge() casa as duas tabelas pela coluna "station".
@@ -122,4 +165,4 @@ write.csv(rota, "data/processed/cruise_track.csv", row.names = FALSE)
 # 7. Conferir na tela ----------------------------------------------------------------
 print(aggregate(cbind(lat, lon, dist_km) ~ transect, data = arkv_geo,
                 FUN = function(x) round(range(x), 2)))
-cat("\nPasso 2 concluído: 48 estações com coordenadas reais.\n")
+cat("\nPasso 2 concluído: 48 estações posicionadas pelo relatório e conferidas com o PANGAEA.\n")

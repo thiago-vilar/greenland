@@ -89,8 +89,9 @@ O grupo de zooplâncton da etapa (H.-J. Hirche, K. Knickmeier, N. Mumm e S. Nehr
 A origem e a localização dos dados se apoiam em três fontes independentes e verificáveis, que concordam entre si:
 
 1. **Relatório oficial da expedição**, publicado na série institucional *Berichte zur Polarforschung* do AWI (Spindler 1989). Descreve o número de estações e de transectos e o método de medição.
-2. **Banco de dados PANGAEA** (Fahrbach 2010; Kattner et al. 2016; Miller 2015), repositório de dados ambientais com DOI, mantido pelo AWI e pelo MARUM. Os números de estação do `ARKV.csv` coincidem com a numeração oficial do navio, e as posições e datas registradas ali reproduzem a cronologia acima. Dois conjuntos independentes (perfis CTD e amostras de nutrientes) registram posição, data e profundidade idênticas para as 47 estações que têm em comum.
-3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 26–30 de junho de 1988) foram analisados por Hirche et al. (1991), com datas e estações compatíveis com as deste conjunto de dados.
+   O Anexo A.2 do relatório lista, para cada estação, data, hora, posição e profundidade no início e no fim; é dele que vêm as posições usadas neste estudo.
+2. **Banco de dados PANGAEA** (Fahrbach 2010; Kattner et al. 2016; Miller 2015), repositório de dados ambientais com DOI, mantido pelo AWI e pelo MARUM. Os números de estação do `ARKV.csv` coincidem com a numeração oficial do navio. Dois conjuntos independentes (perfis CTD e amostras de nutrientes) registram posição, data e profundidade idênticas para as 47 estações que têm em comum, e essas posições ficam a uma mediana de 0,9 km (máximo de 7,2 km) das do relatório (Tabela 4).
+3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 25–29 de junho de 1988) foram analisados por Hirche et al. (1991), com datas e estações compatíveis com as deste conjunto de dados.
 
 ## 4. Dados
 
@@ -102,6 +103,8 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | `chl_integrated` | Clorofila *a* integrada na coluna d'água | mg m⁻² | explicativa |
 | `ice_cover` | Fração da superfície do mar coberta por gelo | 0–1 | explicativa |
 | `temp_mean` | Temperatura média da coluna d'água | °C | explicativa |
+| `no3_0_80`, `si_0_80`, `po4_0_80` | Nitrato, silicato e fosfato médios de 0–80 m (Kattner et al. 2016; calculados no passo 11) | µmol L⁻¹ | descritiva (contexto do fitoplâncton) |
+| `nitracline_m` | Profundidade da nitraclina (passo 11) | m | descritiva |
 | `transect` | Transecto hidrobiológico (T1 a T4, de sul para norte) | – | agrupamento |
 | `station` | Número da estação do navio (PS13/xxx) | – | identificador |
 
@@ -110,10 +113,10 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | Conjunto | Arquivo | Conteúdo |
 |---|---|---|
 | Dados biológicos | `data/raw/ARKV.csv` | 48 estações, 4 transectos, sem coordenadas geográficas |
-| Posições e perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | posição, data e profundidade de 47 estações; perfis de temperatura e salinidade |
+| Posições das estações | `data/raw/cruise_report/stations_Spindler1989_annexA2.csv` | início e fim das 48 estações (data, hora, posição, profundidade), transcritos do Anexo A.2 de Spindler (1989), p. 181–185; posição adotada: início da estação |
+| Perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | perfis de temperatura e salinidade de 47 estações; posições usadas como conferência |
 | Rota do navio | `data/raw/pangaea/Miller_2015_…` | posições a cada 10 minutos |
-| Posições complementares (nutrientes) | `data/raw/pangaea/Kattner_2016_…` | posição, data e profundidade das 48 estações, inclusive a 105 (sem CTD); usadas para posicionar a estação 105 e conferir as demais. Os valores de nutrientes estão **em espera** e não são analisados |
-| Conferência da estação 105 | `data/raw/cruise_report/…` | posição de início da estação, transcrita do Anexo A.2 de Spindler (1989), p. 185, usada para conferir a posição registrada no PANGAEA |
+| Nutrientes | `data/raw/pangaea/Kattner_2016_…` | nitrato, nitrito, amônio, silicato e fosfato em garrafas, nas 48 estações; nitrato, silicato e fosfato são descritos (passo 11 e Figura 8); posições usadas como conferência |
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
 
 Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv), com origem, DOI, licença, data de obtenção e impressão digital (MD5); ver a seção 11. As referências completas, com links de acesso e licenças, estão em [`papers/README.md`](papers/README.md). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
@@ -124,29 +127,33 @@ Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/M
 
 | Transecto | Latitude | Período (1988) | Estações | Extensão |
 |---|---|---|---|---|
-| T1 | 71,7–72,0 °N | 9–10 de junho | 10 | 169 km |
-| T2 | 74,9–75,5 °N | 17–20 de junho | 11 | 202 km |
-| T3 | 76,3–76,9 °N | 21–22 de junho | 8 | 83 km |
+| T1 | 71,7–72,0 °N | 9–10 de junho | 10 | 168 km |
+| T2 | 74,9–75,5 °N | 17–20 de junho | 11 | 199 km |
+| T3 | 76,3–76,9 °N | 21–22 de junho | 8 | 84 km |
 | T4 | 78,7–79,0 °N (Estreito de Fram) | 25–29 de junho | 19 | 312 km |
+
+Posições do início de cada estação, segundo o relatório da expedição (Spindler 1989, Anexo A.2). Os mapas antigos da campanha são esquemáticos; as posições usadas aqui vêm das tabelas numéricas do relatório e foram conferidas com o PANGAEA.
 
 Em todos os transectos, o navio trabalhou de leste (mar aberto) para oeste (plataforma da Groenlândia, coberta de gelo).
 
 ## 6. Métodos
 
-O processamento é feito em dez scripts de R, executados em sequência por `analysis/run_all.R`, que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
+O processamento é feito em doze scripts de R, executados em sequência por `analysis/run_all.R` (o passo 11 roda logo após o 2), que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
 
 | Passo | Script | Procedimento | Produto |
 |---|---|---|---|
 | 1 | `01_import_check.R` | leitura, padronização dos nomes e controle de qualidade | `arkv_clean.csv`, tabelas 1 e 2 |
-| 2 | `02_station_coordinates.R` | associação de cada estação à sua posição (PANGAEA e relatório) e cálculo da distância ao longo do transecto | `arkv_with_coordinates.csv` |
+| 2 | `02_station_coordinates.R` | associação de cada estação à sua posição (relatório da expedição), conferência com o PANGAEA e cálculo da distância ao longo do transecto | `arkv_with_coordinates.csv`, Tabela 4 |
+| 11 | `11_nutrients_by_station.R` | médias de nitrato, silicato e fosfato em 0–80 m e profundidade da nitraclina | `nutrients_0_80m.csv` |
 | 3 | `03_fig1_study_area_map.R` | mapa da área de estudo | Figura 1 |
 | 4 | `04_fig2_transect_schematic.R` | cortes esquemáticos dos transectos | Figura 2 |
-| 5 | `05_fig3_variable_maps.R` | mapas das quatro variáveis | Figura 3 |
+| 5 | `05_fig3_variable_maps.R` | mapas das variáveis e dos nutrientes | Figura 3 |
 | 6 | `06_fig4_along_transects.R` | gradientes ao longo dos transectos | Figura 4 |
 | 7 | `07_fig5_distributions.R` | distribuições por transecto | Figura 5 |
 | 8 | `08_fig6_relationships.R` | relações entre as variáveis | Figura 6 |
 | 9 | `09_fig7_ts_sections.R` | cortes de temperatura e salinidade (interpolação linear dos perfis CTD) | Figura 7 |
 | 10 | `10_check_temperature_layer.R` | comparação de `temp_mean` com a temperatura média do CTD em camadas de 0–20 m a 0–500 m, para identificar a camada de referência | Tabela 3 |
+| 12 | `12_fig8_nutrient_sections.R` | cortes de nitrato e silicato (interpolação linear das garrafas) | Figura 8 |
 
 Todos os mapas usam a projeção Lambert Azimutal Equivalente centrada em 76 °N, 4 °W. A descrição completa de cada procedimento (parâmetros, escalas, critérios) está em [`docs/methods.md`](docs/methods.md).
 
@@ -184,6 +191,12 @@ Variação de cada variável entre o setor coberto de gelo, junto à Groenlândi
 
 Temperatura e salinidade nos 500 m superiores. As linhas pretas delimitam a Água Polar (T < 0 °C e S < 34,4).
 
+### Figura 8. Nutrientes
+
+![Figura 8](output/figures/fig8_nutrient_sections.png)
+
+Nitrato e silicato nos 200 m superiores, com a profundidade da nitraclina em cada estação.
+
 ### 7.1 Principais padrões
 
 | Padrão | Evidência |
@@ -194,6 +207,9 @@ Temperatura e salinidade nos 500 m superiores. As linhas pretas delimitam a Águ
 | **Temperatura.** Valores acima de 0 °C ocorrem quase só no setor oriental de T4. As estações frias de T1 têm as maiores taxas de produção. | Fig. 3d, 6b |
 | **Massas d'água.** A Água Polar ocupa a camada superficial, mais espessa junto à Groenlândia. Abaixo dela, e no setor oriental de T4, predomina água de origem atlântica. Temperatura e massa d'água variam juntas. | Fig. 7 |
 | **Diferenças entre transectos.** Os transectos diferem em clorofila e produção de ovos e foram amostrados em datas sucessivas, de 9 a 29 de junho. | Fig. 5 |
+| **Nutrientes sob o gelo.** Nas 32 estações com gelo, a mediana de nitrato em 0–80 m é de 7,1 µmol L⁻¹ e a de silicato, de 4,6; nas 16 sem gelo, de 6,0 e 3,0. A clorofila mediana é menor sob o gelo (16,8 contra 26,3 mg m⁻²). Sob o gelo sobra nutriente e há menos fitoplâncton, padrão compatível com limitação por luz. | Fig. 3e–f, 6e |
+| **Consumo de nutrientes.** Os menores valores de nitrato (< 4 µmol L⁻¹ em 0–80 m) aparecem no setor oriental, sem gelo, de T3 (estações 80 e 82) e de T4 (96 e 98), e nas estações 105 e 106, junto à borda do gelo em T4. Em todas as estações a camada superficial já está empobrecida: a nitraclina fica entre 3 e 52 m. | Fig. 4e–f, 8 |
+| **T1, alta clorofila sem esgotamento.** T1 tem a maior clorofila e, ao mesmo tempo, nitrato médio de 6,9 a 9,2 µmol L⁻¹ em 0–80 m, com nitraclina rasa (5 a 21 m). O nutriente foi consumido só nos primeiros metros. | Fig. 6f, 8 |
 
 A descrição de cada figura está em [`docs/figures.md`](docs/figures.md).
 
@@ -207,7 +223,8 @@ Esta seção indica o que os dados não permitem afirmar com segurança, e o que
 | **Profundidade de integração da clorofila** | O arquivo não informa até que profundidade a clorofila foi somada. | Valores integrados em camadas diferentes não seriam comparáveis entre si. | **Em aberto.** Hirche et al. (1991) trabalham com os 100 m superiores, o que torna provável a integração em 0–100 m, mas isso não está declarado para a ARK V/2. Não foram encontrados perfis de clorofila desta etapa no PANGAEA. |
 | **Fundo marinho esquemático** | O perfil do fundo na Figura 2 liga, por retas, as profundidades medidas em cada estação. | Relevos entre estações (cânions, elevações) não aparecem. | **Em aberto.** Pode ser reduzida com uma grade batimétrica completa ao longo dos transectos (ver seção 10.2). |
 | **Local e data confundidos** | Cada transecto foi amostrado em lugar e semana diferentes (9 a 29 de junho). | Diferenças entre transectos misturam o efeito da região com o do avanço da estação do ano. | **Inerente ao delineamento.** Não pode ser eliminada; deve ser considerada na interpretação de qualquer efeito de transecto. |
-| **Estação 105** | É a única estação sem perfil CTD. | Na Figura 7, temperatura e salinidade nesse ponto são interpoladas entre as estações 104 e 106. | **Reduzida.** A posição, a data e a profundidade vêm do PANGAEA (registro de coleta de nutrientes, Kattner et al. 2016), como as demais estações, e concordam com o relatório da expedição. Só os dados de CTD continuam ausentes. |
+| **Estação 105** | É a única estação sem perfil CTD publicado (o relatório registra um lance de CTD, mas o perfil não está no PANGAEA). | Na Figura 7, temperatura e salinidade nesse ponto são interpoladas entre as estações 104 e 106. | **Reduzida.** Posição, data e profundidade vêm do relatório, como para as demais estações; os nutrientes foram medidos normalmente. Só os dados de CTD continuam ausentes. |
+| **Posições transcritas à mão** | As posições vêm de uma tabela do relatório sem camada de texto, transcrita a partir da imagem das páginas. | Um erro de leitura deslocaria uma estação. | **Reduzida.** A transcrição foi conferida com a Tab. 9 do relatório (41 estações) e com o PANGAEA (48 estações; mediana de 0,9 km, máximo de 7,2 km; o script para acima de 10 km). As divergências conhecidas entre as fontes (estações 43, 105, 107 e 108) estão em [`docs/data_provenance.md`](docs/data_provenance.md), seção 4.1. |
 | **Tamanho amostral** | 48 estações, com 8 a 19 por transecto; estações vizinhas são semelhantes. | Baixo poder para detectar efeitos fracos; estimativas menos precisas nos transectos com poucas estações. | **Inerente aos dados.** Deve orientar a escolha de modelos simples na fase inferencial. |
 
 ## 9. Reprodutibilidade
@@ -218,7 +235,7 @@ Requisitos: R ≥ 4.3 e RStudio. Os pacotes necessários são instalados automat
 
 1. Clone o repositório: `git clone https://github.com/thiago-vilar/greenland.git`
 2. Abra `greenland.Rproj` no RStudio.
-3. Execute `analysis/run_all.R` (botão **Source**). O script confere os dados de entrada contra `data/raw/MANIFEST.csv`, gera todas as tabelas e as sete figuras em menos de um minuto, a partir apenas dos arquivos de `data/raw/` e sem acesso à internet, e registra a execução em `output/lineage.csv` e `output/session_info.txt`.
+3. Execute `analysis/run_all.R` (botão **Source**). O script confere os dados de entrada contra `data/raw/MANIFEST.csv`, gera todas as tabelas e as oito figuras em menos de um minuto, a partir apenas dos arquivos de `data/raw/` e sem acesso à internet, e registra a execução em `output/lineage.csv` e `output/session_info.txt`.
 
 Para executar e compreender cada etapa separadamente, siga o roteiro [`docs/tutorial_rstudio.md`](docs/tutorial_rstudio.md).
 
@@ -231,13 +248,13 @@ greenland/
 ├── CITATION.cff                    como citar este repositório e as fontes de dados
 ├── R/setup.R                       configurações comuns (pacotes, projeção, cores, estilo)
 ├── R/provenance.R                  conferência das entradas e registro da linhagem
-├── analysis/                       scripts 00 a 10 e run_all.R
+├── analysis/                       scripts 00 a 12 e run_all.R
 ├── data/
 │   ├── raw/                        dados originais (não editados) e MANIFEST.csv
 │   └── processed/                  tabelas geradas pelos scripts
 ├── output/
-│   ├── figures/                    Figuras 1 a 7 (PNG, 300 dpi)
-│   ├── tables/                     Tabelas 1 a 3
+│   ├── figures/                    Figuras 1 a 8 (PNG, 300 dpi)
+│   ├── tables/                     Tabelas 1 a 4
 │   ├── lineage.csv                 produto → script → entradas, com MD5
 │   └── session_info.txt            versões do R e dos pacotes da última execução
 ├── docs/
@@ -261,13 +278,14 @@ As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da próp
 | **H2b** | **Gelo, efeito dependente do contexto.** O efeito do gelo varia entre transectos: na zona marginal do gelo (T1), o derretimento pode favorecer florações. | O efeito do gelo é o mesmo em todos os transectos. | Interação gelo × transecto. | Fig. 5, 6d; Hirche et al. (1991) |
 | **H3** | **Temperatura.** Na faixa observada (−1,7 a 2,8 °C), a temperatura não limita a produção de ovos independentemente do alimento. A associação aparente reflete a massa d'água atlântica. | A produção de ovos aumenta com a temperatura mesmo depois de considerada a clorofila. | Efeito da temperatura não distinguível de zero em um modelo que inclua a clorofila. | Fig. 6b, 7; Hirche (1990) |
 | **H4** | **Estrutura espacial e temporal.** Região e data de amostragem explicam parte da variação, e estações vizinhas não são independentes. | As observações são independentes entre si e entre transectos. | Variância entre transectos maior que zero; autocorrelação espacial nos resíduos. | Fig. 4, 5 |
+| **H5** | **Luz ou nutriente limitam a clorofila.** Sob o gelo, o fitoplâncton é limitado pela luz e os nutrientes sobram; em águas abertas, o crescimento consome os nutrientes da camada superior. A produção de ovos responde à clorofila (H1), e não diretamente aos nutrientes. | Nitrato e clorofila não diferem entre estações com e sem gelo. | Nitrato de 0–80 m maior e clorofila menor sob o gelo; nitrato associado negativamente à clorofila nas estações sem gelo; nenhum efeito do nitrato sobre a produção de ovos depois de considerada a clorofila. | Fig. 3e–f, 6e–f, 8; Hirche et al. (1991) |
 
 ### 10.1 Considerações para a fase inferencial
 
 - **Independência das observações (H4).** Tratar as 48 estações como independentes superestima o número efetivo de observações e aumenta a probabilidade de **erro tipo I**, isto é, de detectar um efeito inexistente. O transecto deve entrar na estrutura do modelo, por exemplo como efeito aleatório, e a autocorrelação espacial dos resíduos deve ser verificada.
 - **Colinearidade.** Gelo e clorofila, e temperatura e massa d'água, estão associados entre si (Fig. 6d e 7). Testes de uma variável por vez podem atribuir a uma delas o efeito de outra. Por isso, os efeitos devem ser avaliados em conjunto.
 - **Distribuição da resposta.** A produção de ovos é assimétrica, com muitos valores próximos de zero e seis zeros exatos (Fig. 5a). Isso pede uma distribuição adequada à variável resposta ou uma transformação justificada.
-- **Comparações múltiplas.** Com quatro hipóteses e possíveis comparações entre transectos, a taxa de erro tipo I global deve ser controlada.
+- **Comparações múltiplas.** Com cinco hipóteses e possíveis comparações entre transectos, a taxa de erro tipo I global deve ser controlada.
 - **Variável derivada.** Os perfis CTD permitem classificar cada estação pela massa d'água da camada superficial (Polar ou Atlântica). Essa classificação pode substituir a temperatura média ou complementá-la no teste de H3.
 
 ### 10.2 Dados complementares que podem reduzir as limitações
@@ -276,7 +294,6 @@ As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da próp
 |---|---|---|
 | Batimetria contínua ao longo dos transectos | grade ETOPO 2022 completa (NOAA), obtida no R, por exemplo com o pacote `marmap` | fundo marinho real entre estações (Figura 2) |
 | Profundidade de integração da clorofila | relatório de dados biológicos da ARK V/2 ou contato com o AWI | confirmar a camada (provavelmente 0–100 m) |
-| Nutrientes inorgânicos das mesmas estações | já arquivado em `data/raw/pangaea/` (Kattner et al. 2016), em espera | explicar diferenças de clorofila (nutrientes limitam o fitoplâncton), se essa análise for incluída |
 | Vento e condições meteorológicas | König-Langlo (2005), PANGAEA, https://doi.org/10.1594/PANGAEA.269593 | avaliar a mistura da coluna d'água pelo vento |
 
 ## 11. Proveniência, licença e citação

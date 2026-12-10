@@ -68,14 +68,26 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 | Bloco | Observe |
 |---|---|
 | 1. Cabeçalho do PANGAEA | Abra o arquivo `.tab` no painel *Files* (botão *View File*) e localize uma linha como `PS13/039-1 * LATITUDE: 71.658330 …`. O script extrai esses valores com uma "expressão regular" (um molde de texto). Console: `72` estações de CTD. |
-| 2. Conferência cruzada | O mesmo cabeçalho é lido em dois arquivos do PANGAEA: CTD e nutrientes. Console: `idênticas em posição, data e profundidade: 47`. Se alguma estação divergisse, o `stopifnot()` interromperia o script. |
-| 3. Estação 105 | Ela não tem CTD; a posição vem do arquivo de nutrientes. Console: a distância até a posição de início anotada no relatório (`data/raw/cruise_report/`), cerca de 1,8 km, porque o PANGAEA registra o fim da estação. |
-| 3. Juntar | `merge()` une as duas tabelas pela coluna `station`. Console: `48 de 48`. |
-| 4. Distância | Para cada transecto, calcula os km até a estação mais a oeste. No Environment, abra `arkv_geo` e ordene por `dist_km`. |
-| 5. Rota do navio | Cria `cruise_track.csv` (3669 posições). |
+| 2. Conferência cruzada | O mesmo cabeçalho é lido em dois arquivos do PANGAEA: CTD e nutrientes. Console: `idênticas em posição, data e profundidade: 47`. |
+| 3. Posições do relatório | Abra `data/raw/cruise_report/stations_Spindler1989_annexA2.csv`: posições em graus e minutos (`71 39.7N`), como no relatório. A função `gm_para_graus()` converte para graus decimais. Console: a correção documentada da profundidade da estação 108. |
+| 3. Conferência com o PANGAEA | Console: `mediana 0.9 km; máximo 7.2 km (estação 110)` e a lista das estações a mais de 3 km. Abra `output/tables/table4_position_check.csv`. Acima de 10 km, o script pararia. |
+| 4. Juntar | `merge()` une as duas tabelas pela coluna `station`. Console: `48 de 48`. |
+| 5. Distância | Para cada transecto, calcula os km até a estação mais a oeste. No Environment, abra `arkv_geo` e ordene por `dist_km`. |
+| 6. Rota do navio | Cria `cruise_track.csv` (3669 posições). |
 
-**Verifique:** em `arkv_geo`, qual a latitude das estações do T4? Por que o T4 é chamado de transecto do Estreito de Fram?
-**Commit:** `Passo 2: coordenadas das 48 estações (PANGAEA + relatório)`
+**Verifique:** em `arkv_geo`, qual a latitude das estações do T4? Por que o T4 é chamado de transecto do Estreito de Fram? Na Tabela 4, por que a estação 110 é a mais distante do PANGAEA? (Dica: compare início e fim da estação 110 no relatório.)
+**Commit:** `Passo 2: coordenadas das 48 estações (relatório, conferidas com o PANGAEA)`
+
+---
+
+## Passo 2b · Nutrientes de cada estação (script 11)
+
+**Script:** `analysis/11_nutrients_by_station.R` (roda logo depois do passo 2, porque as Figuras 3, 4, 6 e 8 usam o resultado dele)
+**Objetivo:** resumir nitrato, silicato e fosfato de cada estação na camada de 0–80 m e achar a profundidade da nitraclina.
+
+**Observe:** no Console, `48 de 48` estações, de 6 a 12 garrafas na camada de 0–80 m e as medianas por transecto. Abra `data/processed/nutrients_0_80m.csv`.
+**Verifique:** qual transecto tem o nitrato mais baixo? Isso combina com a clorofila da Figura 4?
+**Commit:** `Passo 11: nutrientes de 0–80 m por estação`
 
 ---
 
@@ -169,7 +181,18 @@ O `ARKV.csv` não diz sobre qual camada `temp_mean` foi calculada. O script calc
 
 ---
 
-## Passo 11 · Das figuras às hipóteses
+## Passo 10b · Figura 8, cortes de nutrientes
+
+**Script:** `analysis/12_fig8_nutrient_sections.R`
+
+Mesmo método da Figura 7, agora para nitrato e silicato nos 200 m superiores. Os círculos brancos marcam a nitraclina.
+
+**Verifique:** onde a camada superficial está mais pobre em nitrato? Sob o gelo ou no mar aberto?
+**Commit:** `Passo 12: Figura 8`
+
+---
+
+## Passo final · Das figuras às hipóteses
 
 Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypotheses.md` e compare com as respostas do seu diário. Para cada hipótese, anote:
 
@@ -177,7 +200,7 @@ Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypothes
 2. qual referência de `papers/README.md` sustenta a hipótese;
 3. qual seria a hipótese nula.
 
-**Commit:** `Passo 11: hipóteses revisadas`
+**Commit:** `Passo final: hipóteses revisadas`
 
 ---
 

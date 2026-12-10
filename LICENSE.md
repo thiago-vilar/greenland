@@ -7,6 +7,7 @@ Este repositório reúne materiais de origens diferentes, cada um com a sua lice
 | Código (`R/`, `analysis/`) | MIT (texto abaixo) |
 | Documentação, figuras e tabelas geradas (`README.md`, `docs/`, `output/`, `data/processed/`) | Creative Commons Atribuição 4.0 Internacional (CC-BY 4.0), https://creativecommons.org/licenses/by/4.0/ |
 | Dados do PANGAEA (`data/raw/pangaea/`) | CC-BY 3.0, dos respectivos autores (ver `data/raw/MANIFEST.csv`) |
+| Transcrição do relatório (`data/raw/cruise_report/`) | fatos (datas, horas, posições, profundidades) extraídos de documento de acesso aberto, Spindler (1989), doi:10.2312/BzP_0059_1989; citar a fonte |
 | Camadas cartográficas (`data/raw/basemap/`) | domínio público (ETOPO 2022, NOAA NCEI; Natural Earth), via ggOceanMapsLargeData |
 | Fotografia do navio (`docs/img/`) | CC-BY 4.0, Alfred-Wegener-Institut / Folke Mehrtens |
 | `data/raw/ARKV.csv` | **direitos dos fornecedores originais**; não são relicenciados por este repositório (ver `data/raw/MANIFEST.csv`) |

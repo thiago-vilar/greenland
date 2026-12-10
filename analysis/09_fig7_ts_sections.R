@@ -34,7 +34,8 @@ ctd <- merge(ctd, est[ , c("station", "transect", "dist_km")], by = "station")
 ctd <- ctd[ctd$depth <= PROF_MAX & !is.na(ctd$temp) & !is.na(ctd$sal), ]
 write.csv(ctd, "data/processed/ctd_profiles_study_stations.csv", row.names = FALSE)
 cat("Estações do estudo com perfil de CTD:", length(unique(ctd$station)), "de 48\n")
-cat("Sem CTD:", setdiff(est$station, ctd$station), "\n")   # esperado: 105
+cat("Sem perfil de CTD no PANGAEA:", setdiff(est$station, ctd$station), "\n")   # esperado: 105
+# (o relatório, Spindler 1989, Tab. 9, lista um lance de CTD na 105, mas o perfil não foi publicado)
 
 # BLOCO 3. Interpolar para uma grade regular ------------------------------------------------
 # Os perfis são medidos em pontos isolados (as estações). Para desenhar um "corte"
@@ -72,7 +73,7 @@ g_sal  <- grade("sal")
 fundo <- do.call(rbind, lapply(split(est, est$transect), function(d) {
   data.frame(transect = d$transect[1],
              dist_km = c(d$dist_km, max(d$dist_km), min(d$dist_km)),
-             depth   = c(pmin(d$bottom_depth_m, PROF_MAX + 20), PROF_MAX + 20, PROF_MAX + 20))
+             depth   = c(pmin(d$bottom_depth_m, PROF_MAX), PROF_MAX, PROF_MAX))
 }))
 # Posição das estações (marcas no topo de cada painel)
 marcas <- est[ , c("transect", "dist_km", "station")]
@@ -118,9 +119,9 @@ fig7 <- (p_temp | p_sal) +
     caption = wrap(paste(
       "CTD profiles (Neil Brown Mark III B; Fahrbach 2010, doi:10.1594/PANGAEA.742613) at 47 of the",
       "48 stations, linearly interpolated onto a 2 km x 5 m grid between stations (no extrapolation).",
-      "Station 105 (T4) has no CTD cast and is marked with x; triangles mark the other stations.",
-      "Distance 0 km = westernmost (Greenland-side) station. Grey: sea floor below the bottom depth",
-      "recorded at the stations. Black lines: 0 °C isotherm and 34.4 isohaline; water colder than",
+      "Station 105 (T4) has no published CTD profile and is marked with x; triangles mark the other stations.",
+      "Distance 0 km = westernmost (Greenland-side) station; station positions and bottom depths from the cruise",
+      "report (Spindler 1989, Annex A.2). Grey: sea floor below the bottom depth recorded at the stations. Black lines: 0 °C isotherm and 34.4 isohaline; water colder than",
       "0 °C and fresher than 34.4 is Polar Water (definition used by Hirche et al. 1991), carried by the",
       "East Greenland Current. Warmer, saltier water is of Atlantic origin: the West Spitsbergen Current in",
       "the eastern part of T4, and Atlantic Intermediate Water beneath the Polar Water on T1-T3.",

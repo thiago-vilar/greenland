@@ -35,24 +35,23 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 - **Entradas:**
   - `arkv_clean.csv`;
-  - o conjunto de dados de oceanografia física da ARK V/2 (Fahrbach 2010, PANGAEA 742613);
-  - a rota do navio (Miller 2015, PANGAEA 855904);
-  - o registro de coleta de nutrientes da ARK V/2 (Kattner et al. 2016, PANGAEA 867129), do qual são usados apenas os metadados de posição, data e profundidade; os valores de nutrientes não são analisados nesta fase;
-  - a posição de início da estação 105, transcrita do relatório da expedição (Spindler 1989, Anexo A.2, p. 185), usada só como conferência.
+  - a lista de estações da ARK V/2 no relatório da expedição (Spindler 1989, Anexo A.2, p. 181–185), transcrita para `data/raw/cruise_report/stations_Spindler1989_annexA2.csv`: data, hora (GMT), posição e profundidade no início e no fim de cada uma das 48 estações, em graus e minutos, como no original;
+  - o conjunto de dados de oceanografia física da ARK V/2 (Fahrbach 2010, PANGAEA 742613) e o registro de coleta de nutrientes (Kattner et al. 2016, PANGAEA 867129), dos quais se usam, nesta etapa, apenas os metadados de posição, data e profundidade, para conferência;
+  - a rota do navio (Miller 2015, PANGAEA 855904).
 - **Procedimentos:**
   - Os números de estação do arquivo de dados (39–114) correspondem à numeração do navio (PS13/039–PS13/114).
-  - Do cabeçalho do arquivo PANGAEA são extraídos, por expressão regular, o rótulo do evento, a latitude, a longitude, a data/hora (UTC) e a elevação (profundidade local) de cada estação de CTD (72 eventos).
-  - Os mesmos campos são extraídos do arquivo de nutrientes (48 estações do estudo). Para as 47 estações presentes nos dois arquivos, exige-se que posição, data/hora e profundidade sejam idênticas; o script é interrompido se houver qualquer divergência.
-  - As posições são associadas aos dados biológicos pelo número da estação (*join*): 47 estações pelo arquivo de CTD e a estação 105, sem perfil de CTD, pelo arquivo de nutrientes. A posição registrada no PANGAEA para a estação 105 (78,963 °N; 0,295 °E) corresponde à posição de fim da estação no relatório; a distância até a posição de início é calculada e informada.
-  - Para cada estação, calcula-se a distância geodésica (WGS84) até a estação mais ocidental do mesmo transecto. Essa distância é a coordenada horizontal comum das Figuras 2, 4 e 7.
+  - **Posição adotada:** o início de cada estação no Anexo A.2, convertido de graus e minutos para graus decimais. Data/hora e profundidade local também vêm do início da estação, com uma exceção documentada: na estação 108 a profundidade do início (3987 m) é incompatível com a do fim (2567 m), com as vizinhas e com o PANGAEA, e usa-se a do fim. Uma única fonte, documental e completa, cobre assim as 48 estações.
+  - **Transcrição:** as páginas do anexo não têm camada de texto e foram transcritas por leitura das imagens (PDF do AWI, p. 183–187). A transcrição foi conferida com a Tab. 9 do mesmo relatório (lista de perfis CTD, com texto extraível), disponível para 41 das 48 estações.
+  - **Conferência com o PANGAEA:** do cabeçalho dos dois arquivos PANGAEA são extraídos, por expressão regular, estação, latitude, longitude, data/hora (UTC) e elevação. As 47 estações presentes nos dois arquivos devem ser idênticas entre si (o script para em caso de divergência). Em seguida, calcula-se a distância geodésica entre a posição do relatório e a do PANGAEA (CTD para 47 estações; nutrientes para a 105). Resultado: mediana de 0,9 km e máximo de 7,2 km (estação 110, em que o navio derivou 9,4 km entre o início e o fim). O script é interrompido se alguma distância passar de 10 km. A tabela completa é gravada em `output/tables/table4_position_check.csv`.
+  - Para cada estação, calcula-se a distância geodésica (WGS84) até a estação mais ocidental do mesmo transecto. Essa distância é a coordenada horizontal comum das Figuras 2, 4, 7 e 8.
   - A rota do navio (posições a cada 10 min, de 8 de junho a 5 de julho de 1988) é convertida em tabela.
-- **Produtos:** `data/processed/arkv_with_coordinates.csv` e `data/processed/cruise_track.csv`.
+- **Produtos:** `data/processed/arkv_with_coordinates.csv`, `data/processed/cruise_track.csv` e `output/tables/table4_position_check.csv`.
 
 ## 3. Figura 1, área de estudo (`03_fig1_study_area_map.R`)
 
 - **Conteúdo:** mapa com as classes de profundidade, a linha de costa, as geleiras, a rota do navio, os quatro transectos e as 48 estações.
 - **Correntes:** a Corrente da Groenlândia Oriental (EGC) e a Corrente de Spitsbergen Ocidental (WSC) aparecem como setas esquemáticas, com traçado baseado em Hirche et al. (1991, Fig. 1). Não representam medições.
-- **Complementos:** escala gráfica, indicação do norte e mapa de localização em projeção estereográfica polar.
+- **Complementos:** paralelos (a cada 2°) e meridianos (a cada 10°) desenhados sobre a batimetria, escala gráfica, indicação do norte e mapa de localização em projeção estereográfica polar. Na projeção usada os paralelos são curvos; os rótulos dos eixos valem na borda do mapa.
 
 ## 4. Figura 2, cortes esquemáticos dos transectos (`04_fig2_transect_schematic.R`)
 
@@ -63,17 +62,18 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ## 5. Figura 3, distribuição espacial das variáveis (`05_fig3_variable_maps.R`)
 
-- **Representação:** quatro mapas idênticos, recortados para a região amostrada. Em cada um, a cor das estações representa uma variável.
+- **Representação:** seis mapas idênticos, recortados para a região amostrada. Em cada um, a cor das estações representa uma variável: as quatro do arquivo de dados e, nos painéis (e) e (f), o nitrato e o silicato médios de 0–80 m (passo 11).
 - **Escalas de cor:** foram escolhidas segundo a distribuição de cada variável.
   - Produção de ovos: escala de raiz quadrada, para distinguir os valores baixos, que são frequentes.
   - Cobertura de gelo: sequencial de 0 a 1.
   - Clorofila integrada: escala logarítmica (amplitude de 7 a 211 mg m⁻²).
   - Temperatura: divergente, centrada em 0 °C.
+  - Nitrato e silicato: sequencial, do amarelo (concentração baixa) ao azul-escuro.
 - **Fundo e ordem de desenho:** a batimetria aparece em tons de cinza, para não competir com as escalas de cor dos dados. As estações são desenhadas em ordem crescente do valor, para que os valores altos não fiquem encobertos.
 
 ## 6. Figura 4, gradientes ao longo dos transectos (`06_fig4_along_transects.R`)
 
-- **Representação:** as quatro variáveis em função da distância à estação mais ocidental, com um painel por variável e uma linha por transecto.
+- **Representação:** as quatro variáveis do arquivo de dados e os nutrientes médios de 0–80 m (nitrato e silicato) em função da distância à estação mais ocidental, com um painel por variável e uma linha por transecto.
 - **Finalidade:** evidenciar os gradientes entre o setor coberto de gelo, junto à Groenlândia, e o mar aberto. A clorofila é mostrada em escala logarítmica.
 
 ## 7. Figura 5, distribuições por transecto (`07_fig5_distributions.R`)
@@ -84,12 +84,12 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ## 8. Figura 6, relações entre variáveis (`08_fig6_relationships.R`)
 
-- **Representação:** diagramas de dispersão da produção de ovos contra cada variável explicativa, e da clorofila contra a cobertura de gelo. Este último par permite examinar a associação entre duas variáveis explicativas, que é relevante para a especificação de modelos futuros.
+- **Representação:** diagramas de dispersão da produção de ovos contra cada variável explicativa, e da clorofila contra a cobertura de gelo. Este último par permite examinar a associação entre duas variáveis explicativas, que é relevante para a especificação de modelos futuros. Os painéis (e) e (f) mostram o nitrato de 0–80 m contra a cobertura de gelo e a clorofila contra o nitrato, para descrever a hipótese H5 (limitação do fitoplâncton por luz ou por nutriente).
 - **Natureza:** nenhuma reta ou curva é ajustada.
 
 ## 9. Figura 7, cortes de temperatura e salinidade (`09_fig7_ts_sections.R`)
 
-- **Entrada:** perfis de CTD (Neil Brown Mark III B; Fahrbach 2010), com resolução vertical de cerca de 5 m, em 47 das 48 estações (sem perfil na estação 105). Foram usados os 500 m superiores.
+- **Entrada:** perfis de CTD (Neil Brown Mark III B; Fahrbach 2010), com resolução vertical de cerca de 5 m, em 47 das 48 estações. A estação 105 não tem perfil publicado, embora o relatório registre um lance de CTD nela (Spindler 1989, Tab. 9). Foram usados os 500 m superiores. Cada perfil mantém a identidade da estação; a distância ao longo do transecto e o perfil do fundo vêm das posições e profundidades adotadas no passo 2.
 - **Interpolação:** a seção é construída em duas etapas, ambas por interpolação linear (`approx`):
   1. cada perfil é levado a uma grade vertical regular (passo de 5 m);
   2. em cada nível, os valores são interpolados entre estações ao longo da distância (passo de 2 km).
@@ -102,7 +102,22 @@ Descrição científica do processamento dos dados e da construção das figuras
 - **Objetivo:** identificar a camada da coluna d'água a que se refere a temperatura média do arquivo de dados, que não é informada.
 - **Procedimento:** para cada estação com perfil CTD (n = 47), calcula-se a temperatura média entre a superfície e profundidades crescentes (20, 30, 50, 80, 100, 150, 200, 300 e 500 m) e compara-se com `temp_mean` pela diferença absoluta (média, mediana e fração de estações com diferença ≤ 0,1 °C).
 - **Natureza:** comparação descritiva; nenhum teste é aplicado.
-- **Produto:** `output/tables/table3_temperature_layer_check.csv`. A menor diferença média ocorre para 0–80 m (0,24 °C), seguida de 0–100 m (0,25 °C). Isso é compatível com a coleta das fêmeas nos 80 m superiores (Spindler 1989).
+- **Produto:** `output/tables/table3_temperature_layer_check.csv`. A menor diferença média ocorre para 0–80 m (0,24 °C), seguida de 0–100 m (0,25 °C). Isso é compatível com a coleta das fêmeas nos 80 m superiores, com rede bongo (Hirche et al. 1991, Métodos).
+
+## 11. Nutrientes por estação (`11_nutrients_by_station.R`; executado logo após o passo 2)
+
+- **Entrada:** concentrações de nitrato (NO₃⁻), silicato (Si(OH)₄) e fosfato (PO₄³⁻) em amostras de garrafa (Kattner et al. 2016, PANGAEA 867129), nas 48 estações do estudo (864 amostras; 6 a 12 na camada de 0–80 m em cada estação; 1 valor de nitrato ausente).
+- **Camada de 0–80 m:** é a camada de coleta das fêmeas (Hirche et al. 1991) e a que melhor reproduz `temp_mean` (passo 10).
+- **Médias de 0–80 m:** o perfil de cada estação é interpolado linearmente de metro em metro (garrafas repetidas na mesma profundidade entram pela média; acima da garrafa mais rasa e abaixo da mais funda, repete-se o valor da garrafa mais próxima) e integrado pela regra do trapézio; a integral é dividida por 80 m.
+- **Nitraclina:** primeira profundidade, até 300 m, em que o nitrato excede em 1 µmol L⁻¹ o valor da garrafa mais rasa. Foi encontrada em todas as estações (3 a 52 m).
+- **Natureza:** descritiva. Os nutrientes não entram como variável explicativa da produção de ovos nesta fase.
+- **Produtos:** `data/processed/nutrients_0_80m.csv` (um registro por estação) e `data/processed/nutrient_profiles_study_stations.csv` (perfis até 300 m).
+
+## 12. Figura 8, cortes de nitrato e silicato (`12_fig8_nutrient_sections.R`)
+
+- **Representação:** seções de nitrato e silicato nos 200 m superiores de cada transecto, construídas como as da Figura 7 (interpolação linear em grade de 2 km × 5 m, sem extrapolação lateral). Acima da garrafa mais rasa repete-se o valor dela, para que a cor chegue à superfície.
+- **Elementos:** isolinhas a cada 2 µmol L⁻¹ (nitrato) e 1 µmol L⁻¹ (silicato); posição das estações; profundidade da nitraclina (círculos brancos).
+- **Natureza:** descritiva; nenhum teste é aplicado.
 
 ---
 
@@ -115,7 +130,7 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ## Reprodutibilidade
 
-- **Execução:** `analysis/run_all.R` executa os passos 1 a 10 em sequência, a partir apenas dos arquivos em `data/raw/`.
+- **Execução:** `analysis/run_all.R` executa os passos em sequência (01, 02, 11, 03 a 10 e 12), a partir apenas dos arquivos em `data/raw/`. O passo 11 roda logo após o 02 porque as Figuras 3, 4, 6 e 8 usam o resultado dele.
 - **Dados de entrada:** nenhum dado de entrada é alterado; todos os produtos intermediários são regenerados.
 - **Rede:** nenhuma etapa requer acesso à internet.
 
