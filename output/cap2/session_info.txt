@@ -1,5 +1,5 @@
 Registro da execução de analysis/cap2_estatistica/run_cap2.R
-Data e hora: 2026-12-10 17:58:25 -03
+Data e hora: 2026-12-10 19:30:37 -03
 R: R version 4.6.2 (2026-10-29 ucrt)
 Sistema: Windows 11 x64 (build 26300)
 

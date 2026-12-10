@@ -5,21 +5,20 @@
 "output/cap2/tables/table_c2_01_correlacoes.csv","analysis/cap2_estatistica/01_auditoria_dados.R","data/processed/cap2/tabela_analise.csv","c0eafdd90ce2f6650726fc9c192ce0f3",239
 "output/cap2/tables/table_c2_01_influencia.csv","analysis/cap2_estatistica/01_auditoria_dados.R","data/processed/cap2/tabela_analise.csv","6aa93173dafa2033e5d97b12e86980ed",1590
 "output/cap2/tables/table_c2_01_conferencia_hirche1991.csv","analysis/cap2_estatistica/01_auditoria_dados.R","data/processed/cap2/tabela_analise.csv; data/external/literatura/hirche1991_fig7c_leitura.csv; data/external/literatura/constantes_literatura.csv","1c08ee23f171be3c129bbf352fb86c1b",812
-"output/cap2/figures/fig_c2_01_audit.png","analysis/cap2_estatistica/01_auditoria_dados.R","data/processed/cap2/tabela_analise.csv","0bfb994575a9271c885212123e1beae0",274612
 "output/cap2/tables/table_c2_02_univariados.csv","analysis/cap2_estatistica/02_modelos_univariados.R","data/processed/cap2/tabela_analise.csv","63b11b93739b30e93f9c14a6cd4541c1",740
-"output/cap2/figures/fig_c2_02_food_response_models.png","analysis/cap2_estatistica/02_modelos_univariados.R","data/processed/cap2/tabela_analise.csv","9b586471bfae37dc83d88dc88adf6bb9",204157
+"output/cap2/figures/fig_c2_02_food_response_models.png","analysis/cap2_estatistica/02_modelos_univariados.R","data/processed/cap2/tabela_analise.csv","88549ec6c4a9d12b9a176877249ff9b1",285488
 "output/cap2/tables/table_c2_03_comparacao.csv","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","00ea914e313050d9479142275a73631c",1183
 "output/cap2/tables/table_c2_03_uma_variavel.csv","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","0875b2b76ebac44004a3944046612653",207
 "output/cap2/tables/table_c2_03_shapley.csv","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","69f2991a948ef88758712c1bb0f93f29",157
 "output/cap2/tables/table_c2_03_coeficientes.csv","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","a7a76dc5d60ce344bc179b09854a0c6a",269
 "output/cap2/tables/table_c2_03_moran.csv","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","3ad8059313bd7b7413d0ae42308848cb",202
-"output/cap2/figures/fig_c2_03_variable_importance.png","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","cbbf0cecc759693df3a419513beaa3ee",113205
+"output/cap2/figures/fig_c2_03_variable_importance.png","analysis/cap2_estatistica/03_modelos_multivariados.R","data/processed/cap2/tabela_analise.csv","a6f8b0d65c134e7dccbb9bf362a56f89",325790
 "output/cap2/tables/table_c2_04_contagem.csv","analysis/cap2_estatistica/04_desova_duas_partes.R","data/processed/cap2/tabela_analise.csv","dc4f874251dc627ae26da671080088a8",159
 "output/cap2/tables/table_c2_04_ocorrencia.csv","analysis/cap2_estatistica/04_desova_duas_partes.R","data/processed/cap2/tabela_analise.csv","b30cf8d00e8ffa07ac5a9c67f246ad12",820
 "output/cap2/tables/table_c2_04_quantidade.csv","analysis/cap2_estatistica/04_desova_duas_partes.R","data/processed/cap2/tabela_analise.csv","76ef27895198b72d67e47063aaaa654b",856
-"output/cap2/figures/fig_c2_04_spawning_probability.png","analysis/cap2_estatistica/04_desova_duas_partes.R","data/processed/cap2/tabela_analise.csv","dc919fa837fd05ac1a38826deb03433a",186709
+"output/cap2/figures/fig_c2_04_spawning_probability.png","analysis/cap2_estatistica/04_desova_duas_partes.R","data/processed/cap2/tabela_analise.csv","0a6eac46cd0ebaeedeb8a4606e36716e",285734
 "output/cap2/tables/table_c2_05_saturacao.csv","analysis/cap2_estatistica/05_resposta_alimento.R","data/processed/cap2/tabela_analise.csv; data/external/literatura/constantes_literatura.csv","dd9c94831a7e733a5e601f5cef22f982",2179
-"output/cap2/figures/fig_c2_05_food_saturation.png","analysis/cap2_estatistica/05_resposta_alimento.R","data/processed/cap2/tabela_analise.csv","8a8d42ed87f601dbbfa3ff5d74d67963",177446
+"output/cap2/figures/fig_c2_05_food_saturation.png","analysis/cap2_estatistica/05_resposta_alimento.R","data/processed/cap2/tabela_analise.csv","e9bc8cbf20052d08ab0b099c43f59843",188710
 "output/cap2/tables/table_c2_06_temperatura.csv","analysis/cap2_estatistica/06_temperatura_fisiologia.R","data/processed/cap2/tabela_analise.csv; data/external/literatura/constantes_literatura.csv","1cc793c08dd6fcb56ed6b820d9699925",526
 "output/cap2/tables/table_c2_07_permanova.csv","analysis/cap2_estatistica/07_estrutura_gelo_nutrientes.R","data/processed/cap2/tabela_analise.csv","b35f6c163da9e6a4c70a54eb85230b2a",323
 "output/cap2/tables/table_c2_07_gelo.csv","analysis/cap2_estatistica/07_estrutura_gelo_nutrientes.R","data/processed/cap2/tabela_analise.csv","e928668e5b8b538925852141e1a1ff06",188
