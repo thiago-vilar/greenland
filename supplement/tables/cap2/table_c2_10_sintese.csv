@@ -1,0 +1,7 @@
+"statement","evidence"
+"Water mass decides whether females spawn","no-spawning stations: 12 in Polar Water, 0 in non-Polar water; Polar effect -2.97 (CI -7.91 to -0.49)"
+"Where females spawn, food decides how much","log(Chl) among spawners 0.43 (CI 0.06 to 0.81), Gamma GLM with water mass"
+"Water mass also changes how much is spawned","Polar Water among spawners -0.43 (CI -1.05 to 0.23)"
+"Half-saturation of egg production (C50, Holling III)","21.3 mg m-2 (CI 14.9 to 34.9)"
+"Near-saturation of egg production (C90, Holling III)","63.8 mg m-2 (CI 44.6 to 104.7)"
+"Bloom phase (NO3 drawdown) as predictor, compared with chlorophyll","LOO log-loss for spawning: chlorophyll 0.356, drawdown 0.492, both 0.324; LOO RMSE of amount: 3.58, 3.57, 3.69 eggs"

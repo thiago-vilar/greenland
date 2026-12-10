@@ -1,0 +1,8 @@
+"variable","R2_log","LOO_RMSE_log"
+"Salinity",0.616,1.61
+"Chlorophyll",0.395,2.03
+"Water mass",0.386,2.04
+"NO3 drawdown",0.26,2.28
+"Transect",0.218,2.4
+"Temperature",0.17,2.35
+"Ice cover",0.062,2.53

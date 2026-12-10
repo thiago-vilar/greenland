@@ -26,7 +26,7 @@ suppressPackageStartupMessages({
 })
 
 # Pastas de saída: criadas se ainda não existirem (não apaga nada)
-for (pasta in c("data/processed", "output/figures", "output/tables")) {
+for (pasta in c("data/processed", "output/cap1/figures", "output/cap1/tables")) {
   dir.create(pasta, recursive = TRUE, showWarnings = FALSE)
 }
 
@@ -70,7 +70,7 @@ theme_set(
 
 # Salvar uma figura: um comando só, mesmo tamanho e resolução para todas.
 save_fig <- function(fig, nome, height) {
-  arquivo <- file.path("output/figures", paste0(nome, ".", FIG_FORMAT))
+  arquivo <- file.path("output/cap1/figures", paste0(nome, ".", FIG_FORMAT))
   if (FIG_FORMAT == "png") {
     ggsave(arquivo, fig, width = FIG_WIDTH, height = height, dpi = FIG_DPI,
            device = ragg::agg_png, bg = "white")

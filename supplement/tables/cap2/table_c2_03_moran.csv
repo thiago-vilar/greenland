@@ -1,0 +1,3 @@
+"model","n","observed_I","expected_I","p_two_sided"
+"robust MM: log(EPR + c) ~ log(Chl) + salinity + ice",47,-0.066,-0.022,0.57
+"OLS: log(EPR + c) ~ log(Chl) + salinity + ice",47,-0.066,-0.022,0.569

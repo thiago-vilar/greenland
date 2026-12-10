@@ -1,0 +1,19 @@
+"sample","model","n","quantity","estimate","ci_low","ci_high","n_valid","reference_hirche1991"
+"all stations","Holling type III",48,"Emax",5.74,3.87,8.6,9661,NA
+"all stations","Holling type III",48,"C50",21.27,14.86,34.91,9661,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"all stations","Holling type III",48,"C90",63.81,44.59,104.72,9661,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"all stations","Michaelis-Menten",48,"Emax",7.08,4.43,14.82,9398,NA
+"all stations","Michaelis-Menten",48,"C50",33.91,16.45,112.38,9398,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"all stations","Michaelis-Menten",48,"C90",305.2,148.04,1011.4,9398,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"all stations","Ivlev",48,"Emax",5.57,3.71,9.91,9277,NA
+"all stations","Ivlev",48,"C50",20.92,12.53,54.16,9277,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"all stations","Ivlev",48,"C90",69.5,41.61,179.91,9277,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"spawning stations","Holling type III",36,"Emax",5.53,3.69,8.25,9942,NA
+"spawning stations","Holling type III",36,"C50",17.4,9.15,31.39,9942,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"spawning stations","Holling type III",36,"C90",52.19,27.44,94.17,9942,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"spawning stations","Michaelis-Menten",36,"Emax",6.33,3.97,11.92,9844,NA
+"spawning stations","Michaelis-Menten",36,"C50",19.67,5.97,69.52,9844,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"spawning stations","Michaelis-Menten",36,"C90",177.01,53.69,625.65,9844,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"spawning stations","Ivlev",36,"Emax",5.38,3.63,8.76,9425,NA
+"spawning stations","Ivlev",36,"C50",15.38,7.89,39.76,9425,"spawning only above 20 (unit as printed: ug l-1; see literature README)"
+"spawning stations","Ivlev",36,"C90",51.08,26.22,132.07,9425,"spawning only above 20 (unit as printed: ug l-1; see literature README)"

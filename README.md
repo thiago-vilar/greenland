@@ -119,11 +119,11 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | Nutrientes | `data/raw/pangaea/Kattner_2016_…` | nitrato, nitrito, amônio, silicato e fosfato em garrafas, nas 48 estações; nitrato, silicato e fosfato são descritos (passo 11 e Figura 8); posições usadas como conferência |
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
 
-Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv), com origem, DOI, licença, data de obtenção e impressão digital (MD5); ver a seção 11. As referências completas, com links de acesso e licenças, estão em [`papers/README.md`](papers/README.md). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
+Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv), com origem, DOI, licença, data de obtenção e impressão digital (MD5); ver a seção 11. As referências completas estão em [`papers/referencias_ABNT.md`](papers/referencias_ABNT.md) (ABNT NBR 6023:2018) e [`papers/referencias.bib`](papers/referencias.bib); links de acesso, licenças e o uso de cada uma no estudo, em [`papers/README.md`](papers/README.md). Todas as tabelas, os dados e os registros de origem estão reunidos, com MD5, em [`supplement/`](supplement/). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
 
 ## 5. Área de estudo
 
-![Figura 1](output/figures/fig1_study_area_map.png)
+![Figura 1](output/cap1/figures/fig1_study_area_map.png)
 
 | Transecto | Latitude | Período (1988) | Estações | Extensão |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ Em todos os transectos, o navio trabalhou de leste (mar aberto) para oeste (plat
 
 ## 6. Métodos
 
-O processamento é feito em doze scripts de R, executados em sequência por `analysis/run_all.R` (o passo 11 roda logo após o 2), que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
+O processamento é feito em doze scripts de R, executados em sequência por `analysis/cap1_descritivo/run_cap1.R` (o passo 11 roda logo após o 2), que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
 
 | Passo | Script | Procedimento | Produto |
 |---|---|---|---|
@@ -163,37 +163,37 @@ Esta fase usa apenas **estatística descritiva** (medianas, amplitudes e gráfic
 
 ### Figura 2. Cortes esquemáticos dos transectos
 
-![Figura 2](output/figures/fig2_transect_schematic.png)
+![Figura 2](output/cap1/figures/fig2_transect_schematic.png)
 
 Cada transecto visto em corte, com a profundidade local de cada estação e a cobertura de gelo na superfície.
 
 ### Figura 3. Distribuição espacial das variáveis
 
-![Figura 3](output/figures/fig3_variable_maps.png)
+![Figura 3](output/cap1/figures/fig3_variable_maps.png)
 
 ### Figura 4. Gradientes ao longo dos transectos
 
-![Figura 4](output/figures/fig4_along_transects.png)
+![Figura 4](output/cap1/figures/fig4_along_transects.png)
 
 Variação de cada variável entre o setor coberto de gelo, junto à Groenlândia (0 km), e o mar aberto.
 
 ### Figura 5. Distribuições por transecto
 
-![Figura 5](output/figures/fig5_distributions.png)
+![Figura 5](output/cap1/figures/fig5_distributions.png)
 
 ### Figura 6. Relações entre as variáveis
 
-![Figura 6](output/figures/fig6_relationships.png)
+![Figura 6](output/cap1/figures/fig6_relationships.png)
 
 ### Figura 7. Massas d'água
 
-![Figura 7](output/figures/fig7_ts_sections.png)
+![Figura 7](output/cap1/figures/fig7_ts_sections.png)
 
 Temperatura e salinidade nos 500 m superiores. As linhas pretas delimitam a Água Polar (T < 0 °C e S < 34,4).
 
 ### Figura 8. Nutrientes
 
-![Figura 8](output/figures/fig8_nutrient_sections.png)
+![Figura 8](output/cap1/figures/fig8_nutrient_sections.png)
 
 Nitrato e silicato nos 200 m superiores, com a profundidade da nitraclina em cada estação.
 
@@ -235,7 +235,7 @@ Requisitos: R ≥ 4.3 e RStudio. Os pacotes necessários são instalados automat
 
 1. Clone o repositório: `git clone https://github.com/thiago-vilar/greenland.git`
 2. Abra `greenland.Rproj` no RStudio.
-3. Execute `analysis/run_all.R` (botão **Source**). O script confere os dados de entrada contra `data/raw/MANIFEST.csv`, gera todas as tabelas e as oito figuras em menos de um minuto, a partir apenas dos arquivos de `data/raw/` e sem acesso à internet, e registra a execução em `output/lineage.csv` e `output/session_info.txt`.
+3. Execute `analysis/cap1_descritivo/run_cap1.R` (botão **Source**). O script confere os dados de entrada contra `data/raw/MANIFEST.csv`, gera todas as tabelas e as oito figuras em menos de um minuto, a partir apenas dos arquivos de `data/raw/` e sem acesso à internet, e registra a execução em `output/cap1/lineage.csv` e `output/cap1/session_info.txt`.
 
 Para executar e compreender cada etapa separadamente, siga o roteiro [`docs/tutorial_rstudio.md`](docs/tutorial_rstudio.md).
 
@@ -247,16 +247,20 @@ greenland/
 ├── LICENSE.md                      licenças (código, documentação, dados de terceiros)
 ├── CITATION.cff                    como citar este repositório e as fontes de dados
 ├── R/setup.R                       configurações comuns (pacotes, projeção, cores, estilo)
+├── R/cap2_setup.R                  pacotes, constantes e funções do Capítulo 2
 ├── R/provenance.R                  conferência das entradas e registro da linhagem
-├── analysis/                       scripts 00 a 12 e run_all.R
+├── analysis/
+│   ├── cap1_descritivo/            Capítulo 1: scripts 00 a 12 e run_cap1.R
+│   └── cap2_estatistica/           Capítulo 2: scripts 00 a 11 e run_cap2.R (ver Readme2.md)
 ├── data/
 │   ├── raw/                        dados originais (não editados) e MANIFEST.csv
-│   └── processed/                  tabelas geradas pelos scripts
+│   ├── external/literatura/        valores tirados de artigos, com fonte, página e MANIFEST.csv
+│   └── processed/                  tabelas geradas pelos scripts (cap2/ = tabela de análise)
 ├── output/
-│   ├── figures/                    Figuras 1 a 8 (PNG, 300 dpi)
-│   ├── tables/                     Tabelas 1 a 4
-│   ├── lineage.csv                 produto → script → entradas, com MD5
-│   └── session_info.txt            versões do R e dos pacotes da última execução
+│   ├── cap1/                       Figuras 1 a 8, Tabelas 1 a 4, lineage.csv, session_info.txt
+│   └── cap2/                       tabelas, figuras e registro de execução do Capítulo 2
+├── supplement/                     material suplementar: tabelas CSV, dados e registros, com INDEX.csv (MD5)
+├── Readme2.md                      Capítulo 2: métodos, resultados e limitações das análises estatísticas
 ├── docs/
 │   ├── methods.md                  descrição científica dos procedimentos
 │   ├── data_provenance.md          cadeia completa: fonte → dado bruto → produto
@@ -264,10 +268,15 @@ greenland/
 │   ├── hypotheses.md               desenvolvimento das hipóteses
 │   ├── tutorial_rstudio.md         roteiro de execução passo a passo
 │   └── img/                        imagens da documentação
-└── papers/README.md                referências com links de acesso
+└── papers/
+    ├── README.md                   fontes, links de acesso e uso de cada referência no estudo
+    ├── referencias_ABNT.md         lista única de referências (ABNT NBR 6023:2018)
+    └── referencias.bib             a mesma lista em BibTeX
 ```
 
 ## 10. Próxima etapa: hipóteses para a fase inferencial
+
+> **Capítulo 2.** As análises estatísticas, com métodos, resultados e limitações, estão em [`Readme2.md`](Readme2.md). Lá as hipóteses abaixo foram reformuladas para incluir a massa d'água e a fase da floração; esta seção fica como registro da formulação inicial.
 
 As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da própria campanha. Elas orientam a fase seguinte, em que serão testadas formalmente. O desenvolvimento completo está em [`docs/hypotheses.md`](docs/hypotheses.md).
 
@@ -303,8 +312,8 @@ A rastreabilidade da fonte até cada resultado é garantida por três registros,
 | Elo | Registro |
 |---|---|
 | Fonte → dado bruto | [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv): origem, DOI, licença, data e forma de obtenção e MD5 de cada arquivo de entrada; conferido automaticamente no início de cada execução |
-| Dado bruto → resultado | scripts de `analysis/` e `output/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas |
-| Ambiente | `output/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
+| Dado bruto → resultado | scripts de `analysis/` e `output/cap1/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas |
+| Ambiente | `output/cap1/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
 
 **Pendência.** A fonte primária e as condições de redistribuição de `ARKV.csv` ainda precisam ser confirmadas com quem forneceu os dados. Até lá, esse arquivo não é relicenciado por este repositório.
 

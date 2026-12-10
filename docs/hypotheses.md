@@ -1,5 +1,7 @@
 # Hipóteses da dinâmica ecológica
 
+> **Registro da formulação inicial (Capítulo 1).** As hipóteses testadas, reformuladas com a massa d'água e a fase da floração, e os resultados estão em [`Readme2.md`](../Readme2.md).
+
 *Construídas a partir das Figuras 1–7 e da literatura da própria campanha. Nenhum teste estatístico foi feito ainda: aqui só dizemos o que esperamos e o que os gráficos sugerem.*
 
 ## A pergunta

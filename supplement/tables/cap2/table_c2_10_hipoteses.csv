@@ -1,0 +1,6 @@
+"hypothesis","effect","p_raw","p_holm","decision"
+"H1 food: egg production rises with chlorophyll and saturates","log(Chl) slope 0.74 (FRB CI 0.32 to 1.20); LOO error saturating 2.87 vs linear 3.34",0.00497,0.0149,"supported"
+"H2 spawning is less likely in Polar Water at equal chlorophyll","Polar Water -2.97 (CI -7.91 to -0.49) on log-odds",0.0166,0.0332,"supported"
+"H3 temperature effect does not exceed the physiological one","temperature 0.109 per degC (CI -0.096 to 0.330); physiological 0.169; TOST equivalence p 0.308",0.308,0.308,"inconclusive: data cannot exclude the physiological effect"
+"H4 environment differs between water masses","pseudo-F 25.63, R2 0.363; PERMDISP p 0.5588",1e-04,4e-04,"supported"
+"H5 (exploratory) ice delays the bloom: less chlorophyll and less nitrate used under ice","ice on log(Chl) -0.68 (CI -1.60 to 0.18); ice on NO3 drawdown -0.25 (CI -0.37 to -0.12)",0.112,NA,"partly consistent (exploratory)"

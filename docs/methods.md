@@ -28,8 +28,8 @@ Descrição científica do processamento dos dados e da construção das figuras
   - Calcula estatísticas descritivas por transecto: mediana, mínimo e máximo.
 - **Produtos:**
   - `data/processed/arkv_clean.csv`;
-  - `output/tables/table1_data_dictionary.csv`, o dicionário de dados com descrição, unidade e papel de cada variável;
-  - `output/tables/table2_summary_by_transect.csv`.
+  - `output/cap1/tables/table1_data_dictionary.csv`, o dicionário de dados com descrição, unidade e papel de cada variável;
+  - `output/cap1/tables/table2_summary_by_transect.csv`.
 
 ## 2. Georreferenciamento das estações (`02_station_coordinates.R`)
 
@@ -42,10 +42,10 @@ Descrição científica do processamento dos dados e da construção das figuras
   - Os números de estação do arquivo de dados (39–114) correspondem à numeração do navio (PS13/039–PS13/114).
   - **Posição adotada:** o início de cada estação no Anexo A.2, convertido de graus e minutos para graus decimais. Data/hora e profundidade local também vêm do início da estação, com uma exceção documentada: na estação 108 a profundidade do início (3987 m) é incompatível com a do fim (2567 m), com as vizinhas e com o PANGAEA, e usa-se a do fim. Uma única fonte, documental e completa, cobre assim as 48 estações.
   - **Transcrição:** as páginas do anexo não têm camada de texto e foram transcritas por leitura das imagens (PDF do AWI, p. 183–187). A transcrição foi conferida com a Tab. 9 do mesmo relatório (lista de perfis CTD, com texto extraível), disponível para 41 das 48 estações.
-  - **Conferência com o PANGAEA:** do cabeçalho dos dois arquivos PANGAEA são extraídos, por expressão regular, estação, latitude, longitude, data/hora (UTC) e elevação. As 47 estações presentes nos dois arquivos devem ser idênticas entre si (o script para em caso de divergência). Em seguida, calcula-se a distância geodésica entre a posição do relatório e a do PANGAEA (CTD para 47 estações; nutrientes para a 105). Resultado: mediana de 0,9 km e máximo de 7,2 km (estação 110, em que o navio derivou 9,4 km entre o início e o fim). O script é interrompido se alguma distância passar de 10 km. A tabela completa é gravada em `output/tables/table4_position_check.csv`.
+  - **Conferência com o PANGAEA:** do cabeçalho dos dois arquivos PANGAEA são extraídos, por expressão regular, estação, latitude, longitude, data/hora (UTC) e elevação. As 47 estações presentes nos dois arquivos devem ser idênticas entre si (o script para em caso de divergência). Em seguida, calcula-se a distância geodésica entre a posição do relatório e a do PANGAEA (CTD para 47 estações; nutrientes para a 105). Resultado: mediana de 0,9 km e máximo de 7,2 km (estação 110, em que o navio derivou 9,4 km entre o início e o fim). O script é interrompido se alguma distância passar de 10 km. A tabela completa é gravada em `output/cap1/tables/table4_position_check.csv`.
   - Para cada estação, calcula-se a distância geodésica (WGS84) até a estação mais ocidental do mesmo transecto. Essa distância é a coordenada horizontal comum das Figuras 2, 4, 7 e 8.
   - A rota do navio (posições a cada 10 min, de 8 de junho a 5 de julho de 1988) é convertida em tabela.
-- **Produtos:** `data/processed/arkv_with_coordinates.csv`, `data/processed/cruise_track.csv` e `output/tables/table4_position_check.csv`.
+- **Produtos:** `data/processed/arkv_with_coordinates.csv`, `data/processed/cruise_track.csv` e `output/cap1/tables/table4_position_check.csv`.
 
 ## 3. Figura 1, área de estudo (`03_fig1_study_area_map.R`)
 
@@ -102,7 +102,7 @@ Descrição científica do processamento dos dados e da construção das figuras
 - **Objetivo:** identificar a camada da coluna d'água a que se refere a temperatura média do arquivo de dados, que não é informada.
 - **Procedimento:** para cada estação com perfil CTD (n = 47), calcula-se a temperatura média entre a superfície e profundidades crescentes (20, 30, 50, 80, 100, 150, 200, 300 e 500 m) e compara-se com `temp_mean` pela diferença absoluta (média, mediana e fração de estações com diferença ≤ 0,1 °C).
 - **Natureza:** comparação descritiva; nenhum teste é aplicado.
-- **Produto:** `output/tables/table3_temperature_layer_check.csv`. A menor diferença média ocorre para 0–80 m (0,24 °C), seguida de 0–100 m (0,25 °C). Isso é compatível com a coleta das fêmeas nos 80 m superiores, com rede bongo (Hirche et al. 1991, Métodos).
+- **Produto:** `output/cap1/tables/table3_temperature_layer_check.csv`. A menor diferença média ocorre para 0–80 m (0,24 °C), seguida de 0–100 m (0,25 °C). Isso é compatível com a coleta das fêmeas nos 80 m superiores, com rede bongo (Hirche et al. 1991, Métodos).
 
 ## 11. Nutrientes por estação (`11_nutrients_by_station.R`; executado logo após o passo 2)
 
@@ -121,19 +121,24 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ---
 
+## Capítulo 2 (análises estatísticas)
+
+Os métodos de cada script de `analysis/cap2_estatistica/` (00 a 11), as hipóteses e os resultados estão em [`Readme2.md`](../Readme2.md), seções 3 e 4. O passo 11 monta a pasta `supplement/`.
+
 ## Rastreabilidade
 
-- **Conferência das entradas:** `run_all.R` chama `verify_inputs()` (`R/provenance.R`), que compara o MD5 de cada arquivo de `data/raw/` com `data/raw/MANIFEST.csv` e interrompe a execução em caso de diferença ou ausência.
-- **Registro da linhagem:** ao final, `record_run()` grava `output/lineage.csv` (produto, script, entradas e MD5 de cada produto) e `output/session_info.txt` (versões do R, dos pacotes e de GEOS/GDAL/PROJ).
+- **Conferência das entradas:** `run_cap1.R` chama `verify_inputs()` (`R/provenance.R`), que compara o MD5 de cada arquivo de `data/raw/` com `data/raw/MANIFEST.csv` e interrompe a execução em caso de diferença ou ausência.
+- **Registro da linhagem:** ao final, `record_run()` grava `output/cap1/lineage.csv` (produto, script, entradas e MD5 de cada produto) e `output/cap1/session_info.txt` (versões do R, dos pacotes e de GEOS/GDAL/PROJ).
 - **Integridade no Git:** `.gitattributes` desativa a conversão de fim de linha em `data/raw/`, preservando os MD5 em qualquer clone.
+- **Capítulo 2:** `run_cap2.R` confere também `data/external/literatura/MANIFEST.csv` e o MD5 dos produtos do Capítulo 1 que usa; grava `output/cap2/lineage.csv`, `output/cap2/session_info.txt` e a pasta `supplement/` com `INDEX.csv`.
 - A cadeia completa está descrita em `docs/data_provenance.md`.
 
 ## Reprodutibilidade
 
-- **Execução:** `analysis/run_all.R` executa os passos em sequência (01, 02, 11, 03 a 10 e 12), a partir apenas dos arquivos em `data/raw/`. O passo 11 roda logo após o 02 porque as Figuras 3, 4, 6 e 8 usam o resultado dele.
+- **Execução:** `analysis/cap1_descritivo/run_cap1.R` executa os passos em sequência (01, 02, 11, 03 a 10 e 12), a partir apenas dos arquivos em `data/raw/`. O passo 11 roda logo após o 02 porque as Figuras 3, 4, 6 e 8 usam o resultado dele.
 - **Dados de entrada:** nenhum dado de entrada é alterado; todos os produtos intermediários são regenerados.
 - **Rede:** nenhuma etapa requer acesso à internet.
 
 ## Referências
 
-Ver a lista completa no [README](../README.md#referências) e em [`papers/README.md`](../papers/README.md).
+Ver [`papers/referencias_ABNT.md`](../papers/referencias_ABNT.md) (ABNT) e [`papers/README.md`](../papers/README.md) (links e uso).

@@ -1,0 +1,12 @@
+"model","term","estimate","ci_low","ci_high","p_profile","n"
+"chlorophyll only","(Intercept)",-8.008,-15.277,-3.262,0.000116,47
+"chlorophyll only","lchl",3.341,1.497,6.363,2.84e-06,47
+"chlorophyll + water mass","(Intercept)",-3.158,-11.441,3.39,0.327,47
+"chlorophyll + water mass","lchl",2.321,0.653,5.964,0.00161,47
+"chlorophyll + water mass","water_masspolar",-2.966,-7.91,-0.487,0.0166,47
+"chlorophyll + salinity","(Intercept)",-193.057,-402.597,-67.517,0.000742,47
+"chlorophyll + salinity","lchl",1.338,-0.443,4.854,0.169,47
+"chlorophyll + salinity","s80",5.574,1.826,11.732,0.00133,47
+"chlorophyll + NO3 drawdown","(Intercept)",-10.965,-21.906,-4.631,4.08e-05,47
+"chlorophyll + NO3 drawdown","lchl",3.039,1.128,6.198,0.000125,47
+"chlorophyll + NO3 drawdown","no3_drawdown",5.325,-0.365,12.744,0.0664,47

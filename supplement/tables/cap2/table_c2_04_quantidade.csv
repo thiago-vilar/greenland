@@ -1,0 +1,12 @@
+"model","term","estimate","ci_low","ci_high","p_wald","dev_expl","n"
+"chlorophyll only","(Intercept)",-0.258,-1.548,1.091,0.667,0.117,35
+"chlorophyll only","lchl",0.438,0.075,0.807,0.0114,0.117,35
+"chlorophyll + water mass","(Intercept)",-0.11,-1.453,1.287,0.869,0.157,35
+"chlorophyll + water mass","lchl",0.433,0.062,0.808,0.0185,0.157,35
+"chlorophyll + water mass","water_masspolar",-0.434,-1.053,0.228,0.196,0.157,35
+"chlorophyll + salinity","(Intercept)",-33.878,-76.745,10.096,0.179,0.172,35
+"chlorophyll + salinity","lchl",0.394,0.03,0.773,0.0338,0.172,35
+"chlorophyll + salinity","s80",0.98,-0.3,2.236,0.182,0.172,35
+"chlorophyll + temperature","(Intercept)",-0.45,-1.757,0.971,0.482,0.142,35
+"chlorophyll + temperature","lchl",0.493,0.108,0.869,0.00841,0.142,35
+"chlorophyll + temperature","temp_mean",0.111,-0.094,0.334,0.359,0.142,35

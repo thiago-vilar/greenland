@@ -1,0 +1,5 @@
+"water_mass","chl_class","no_spawning","spawning"
+"nao_polar","chl < 20",0,5
+"polar","chl < 20",12,6
+"nao_polar","chl >= 20",0,18
+"polar","chl >= 20",0,6

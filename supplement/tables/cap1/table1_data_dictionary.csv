@@ -1,0 +1,7 @@
+"column","original","description","unit","role"
+"transect","Transect","Hydrobiological transect (T1 southernmost, T4 northernmost)","–","grouping"
+"station","Station","Polarstern station number (PS13/xxx)","–","identifier"
+"egg_production","eggs fem day","Egg production rate of Calanus finmarchicus females","eggs female-1 day-1","response"
+"ice_cover","ice cover","Fraction of the sea surface covered by ice","0–1","explanatory"
+"chl_integrated","chl int","Chlorophyll a integrated over the water column","mg m-2","explanatory"
+"temp_mean","Tmean","Mean water-column temperature","°C","explanatory"

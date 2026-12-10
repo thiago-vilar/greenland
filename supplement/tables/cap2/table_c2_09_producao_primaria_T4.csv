@@ -1,0 +1,5 @@
+"pair","n","rho","ci_low","ci_high","p"
+"egg production vs primary production",18,0.68,0.34,0.84,0.00191
+"egg production vs chlorophyll",18,0.64,0.25,0.86,0.00399
+"primary production vs chlorophyll",18,0.83,0.61,0.93,1.8e-05
+"primary production vs NO3 drawdown",18,0.48,0.06,0.72,0.0449

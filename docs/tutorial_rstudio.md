@@ -43,7 +43,7 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 ## Passo 1 · Importar e conferir os dados
 
-**Script:** `analysis/01_import_check.R`
+**Script:** `analysis/cap1_descritivo/01_import_check.R`
 **Objetivo:** ler o arquivo bruto, dar nomes simples às colunas e verificar se os dados estão completos e coerentes.
 
 | Bloco | Execute | Observe |
@@ -52,9 +52,9 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 | 1. Ler o arquivo | linhas do bloco 1 | Console: `48 6` e a estrutura (`str`). Repare que os nomes originais têm espaços. |
 | 2. Nomes simples | bloco 2 | Clique em `arkv` no Environment: os nomes mudaram. `transect` agora é um fator (T1–T4). |
 | 3. Conferências | bloco 3 | Se nada aparecer em vermelho, todas as condições do `stopifnot()` são verdadeiras. Console: `10 11 8 19` e `6` estações com produção zero. |
-| 4–6. Salvar | blocos 4 a 6 | Painel *Files*: surgem `data/processed/arkv_clean.csv` e duas tabelas em `output/tables/`. |
+| 4–6. Salvar | blocos 4 a 6 | Painel *Files*: surgem `data/processed/arkv_clean.csv` e duas tabelas em `output/cap1/tables/`. |
 
-**Verifique:** abra `output/tables/table2_summary_by_transect.csv`. Qual transecto tem a maior mediana de clorofila?
+**Verifique:** abra `output/cap1/tables/table2_summary_by_transect.csv`. Qual transecto tem a maior mediana de clorofila?
 **Experimente:** mude uma condição do `stopifnot()` para algo falso (por exemplo, `nrow(arkv) == 50`) e rode de novo. Veja a mensagem de erro e depois desfaça a mudança.
 **Commit:** `Passo 1: importação e controle de qualidade do ARKV.csv`
 
@@ -62,7 +62,7 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 ## Passo 2 · Encontrar a posição de cada estação
 
-**Script:** `analysis/02_station_coordinates.R`
+**Script:** `analysis/cap1_descritivo/02_station_coordinates.R`
 **Objetivo:** associar cada estação à sua latitude e longitude reais, usando o número da estação.
 
 | Bloco | Observe |
@@ -70,7 +70,7 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 | 1. Cabeçalho do PANGAEA | Abra o arquivo `.tab` no painel *Files* (botão *View File*) e localize uma linha como `PS13/039-1 * LATITUDE: 71.658330 …`. O script extrai esses valores com uma "expressão regular" (um molde de texto). Console: `72` estações de CTD. |
 | 2. Conferência cruzada | O mesmo cabeçalho é lido em dois arquivos do PANGAEA: CTD e nutrientes. Console: `idênticas em posição, data e profundidade: 47`. |
 | 3. Posições do relatório | Abra `data/raw/cruise_report/stations_Spindler1989_annexA2.csv`: posições em graus e minutos (`71 39.7N`), como no relatório. A função `gm_para_graus()` converte para graus decimais. Console: a correção documentada da profundidade da estação 108. |
-| 3. Conferência com o PANGAEA | Console: `mediana 0.9 km; máximo 7.2 km (estação 110)` e a lista das estações a mais de 3 km. Abra `output/tables/table4_position_check.csv`. Acima de 10 km, o script pararia. |
+| 3. Conferência com o PANGAEA | Console: `mediana 0.9 km; máximo 7.2 km (estação 110)` e a lista das estações a mais de 3 km. Abra `output/cap1/tables/table4_position_check.csv`. Acima de 10 km, o script pararia. |
 | 4. Juntar | `merge()` une as duas tabelas pela coluna `station`. Console: `48 de 48`. |
 | 5. Distância | Para cada transecto, calcula os km até a estação mais a oeste. No Environment, abra `arkv_geo` e ordene por `dist_km`. |
 | 6. Rota do navio | Cria `cruise_track.csv` (3669 posições). |
@@ -82,7 +82,7 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 ## Passo 2b · Nutrientes de cada estação (script 11)
 
-**Script:** `analysis/11_nutrients_by_station.R` (roda logo depois do passo 2, porque as Figuras 3, 4, 6 e 8 usam o resultado dele)
+**Script:** `analysis/cap1_descritivo/11_nutrients_by_station.R` (roda logo depois do passo 2, porque as Figuras 3, 4, 6 e 8 usam o resultado dele)
 **Objetivo:** resumir nitrato, silicato e fosfato de cada estação na camada de 0–80 m e achar a profundidade da nitraclina.
 
 **Observe:** no Console, `48 de 48` estações, de 6 a 12 garrafas na camada de 0–80 m e as medianas por transecto. Abra `data/processed/nutrients_0_80m.csv`.
@@ -93,7 +93,7 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 ## Passo 3 · Figura 1, área de estudo
 
-**Script:** `analysis/03_fig1_study_area_map.R`
+**Script:** `analysis/cap1_descritivo/03_fig1_study_area_map.R`
 
 Um mapa em `ggplot2` é construído em **camadas**, somadas com `+`, de baixo para cima: batimetria → continentes → geleiras → rota → correntes → estações → rótulos.
 
@@ -106,7 +106,7 @@ ggplot() + geom_sf(data = base$bathy, aes(fill = depth_class), colour = NA) +
 
 Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, depois `+ geom_sf(data = est_sf)`.
 
-**Rode o script inteiro** (Source) e abra `output/figures/fig1_study_area_map.png`.
+**Rode o script inteiro** (Source) e abra `output/cap1/figures/fig1_study_area_map.png`.
 **Experimente:** troque `COL_TRANSECT` em `R/setup.R` por outras cores e rode de novo. Desfaça depois.
 **Commit:** `Passo 3: Figura 1 – mapa da área de estudo`
 
@@ -114,7 +114,7 @@ Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, d
 
 ## Passo 4 · Figura 2, desenho esquemático dos transectos
 
-**Script:** `analysis/04_fig2_transect_schematic.R`
+**Script:** `analysis/cap1_descritivo/04_fig2_transect_schematic.R`
 
 | Bloco | Ideia |
 |---|---|
@@ -130,7 +130,7 @@ Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, d
 
 ## Passo 5 · Figura 3, mapas das variáveis
 
-**Script:** `analysis/05_fig3_variable_maps.R`
+**Script:** `analysis/cap1_descritivo/05_fig3_variable_maps.R`
 
 O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variável. O bloco 3 chama a função quatro vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
 
@@ -154,7 +154,7 @@ Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
 
 ## Passo 9 · Figura 7, cortes de temperatura e salinidade
 
-**Script:** `analysis/09_fig7_ts_sections.R`
+**Script:** `analysis/cap1_descritivo/09_fig7_ts_sections.R`
 
 | Bloco | Observe |
 |---|---|
@@ -171,7 +171,7 @@ Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
 
 ## Passo 10 · Qual camada de água a temperatura média representa?
 
-**Script:** `analysis/10_check_temperature_layer.R`
+**Script:** `analysis/cap1_descritivo/10_check_temperature_layer.R`
 
 O `ARKV.csv` não diz sobre qual camada `temp_mean` foi calculada. O script calcula a temperatura média do CTD em várias camadas e compara cada uma com `temp_mean`.
 
@@ -183,7 +183,7 @@ O `ARKV.csv` não diz sobre qual camada `temp_mean` foi calculada. O script calc
 
 ## Passo 10b · Figura 8, cortes de nutrientes
 
-**Script:** `analysis/12_fig8_nutrient_sections.R`
+**Script:** `analysis/cap1_descritivo/12_fig8_nutrient_sections.R`
 
 Mesmo método da Figura 7, agora para nitrato e silicato nos 200 m superiores. Os círculos brancos marcam a nitraclina.
 
@@ -204,15 +204,26 @@ Leia `docs/methods.md` (descrição científica de cada script) e `docs/hypothes
 
 ---
 
-## Rastreabilidade: o que o `run_all.R` confere e registra
+## Rastreabilidade: o que o `run_cap1.R` confere e registra
 
-Ao rodar `analysis/run_all.R`:
+Ao rodar `analysis/cap1_descritivo/run_cap1.R`:
 
 1. **Antes da análise**, o Console mostra `Arquivos de entrada conferidos com data/raw/MANIFEST.csv: 11 de 11`. Cada arquivo de dados é comparado com a sua "impressão digital" (MD5) registrada no manifesto.
-2. **Depois da análise**, aparecem `output/lineage.csv` (cada figura e tabela, o script que a gerou e as entradas usadas) e `output/session_info.txt` (versões do R e dos pacotes).
+2. **Depois da análise**, aparecem `output/cap1/lineage.csv` (cada figura e tabela, o script que a gerou e as entradas usadas) e `output/cap1/session_info.txt` (versões do R e dos pacotes).
 
 Abra os dois arquivos no painel *Files* e localize, em `lineage.csv`, a linha da Figura 3: quais arquivos de entrada ela usa? Confira em `data/raw/MANIFEST.csv` de onde vem cada um.
 **Commit:** `Registro de execução (linhagem e versões)`
+
+---
+
+## Capítulo 2 · Análises estatísticas
+
+1. Com o Capítulo 1 já rodado, abra `analysis/cap2_estatistica/run_cap2.R` e clique em *Source*. Leva alguns minutos (bootstraps de 9999 réplicas); para só testar o código, rode antes no Console `Sys.setenv(GREENLAND_NBOOT = 199)`.
+2. O Console mostra a conferência dos dados brutos, dos dados da literatura e dos produtos do Capítulo 1, depois os passos 00 a 10 e, no fim, `Suplemento montado em supplement com … arquivos conferidos por MD5`.
+3. Abra `supplement/INDEX.csv`: cada tabela tem um identificador (S01, S02…), o script que a gerou e o MD5. Escolha uma linha e confira o MD5 no Console: `tools::md5sum("supplement/tables/cap2/table_c2_05_saturacao.csv")`.
+4. Os métodos e a leitura de cada tabela estão em `Readme2.md`.
+
+**Commit:** `Capítulo 2: análises e material suplementar`
 
 ---
 
@@ -222,6 +233,7 @@ Abra os dois arquivos no painel *Files* e localize, em `lineage.csv`, a linha da
 |---|---|---|
 | `cannot open file 'data/raw/ARKV.csv'` | projeto não foi aberto pelo `.Rproj` | feche e abra `greenland.Rproj` |
 | `object 'arkv' not found` | um bloco anterior não foi executado | rode o script desde o início |
-| `cannot open file 'data/processed/…'` | passo anterior não foi executado | rode os passos em ordem (ou `run_all.R`) |
+| `cannot open file 'data/processed/…'` | passo anterior não foi executado | rode os passos em ordem (ou `run_cap1.R`) |
 | `there is no package called …` | pacote ausente | `install.packages("nome")` no Console |
+| `MD5 de … difere do registrado` (passo 11) | uma tabela foi editada depois da execução | rode de novo o capítulo que a gera |
 | `Arquivo(s) de entrada ausente(s) ou diferente(s) do registrado` | um arquivo de `data/raw/` foi alterado, movido ou apagado | restaure o original com `git checkout -- data/raw/` ou, se a mudança for intencional, atualize `data/raw/MANIFEST.csv` |

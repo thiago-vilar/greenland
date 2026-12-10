@@ -1,0 +1,4 @@
+"model","n","beta_temp","se","ci_low","ci_high","factor_per_degC","physiological_beta","p_one_sided_above_physiology","p_one_sided_below_physiology","ci90_low","ci90_high","p_tost_equivalence"
+"a) all stations, log(EPR + c), lm",48,0.867,0.237,0.389,1.345,2.38,0.169,0.00258,0.997,0.469,1.265,0.997
+"b) spawning stations, Gamma GLM",36,0.109,0.12,-0.096,0.33,1.11,0.169,0.692,0.308,-0.095,0.312,0.308
+"c) spawning stations, non-Polar water, Gamma GLM",23,0.043,0.142,-0.201,0.293,1.04,0.169,0.808,0.192,-0.203,0.288,0.192

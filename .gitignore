@@ -9,4 +9,6 @@
 papers/*.pdf
 
 # Camadas cartográficas completas (não utilizadas; recortes em data/raw/basemap/)
-data/external/
+data/external/*
+# Exceção: transcrições e leituras da literatura usadas no Capítulo 2 (pequenas, com fonte e DOI)
+!data/external/literatura/

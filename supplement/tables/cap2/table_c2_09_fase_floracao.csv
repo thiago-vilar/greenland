@@ -1,0 +1,6 @@
+"predictors","spawning_LOO_logloss","amount_LOO_RMSE_eggs","n_spawning_model","n_amount_model"
+"chlorophyll (log)",0.356,3.58,48,36
+"NO3 drawdown (bloom phase)",0.492,3.57,48,36
+"chlorophyll + NO3 drawdown",0.324,3.69,48,36
+"day of year (reference)",0.433,3.55,48,36
+"no predictor (constant)",0.562,3.4,48,36

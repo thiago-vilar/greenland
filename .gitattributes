@@ -3,3 +3,5 @@
 # em qualquer computador que clonar o repositório.
 data/raw/** -text
 docs/img/** binary
+data/external/** -text
+supplement/** -text

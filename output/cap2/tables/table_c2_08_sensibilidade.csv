@@ -1,0 +1,49 @@
+"variant","result","estimate","p_value"
+"baseline","R1 spawning: Polar Water",-2.966,0.0166
+"baseline","R2 amount among spawners: log(Chl)",0.433,0.0185
+"baseline","R3 robust log model: log(Chl)",0.738,0.00497
+"baseline","R4 Holling III half-saturation K",21.261,0.00178
+"with transect as fixed effect","R1 spawning: Polar Water",-4.632,0.00174
+"with transect as fixed effect","R2 amount among spawners: log(Chl)",0.643,0.0922
+"with transect as fixed effect","R3 robust log model: log(Chl)",0.514,0.288
+"with transect as fixed effect","R4 Holling III half-saturation K",21.261,0.00178
+"without T1","R1 spawning: Polar Water",-2.885,0.0182
+"without T1","R2 amount among spawners: log(Chl)",0.469,0.258
+"without T1","R3 robust log model: log(Chl)",1.099,0.0694
+"without T1","R4 Holling III half-saturation K",28.784,0.0124
+"without T2","R1 spawning: Polar Water",-4.054,0.00199
+"without T2","R2 amount among spawners: log(Chl)",0.191,0.308
+"without T2","R3 robust log model: log(Chl)",0.816,0.01
+"without T2","R4 Holling III half-saturation K",20.425,0.0138
+"without T3","R1 spawning: Polar Water",-2.466,0.0912
+"without T3","R2 amount among spawners: log(Chl)",0.642,0.0012
+"without T3","R3 robust log model: log(Chl)",0.636,0.00291
+"without T3","R4 Holling III half-saturation K",20.276,0.00346
+"without T4","R1 spawning: Polar Water",-1.377,0.355
+"without T4","R2 amount among spawners: log(Chl)",0.439,0.0612
+"without T4","R3 robust log model: log(Chl)",0.575,0.1
+"without T4","R4 Holling III half-saturation K",22.582,0.0341
+"log constant c = 0.1","R1 spawning: Polar Water",-2.966,0.0166
+"log constant c = 0.1","R2 amount among spawners: log(Chl)",0.433,0.0185
+"log constant c = 0.1","R3 robust log model: log(Chl)",0.589,0.00147
+"log constant c = 0.1","R4 Holling III half-saturation K",21.261,0.00178
+"log constant c = 1","R1 spawning: Polar Water",-2.966,0.0166
+"log constant c = 1","R2 amount among spawners: log(Chl)",0.433,0.0185
+"log constant c = 1","R3 robust log model: log(Chl)",0.319,0.00598
+"log constant c = 1","R4 Holling III half-saturation K",21.261,0.00178
+"spawning threshold 0.05","R1 spawning: Polar Water",-2.461,0.0568
+"spawning threshold 0.05","R2 amount among spawners: log(Chl)",0.515,0.00962
+"spawning threshold 0.05","R3 robust log model: log(Chl)",0.738,0.00497
+"spawning threshold 0.05","R4 Holling III half-saturation K",21.261,0.00178
+"spawning threshold 0.5","R1 spawning: Polar Water",-2.619,0.00248
+"spawning threshold 0.5","R2 amount among spawners: log(Chl)",0.363,0.0316
+"spawning threshold 0.5","R3 robust log model: log(Chl)",0.738,0.00497
+"spawning threshold 0.5","R4 Holling III half-saturation K",21.261,0.00178
+"without high-influence stations","R1 spawning: Polar Water",-3.077,0.014
+"without high-influence stations","R2 amount among spawners: log(Chl)",0.719,0.000312
+"without high-influence stations","R3 robust log model: log(Chl)",0.842,0.000842
+"without high-influence stations","R4 Holling III half-saturation K",22.886,0.00195
+"salinity instead of water mass","R1 spawning: salinity",5.574,0.00133
+"salinity instead of water mass","R2 amount among spawners: log(Chl)",0.394,0.0338
+"salinity instead of water mass","R3 robust log model: log(Chl)",0.738,0.00497
+"salinity instead of water mass","R4 Holling III half-saturation K",21.261,0.00178

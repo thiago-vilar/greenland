@@ -1,14 +1,15 @@
 cff-version: 1.2.0
 message: "Se usar este material, cite-o como indicado abaixo e cite também as fontes de dados listadas em 'references'."
-title: "Produção de ovos de Calanus finmarchicus e condições ambientais no Mar da Groenlândia (junho de 1988): fase descritiva"
+title: "Produção de ovos de Calanus finmarchicus e condições ambientais no Mar da Groenlândia (junho de 1988): análise descritiva e estatística"
 type: software
 authors:
   - family-names: Vilar
     given-names: Thiago
-version: 0.1.0
-date-released: "2026-12-09"
+version: 1.0.0
+date-released: "2026-12-10"
 repository-code: "https://github.com/thiago-vilar/greenland"
 license: MIT
+abstract: "Dados, código em R e resultados da análise da produção de ovos de Calanus finmarchicus em 48 estações da expedição ARK V/2 (RV Polarstern, junho de 1988), com rastreabilidade das fontes por MD5 e material suplementar em supplement/."
 keywords:
   - Calanus finmarchicus
   - egg production
@@ -74,6 +75,17 @@ references:
     start: 477
     end: 494
     doi: "10.1016/0924-7963(91)90048-Y"
+  - type: article
+    title: "Egg production of Calanus finmarchicus at low temperature"
+    authors:
+      - family-names: Hirche
+        given-names: H.-J.
+    year: 1990
+    journal: "Marine Biology"
+    volume: 106
+    start: 53
+    end: 58
+    doi: "10.1007/BF02114674"
   - type: dataset
     title: "ETOPO 2022 15 Arc-Second Global Relief Model"
     authors:

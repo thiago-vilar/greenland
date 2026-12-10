@@ -1,0 +1,29 @@
+"column","unit","source","n_missing"
+"station","-","ARKV.csv via data/processed/arkv_with_coordinates.csv (Cap. 1, passos 01-02)",0
+"transect","-","ARKV.csv via data/processed/arkv_with_coordinates.csv (Cap. 1, passos 01-02)",0
+"date_time_utc","UTC","Spindler (1989), Anexo A.2, via passo 02",0
+"day_of_year","dia do ano","derivado de date_time_utc",0
+"lat","graus N","Spindler (1989), Anexo A.2, via passo 02",0
+"lon","graus E","Spindler (1989), Anexo A.2, via passo 02",0
+"dist_km","km ao longo do transecto","passo 02",0
+"egg_production","ovos femea-1 d-1","ARKV.csv (C. finmarchicus; protocolo em Hirche et al. 1991 e Hirche & Bohrer 1987)",0
+"spawn","0/1","derivado: egg_production >= 0.1",0
+"y","ln(ovos femea-1 d-1)","derivado: log(egg_production + c_log)",0
+"c_log","ovos femea-1 d-1","derivado: metade do menor valor positivo de egg_production",0
+"chl_integrated","mg m-2","ARKV.csv",0
+"lchl","ln(mg m-2)","derivado: log(chl_integrated)",0
+"temp_mean","degC","ARKV.csv",0
+"ice_cover","fracao 0-1","ARKV.csv",0
+"t80","degC","Fahrbach (2010), PANGAEA 742613, media 0-80 m (passo 09)",1
+"s80","salinidade pratica","Fahrbach (2010), PANGAEA 742613, media 0-80 m (passo 09)",1
+"water_mass","polar / nao_polar","derivado: polar se t80 < 0 e s80 < 34.4 (Hirche et al. 1991, p. 481)",1
+"no3_surf","umol L-1","Kattner et al. (2016), PANGAEA 867129, minimo em 0-10 m (passo 11)",0
+"si_surf","umol L-1","Kattner et al. (2016), PANGAEA 867129, minimo em 0-10 m (passo 11)",0
+"po4_surf","umol L-1","Kattner et al. (2016), PANGAEA 867129, minimo em 0-10 m (passo 11)",0
+"no3_deep","umol L-1","Kattner et al. (2016), media em 100-300 m (passo 11)",0
+"no3_drawdown","fracao","derivado: 1 - no3_surf / no3_deep (indice de fase da floracao)",0
+"no3_0_80","umol L-1","Kattner et al. (2016), media 0-80 m (passo 11)",0
+"si_0_80","umol L-1","Kattner et al. (2016), media 0-80 m (passo 11)",0
+"nitracline_m","m","passo 11",0
+"pp_hirche1991","mg C m-2 d-1","Hirche et al. (1991), Tabela 2, p. 484 (so T4; estacao 98 ausente)",30
+"herb_biomass_hirche1991","mg C m-2","Hirche et al. (1991), Tabela 2, p. 484 (so T4; estacao 98 ausente)",30
