@@ -251,7 +251,7 @@ greenland/
 ├── R/provenance.R                  conferência das entradas e registro da linhagem
 ├── analysis/
 │   ├── cap1_descritivo/            Capítulo 1: scripts 00 a 12 e run_cap1.R
-│   └── cap2_estatistica/           Capítulo 2: scripts 00 a 11 e run_cap2.R (ver Readme2.md)
+│   └── cap2_estatistica/           Capítulo 2: scripts 00 a 11 e run_cap2.R (ver capitulo2_estatistica.md)
 ├── data/
 │   ├── raw/                        dados originais (não editados) e MANIFEST.csv
 │   ├── external/literatura/        valores tirados de artigos, com fonte, página e MANIFEST.csv
@@ -260,7 +260,7 @@ greenland/
 │   ├── cap1/                       Figuras 1 a 8, Tabelas 1 a 4, lineage.csv, session_info.txt
 │   └── cap2/                       tabelas, figuras e registro de execução do Capítulo 2
 ├── supplement/                     material suplementar: tabelas CSV, dados e registros, com INDEX.csv (MD5)
-├── Readme2.md                      Capítulo 2: métodos, resultados e limitações das análises estatísticas
+├── capitulo2_estatistica.md                      Capítulo 2: métodos, resultados e limitações das análises estatísticas
 ├── docs/
 │   ├── methods.md                  descrição científica dos procedimentos
 │   ├── data_provenance.md          cadeia completa: fonte → dado bruto → produto
@@ -276,7 +276,7 @@ greenland/
 
 ## 10. Próxima etapa: hipóteses para a fase inferencial
 
-> **Capítulo 2.** As análises estatísticas, com métodos, resultados e limitações, estão em [`Readme2.md`](Readme2.md). Lá as hipóteses abaixo foram reformuladas para incluir a massa d'água e a fase da floração; esta seção fica como registro da formulação inicial.
+> **Capítulo 2.** As análises estatísticas, com métodos, resultados e limitações, estão em [`capitulo2_estatistica.md`](capitulo2_estatistica.md). Lá as hipóteses abaixo foram reformuladas para incluir a massa d'água e a fase da floração; esta seção fica como registro da formulação inicial.
 
 As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da própria campanha. Elas orientam a fase seguinte, em que serão testadas formalmente. O desenvolvimento completo está em [`docs/hypotheses.md`](docs/hypotheses.md).
 

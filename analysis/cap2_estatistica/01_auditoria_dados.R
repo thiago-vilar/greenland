@@ -6,7 +6,6 @@
 #         output/cap2/tables/table_c2_01_correlacoes.csv  (Spearman entre preditores)
 #         output/cap2/tables/table_c2_01_influencia.csv   (alavancagem e Cook)
 #         output/cap2/tables/table_c2_01_conferencia_hirche1991.csv
-#         output/cap2/figures/fig_c2_01_audit.png
 #
 # Segue o protocolo de Zuur et al. (2010): valores extremos, zeros,
 # colinearidade e influência, antes de escolher qualquer modelo.
@@ -61,31 +60,6 @@ save_tab2(conf, "table_c2_01_conferencia_hirche1991")
 cat("Razão ARKV/Fig. 7c (barras >= 0,1): média", round(mean(conf$ratio_arkv_to_fig, na.rm = TRUE), 2),
     "; 1/0,23 =", round(1 / lit("egg_carbon_ug"), 2), "\n")
 
-# 5. Figura: dotplots de Cleveland e alavancagem x Cook ----------------------
-long <- do.call(rbind, lapply(c("y", "lchl", "temp_mean", "s80", "ice_cover", "no3_drawdown"), function(v)
-  data.frame(variable = v, value = d[[v]], order = seq_len(nrow(d)), transect = d$transect)))
-long$variable <- factor(long$variable,
-  levels = c("y", "lchl", "temp_mean", "s80", "ice_cover", "no3_drawdown"),
-  labels = c("log(EPR + c)", "log(Chl a)", "Temp. (°C)", "Salinity", "Ice cover", "NO3 used"))
-p1 <- ggplot(long, aes(value, order, colour = transect)) +
-  geom_point(size = 1.3, na.rm = TRUE) +
-  facet_wrap(~ variable, scales = "free_x", nrow = 1) +
-  scale_colour_manual(values = COL_TRANSECT) +
-  scale_x_continuous(breaks = scales::breaks_pretty(n = 2), guide = guide_axis(check.overlap = TRUE)) +
-  labs(x = NULL, y = "Station order", colour = "Transect")
-p2 <- ggplot(infl, aes(leverage, cooks_d, colour = transect)) +
-  geom_hline(yintercept = 4 / nrow(s), linetype = 2, colour = "grey50") +
-  geom_vline(xintercept = 2 * mean(infl$leverage), linetype = 2, colour = "grey50") +
-  geom_point(size = 1.8) +
-  geom_text(data = infl[infl$high_influence, ], aes(label = station), vjust = -0.8, size = 2.6, show.legend = FALSE) +
-  scale_colour_manual(values = COL_TRANSECT, guide = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
-  labs(x = "Leverage (hat value)", y = "Cook's distance")
-fig <- (p1 / p2) + plot_layout(heights = c(1.2, 1)) +
-  plot_annotation(title = "Data audit before modelling",
-    caption = paste("Top: Cleveland dotplots, stations in data order. Bottom: leverage and Cook's distance in",
-                    "log(EPR + c) ~ log(Chl a) + salinity + ice (n = 47); dashed lines: 2 x mean leverage and 4/n.",
-                    "NO3 used = 1 - surface nitrate / nitrate at 100-300 m.\n",
-                    SOURCE_NOTE))
-save_fig2(fig, "fig_c2_01_audit", height = 6.2)
+# A figura de auditoria foi retirada: as tabelas acima (resumo, correlações,
+# influência e conferência) já registram o que ela mostrava.
 cat("Passo 01 concluído.\n")

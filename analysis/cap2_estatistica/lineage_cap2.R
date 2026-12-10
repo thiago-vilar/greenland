@@ -20,7 +20,6 @@ LINEAGE_CAP2 <- rbind(
   L(TB("table_c2_01_influencia"),   SC("01_auditoria_dados.R"), TAB),
   L(TB("table_c2_01_conferencia_hirche1991"), SC("01_auditoria_dados.R"), TAB,
     "data/external/literatura/hirche1991_fig7c_leitura.csv", LITC),
-  L(FG("fig_c2_01_audit"),          SC("01_auditoria_dados.R"), TAB),
   L(TB("table_c2_02_univariados"),  SC("02_modelos_univariados.R"), TAB),
   L(FG("fig_c2_02_food_response_models"), SC("02_modelos_univariados.R"), TAB),
   L(TB("table_c2_03_comparacao"),   SC("03_modelos_multivariados.R"), TAB),

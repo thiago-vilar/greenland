@@ -124,16 +124,56 @@ mor <- rbind(cbind(model = "robust MM: log(EPR + c) ~ log(Chl) + salinity + ice"
 save_tab2(mor, "table_c2_03_moran")
 print(mor, row.names = FALSE)
 
-# 5. Figura: partição do R2 ---------------------------------------------------
+# 5. Figura: melhor modelo, efeito de cada variável e partição do R2 --------
+# a) erro LOO (escala log) dos modelos com várias variáveis, por tipo;
+# b) efeito padronizado (+1 desvio-padrão da variável) no melhor modelo
+#    robusto, com IC 95% do bootstrap robusto: sinal e tamanho do efeito;
+# c) partição de Shapley do R2 do modelo com as cinco variáveis.
+tipo <- function(nm) ifelse(grepl("^Robust", nm), "Linear robusto", ifelse(grepl("^Linear", nm), "Linear",
+                     ifelse(grepl("^GAM", nm), "GAM", ifelse(grepl("Tweedie", nm), "Tweedie", "Holling III"))))
+COL_TIPO <- c("Linear" = "#999999", "Linear robusto" = "#0072B2", "GAM" = "#CC79A7",
+              "Tweedie" = "#009E73", "Holling III" = "#D55E00")
+t3 <- tab; t3$tipo <- tipo(t3$model)
+t3$lab <- gsub("^(Linear|Robust MM|GAM|Tweedie GAM|Tweedie GLM): ", "", t3$model)
+t3$lab <- gsub("salinity", "salinidade", gsub("temp", "temperatura", gsub("ice", "gelo", gsub("water mass", "massa d'água", gsub("transect", "transecto", gsub(" by ", " por ", t3$lab))))))
+t3$lab <- paste0(t3$lab, ifelse(duplicated(t3$lab) | duplicated(t3$lab, fromLast = TRUE), paste0(" [", t3$tipo, "]"), ""))
+t3$lab <- factor(t3$lab, levels = t3$lab[order(-t3$LOO_RMSE_log)])
+pa <- ggplot(t3, aes(LOO_RMSE_log, lab, colour = tipo)) +
+  geom_segment(aes(x = min(LOO_RMSE_log) * 0.9, xend = LOO_RMSE_log, yend = lab), linewidth = 0.5) +
+  geom_point(size = 2.2) +
+  geom_text(aes(label = sprintf("%.2f", LOO_RMSE_log)), hjust = -0.3, size = 2.5, show.legend = FALSE) +
+  scale_colour_manual(values = COL_TIPO, name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Erro de previsão, log(ovos + c); menor = melhor", y = NULL,
+       title = "a) Melhor: linear com log(Chl) + salinidade + gelo") +
+  theme(legend.position = "bottom", axis.text.y = element_text(size = 7))
+sdy <- sd(s$y)
+ef <- coefs[coefs$term != "(Intercept)", ]
+esc <- c(lchl = sd(s$lchl), s80 = sd(s$s80), ice_cover = sd(s$ice_cover)) / sdy
+ef$var <- c(lchl = "Clorofila (log)", s80 = "Salinidade 0-80 m", ice_cover = "Cobertura de gelo")[ef$term]
+ef$est <- ef$estimate * esc[ef$term]; ef$lo <- ef$frb_low * esc[ef$term]; ef$hi <- ef$frb_high * esc[ef$term]
+ef$var <- factor(ef$var, levels = ef$var[order(ef$est)])
+pb <- ggplot(ef, aes(est, var)) +
+  geom_vline(xintercept = 0, colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2) +
+  geom_point(size = 2.4, colour = "#0072B2") +
+  geom_text(aes(label = sprintf("%+.2f", est)), vjust = -0.9, size = 2.7) +
+  labs(x = "Efeito por +1 DP (em DP de log ovos)", y = NULL,
+       title = "b) Efeitos: todos positivos")
+sh$variable <- c(Salinity = "Salinidade", Chlorophyll = "Clorofila", Transect = "Transecto", Temperature = "Temperatura", `Ice cover` = "Cobertura de gelo")[as.character(sh$variable)]
 sh$variable <- factor(sh$variable, levels = rev(sh$variable))
-fig <- ggplot(sh, aes(share_pct, variable)) +
+pc <- ggplot(sh, aes(share_pct, variable)) +
   geom_col(fill = "grey55", width = 0.6) +
-  geom_text(aes(label = paste0(share_pct, "%")), hjust = -0.15, size = 3) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(x = "Share of explained variance (%)", y = NULL,
-       title = "Which variable explains egg production",
-       caption = paste0("Shapley decomposition of R2 = ", round(R2[chave(P)], 2),
-                        " for log(EPR + c) ~ log(Chl a) + temperature + salinity + ice + transect (n = 47).\n",
-                        SOURCE_NOTE))
-save_fig2(fig, "fig_c2_03_variable_importance", height = 3.2)
+  geom_text(aes(label = paste0(share_pct, "%")), hjust = -0.15, size = 2.7) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.3))) +
+  labs(x = "Parcela da variância explicada (%)", y = NULL,
+       title = "c) Parcela do R²")
+fig <- pa / (pb | pc) + plot_layout(heights = c(1.25, 1)) &
+  theme(plot.title = element_text(size = 9.5), axis.title = element_text(size = 8.5))
+fig <- fig + plot_annotation(
+  caption = paste("a) Erro de validação (deixando uma estação de fora) de 14 modelos multivariados (n = 47; table_c2_03_comparacao).",
+                  "b) Regressão robusta MM log(ovos + c) ~ log(Chl) + salinidade + gelo; barras: intervalo de 95% do bootstrap robusto rápido",
+                  "(table_c2_03_coeficientes). c) Partição de Shapley do R² de log(ovos + c) ~ log(Chl) + temperatura + salinidade",
+                  "+ gelo + transecto (table_c2_03_shapley).\n", SOURCE_NOTE))
+save_fig2(fig, "fig_c2_03_variable_importance", height = 7.4)
 cat("Passo 03 concluído.\n")

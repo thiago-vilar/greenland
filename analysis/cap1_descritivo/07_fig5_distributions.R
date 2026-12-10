@@ -28,12 +28,12 @@ caixa <- function(variavel, log_y = FALSE) {
 fig5 <- (caixa("egg_production") + caixa("ice_cover")) /
         (caixa("chl_integrated", log_y = TRUE) + caixa("temp_mean")) +
   plot_annotation(
-    title = "Figure 5. Distribution of each variable by transect",
+    title = "Figura 5. Distribuição de cada variável por transecto",
     tag_levels = "a",
     caption = wrap(paste(
-      "Boxes: median (thick line) and interquartile range; whiskers reach the most extreme value",
-      "within 1.5 times that range. Every station is also shown as a point (horizontal spread is only",
-      "to avoid overlap). n = 10, 11, 8 and 19 stations in T1-T4. (c) is on a log scale.",
-      "Descriptive only: no statistical test is applied.", SOURCE_NOTE), 130))
+      "Caixas: mediana (linha grossa) e intervalo interquartil; as hastes vão até o valor mais extremo",
+      "dentro de 1,5 vez esse intervalo. Cada estação aparece também como ponto (o espalhamento horizontal só",
+      "evita sobreposição). n = 10, 11, 8 e 19 estações em T1-T4. (c) está em escala log.",
+      "Apenas descritivo: nenhum teste estatístico é aplicado.", SOURCE_NOTE), 130))
 
 save_fig(fig5, "fig5_distributions", height = 6)

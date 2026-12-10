@@ -83,9 +83,9 @@ save_fig <- function(fig, nome, height) {
 
 # Rodapé padrão com a fonte dos dados (vai em todas as figuras)
 SOURCE_NOTE <- paste(
-  "Data: ARKV.csv (48 stations, 4 transects), RV Polarstern cruise ARK V/2, June 1988.",
-  "Station positions: cruise report (Spindler 1989, Annex A.2, doi:10.2312/BzP_0059_1989),",
-  "checked against PANGAEA (Fahrbach 2010, doi:10.1594/PANGAEA.742613; Kattner et al. 2016,",
+  "Dados: ARKV.csv (48 estações, 4 transectos), cruzeiro ARK V/2 do RV Polarstern, junho de 1988.",
+  "Posições das estações: relatório do cruzeiro (Spindler 1989, Anexo A.2, doi:10.2312/BzP_0059_1989),",
+  "conferidas com o PANGAEA (Fahrbach 2010, doi:10.1594/PANGAEA.742613; Kattner et al. 2016,",
   "doi:10.1594/PANGAEA.867129)."
 )
 
@@ -116,14 +116,14 @@ load_stations <- function(nutrients = FALSE) {
 }
 
 # Rótulos das variáveis (em inglês, como nas figuras)
-LAB <- c(egg_production = "Egg production\n(eggs female⁻¹ d⁻¹)",
-         ice_cover      = "Ice cover\n(fraction, 0–1)",
-         chl_integrated = "Integrated chl a\n(mg m⁻²)",
-         temp_mean      = "Mean temperature\n(°C)",
-         no3_0_80       = "Nitrate, 0–80 m\n(µmol L⁻¹)",
-         si_0_80        = "Silicate, 0–80 m\n(µmol L⁻¹)",
-         po4_0_80       = "Phosphate, 0–80 m\n(µmol L⁻¹)",
-         nitracline_m   = "Nitracline depth\n(m)")
+LAB <- c(egg_production = "Produção de ovos\n(ovos fêmea⁻¹ dia⁻¹)",
+         ice_cover      = "Cobertura de gelo\n(fração, 0–1)",
+         chl_integrated = "Clorofila a integrada\n(mg m⁻²)",
+         temp_mean      = "Temperatura média\n(°C)",
+         no3_0_80       = "Nitrato, 0–80 m\n(µmol L⁻¹)",
+         si_0_80        = "Silicato, 0–80 m\n(µmol L⁻¹)",
+         po4_0_80       = "Fosfato, 0–80 m\n(µmol L⁻¹)",
+         nitracline_m   = "Profundidade da nitraclina\n(m)")
 
 # 8. Camadas do mapa-base -------------------------------------------------------
 # Batimetria (ETOPO 2022) e geleiras (Natural Earth), já recortadas para a área de

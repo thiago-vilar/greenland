@@ -60,39 +60,39 @@ painel <- function(variavel, escala, titulo) {
 # - nitrato e silicato: amarelo (pouco, esgotado) a azul-escuro (muito)
 pa <- painel("egg_production",
              scale_fill_viridis_c(option = "magma", trans = "sqrt", breaks = c(0, 1, 4, 9),
-                                  name = "eggs\nfemale⁻¹\nd⁻¹"),
-             "a  Egg production")
+                                  name = "ovos\nfêmea⁻¹\ndia⁻¹"),
+             "a  Produção de ovos")
 pb <- painel("ice_cover",
              scale_fill_gradient(low = "#08519C", high = "white", limits = c(0, 1),
-                                 name = "fraction"),
-             "b  Sea-ice cover")
+                                 name = "fração"),
+             "b  Cobertura de gelo")
 pc <- painel("chl_integrated",
              scale_fill_viridis_c(option = "viridis", trans = "log10",
                                   breaks = c(10, 30, 100), name = "mg m⁻²\n(log)"),
-             "c  Integrated chlorophyll a")
+             "c  Clorofila a integrada")
 pd <- painel("temp_mean",
              scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B",
                                   midpoint = 0, name = "°C"),
-             "d  Mean water temperature")
+             "d  Temperatura média da água")
 pe <- painel("no3_0_80",
              scale_fill_distiller(palette = "YlGnBu", direction = 1, name = "µmol L⁻¹"),
-             "e  Nitrate, 0–80 m mean")
+             "e  Nitrato, média 0–80 m")
 pf <- painel("si_0_80",
              scale_fill_distiller(palette = "YlGnBu", direction = 1, name = "µmol L⁻¹"),
-             "f  Silicate, 0–80 m mean")
+             "f  Silicato, média 0–80 m")
 
 # BLOCO 4. Montar e salvar -----------------------------------------------------------------
 fig3 <- (pa + pb) / (pc + pd) / (pe + pf) +
   plot_annotation(
-    title = "Figure 3. Maps of egg production and environmental variables",
+    title = "Figura 3. Mapas da produção de ovos e das variáveis ambientais",
     caption = wrap(paste(
-      "Same map in every panel, zoomed to the sampled area (see Figure 1 for context); colour shows",
-      "the value measured at each station. (a) Egg production rate of Calanus finmarchicus, square-root",
-      "colour scale; (b) fraction of the sea surface covered by ice (0 = open water, 1 = closed ice);",
-      "(c) chlorophyll a integrated over the water column, log colour scale; (d) mean water-column",
-      "temperature, colour scale centred at 0 °C; (e) nitrate and (f) silicate, mean of the upper 80 m",
-      "(trapezoidal integral / 80 m) from bottle samples (Kattner et al. 2016, doi:10.1594/PANGAEA.867129);",
-      "described here, not used as explanatory variables. Grey shades: depth (darker = deeper, ETOPO 2022).",
-      "Points with higher values are drawn on top.", SOURCE_NOTE)))
+      "Mesmo mapa em todos os painéis, ampliado na área amostrada (ver Figura 1); a cor mostra",
+      "o valor medido em cada estação. (a) Taxa de produção de ovos de Calanus finmarchicus, escala de cor",
+      "em raiz quadrada; (b) fração da superfície coberta por gelo (0 = água aberta, 1 = gelo fechado);",
+      "(c) clorofila a integrada na coluna d'água, escala log; (d) temperatura média da coluna",
+      "d'água, escala centrada em 0 °C; (e) nitrato e (f) silicato, média dos 80 m superiores",
+      "(integral trapezoidal / 80 m) das garrafas (Kattner et al. 2016, doi:10.1594/PANGAEA.867129);",
+      "só descritos, não usados como variáveis explicativas. Tons de cinza: profundidade (mais escuro = mais fundo, ETOPO 2022).",
+      "Pontos com valores maiores ficam por cima.", SOURCE_NOTE)))
 
 save_fig(fig3, "fig3_variable_maps", height = 9.8)

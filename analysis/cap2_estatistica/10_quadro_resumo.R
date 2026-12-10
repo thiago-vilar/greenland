@@ -6,7 +6,7 @@
 #         output/cap2/tables/table_c2_10_sintese.csv
 #
 # Só lê resultados já calculados; não ajusta nenhum modelo novo.
-# Regras de decisão: Readme2.md, seção 3 (quadro das hipóteses). Correção de Holm
+# Regras de decisão: capitulo2_estatistica.md, seção 3 (quadro das hipóteses). Correção de Holm
 # nos 4 valores-p das hipóteses confirmatórias H1 a H4; H5 é exploratória.
 # =============================================================================
 source("R/cap2_setup.R")

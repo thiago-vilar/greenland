@@ -64,7 +64,7 @@ corte <- function(g, titulo, nome, quebras, nitraclina = FALSE) {
     scale_fill_distiller(palette = "YlGnBu", direction = 1, name = nome) +
     scale_y_reverse(limits = c(PROF_MAX + 2.5, -16), breaks = seq(0, 200, 50), expand = c(0, 0)) +   # +2.5 m: meia célula da grade, para a última linha (200 m) caber
     scale_x_continuous(limits = c(-5, 320), breaks = seq(0, 300, 100), expand = c(0, 0)) +
-    labs(title = titulo, x = "Distance from westernmost station (km)", y = "Depth (m)") +
+    labs(title = titulo, x = "Distância à estação mais a oeste (km)", y = "Profundidade (m)") +
     theme(legend.position = "bottom", legend.key.width = unit(1.0, "cm"),
           legend.key.height = unit(0.3, "cm"), panel.grid = element_blank(),
           plot.title = element_text(size = 10, face = "bold"))
@@ -75,21 +75,21 @@ corte <- function(g, titulo, nome, quebras, nitraclina = FALSE) {
   p
 }
 
-p_no3 <- corte(g_no3, "a  Nitrate (white circles: nitracline)", "Nitrate (µmol L⁻¹)",
+p_no3 <- corte(g_no3, "a  Nitrato (círculos brancos: nitraclina)", "Nitrato (µmol L⁻¹)",
                quebras = seq(2, 14, 2), nitraclina = TRUE)
-p_si  <- corte(g_si, "b  Silicate", "Silicate (µmol L⁻¹)", quebras = seq(1, 12, 1))
+p_si  <- corte(g_si, "b  Silicato", "Silicato (µmol L⁻¹)", quebras = seq(1, 12, 1))
 
 # BLOCO 4. Montar e salvar -------------------------------------------------------------------
 fig8 <- (p_no3 | p_si) +
   plot_annotation(
-    title = "Figure 8. Nitrate and silicate sections in the upper 200 m of each transect",
+    title = "Figura 8. Seções de nitrato e silicato nos 200 m superiores de cada transecto",
     caption = wrap(paste(
-      "Bottle samples of inorganic nutrients at all 48 stations (Kattner et al. 2016,",
-      "doi:10.1594/PANGAEA.867129), linearly interpolated onto a 2 km x 5 m grid between stations",
-      "(no lateral extrapolation; above the shallowest bottle its value is repeated). Thin lines: isolines",
-      "every 2 µmol L⁻¹ (nitrate) and 1 µmol L⁻¹ (silicate). Triangles mark the stations.",
-      "White circles: nitracline depth, the first depth at which nitrate exceeds the value of the shallowest",
-      "bottle by 1 µmol L⁻¹. Low values near the surface indicate nutrient drawdown by phytoplankton.",
-      "Distance 0 km = westernmost (Greenland-side) station. Described here, not tested.", SOURCE_NOTE)))
+      "Amostras de garrafa de nutrientes inorgânicos nas 48 estações (Kattner et al. 2016,",
+      "doi:10.1594/PANGAEA.867129), interpoladas linearmente numa grade de 2 km x 5 m entre estações",
+      "(sem extrapolação lateral; acima da garrafa mais rasa seu valor é repetido). Linhas finas: isolinhas",
+      "a cada 2 µmol L⁻¹ (nitrato) e 1 µmol L⁻¹ (silicato). Triângulos marcam as estações.",
+      "Círculos brancos: profundidade da nitraclina, a primeira em que o nitrato passa o valor da garrafa mais",
+      "rasa em 1 µmol L⁻¹. Valores baixos perto da superfície indicam consumo de nutrientes pelo fitoplâncton.",
+      "Distância 0 km = estação mais a oeste (lado da Groenlândia). Apenas descrito, não testado.", SOURCE_NOTE)))
 
 save_fig(fig8, "fig8_nutrient_sections", height = 8.6)

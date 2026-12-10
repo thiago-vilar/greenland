@@ -60,26 +60,45 @@ print(tab, row.names = FALSE)
 cat("Shapiro-Wilk dos resíduos: EPR ~ Chl p =", signif(shapiro.test(resid(lm(E ~ chl, d)))$p.value, 3),
     "| log-log p =", signif(shapiro.test(resid(lm(y ~ lchl, d)))$p.value, 3), "\n")
 
-# Figura: dados e as quatro curvas principais --------------------------------
-grade <- data.frame(chl = exp(seq(log(min(d$chl)), log(max(d$chl)), length.out = 200)))
-grade$lchl <- log(grade$chl)
-curvas <- do.call(rbind, lapply(c("Linear: EPR ~ Chl", "Michaelis-Menten (Runge 1985)",
-                                  "Ivlev (Melle et al. 2014)", "Holling type III (Moller et al. 2016)"), function(nm)
-  data.frame(model = nm, chl = grade$chl, E = prev_ovos(modelos[[nm]]$f(d), grade, FALSE))))
-fig <- ggplot(d, aes(chl, E)) +
-  geom_point(aes(colour = transect), size = 1.8) +
-  geom_line(data = curvas, aes(linetype = model), linewidth = 0.6) +
-  scale_x_log10() +
-  scale_colour_manual(values = COL_TRANSECT) +
-  scale_linetype_manual(values = c("Holling type III (Moller et al. 2016)" = "solid",
-                                   "Ivlev (Melle et al. 2014)" = "dotted",
-                                   "Michaelis-Menten (Runge 1985)" = "longdash",
-                                   "Linear: EPR ~ Chl" = "dotdash")) +
-  labs(x = expression("Integrated chlorophyll a (mg m"^-2*", log scale)"),
-       y = expression("Egg production (eggs female"^-1~d^-1*")"),
-       colour = "Transect", linetype = "Model",
-       title = "Egg production against food: four candidate curves",
-       caption = paste("Curves fitted by least squares to all 48 stations; model comparison by leave-one-out error in table_c2_02.\n",
-                       SOURCE_NOTE))
-save_fig2(fig, "fig_c2_02_food_response_models", height = 4.6)
+# Figura: qual modelo prevê melhor? -----------------------------------------
+# Erro de previsão LOO de cada modelo, nas duas escalas. Barras horizontais
+# ordenadas; cor = família do modelo; o melhor de cada escala em destaque.
+fam <- function(nm) ifelse(grepl("^Linear", nm), "Linear (ovos)",
+                    ifelse(grepl("Tweedie", nm), "GLM Tweedie (ovos)",
+                    ifelse(grepl("^Log-|^Robust", nm), "Linear em log(ovos)", "Não linear, saturante (ovos)")))
+curto <- c("Linear: EPR ~ Chl" = "Linear, Chl", "Linear: EPR ~ log Chl" = "Linear, log Chl",
+           "Log-linear: log EPR ~ Chl" = "log ovos ~ Chl", "Log-log: log EPR ~ log Chl" = "log ovos ~ log Chl",
+           "Robust MM: log EPR ~ log Chl" = "log ovos ~ log Chl, robusto", "Michaelis-Menten (Runge 1985)" = "Michaelis-Menten",
+           "Ivlev (Melle et al. 2014)" = "Ivlev", "Holling type III (Moller et al. 2016)" = "Holling tipo III",
+           "Logistic in log Chl (free slope)" = "Logística (log Chl)", "Tweedie GLM: EPR ~ log Chl" = "GLM Tweedie, log Chl")
+COL_FAM <- c("Linear (ovos)" = "#999999", "Linear em log(ovos)" = "#56B4E9",
+             "Não linear, saturante (ovos)" = "#D55E00", "GLM Tweedie (ovos)" = "#009E73")
+painel <- function(col, titulo, xlab) {
+  t2 <- tab[!is.na(tab[[col]]), ]
+  t2$lab <- curto[t2$model]; t2$fam <- fam(t2$model); t2$val <- t2[[col]]
+  t2$lab <- factor(t2$lab, levels = t2$lab[order(-t2$val)])
+  t2$best <- t2$val == min(t2$val)
+  ggplot(t2, aes(val, lab, fill = fam)) +
+    geom_col(width = 0.65, aes(alpha = best)) +
+    geom_text(aes(label = sprintf("%.2f", val)), hjust = -0.15, size = 2.7) +
+    scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.55), guide = "none") +
+    scale_fill_manual(values = COL_FAM, name = "Família do modelo") +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.18))) +
+    labs(x = xlab, y = NULL, title = titulo)
+}
+pa <- painel("LOO_RMSE_eggs", "a) Erro em ovos: as curvas saturantes preveem melhor",
+             expression("Erro de previsão (ovos fêmea"^-1~dia^-1*"); menor = melhor"))
+pb <- painel("LOO_RMSE_log", "b) Erro em escala log: log-log só é melhor para estações quase sem ovos",
+             "Erro de previsão em log(ovos + c); menor = melhor")
+fig <- (pa / pb) + plot_layout(guides = "collect") &
+  theme(legend.position = "bottom", plot.title = element_text(size = 9.5),
+        axis.title = element_text(size = 8.5)) &
+  guides(fill = guide_legend(nrow = 2))
+fig <- fig + plot_annotation(
+  title = "Melhor modelo univariado: Holling tipo III (saturante) na clorofila",
+  caption = paste("Cada barra: raiz do erro quadrático médio ao prever cada estação com o modelo ajustado nas outras 47 (validação deixando uma de fora).",
+                  "Modelos com resposta em log voltam para ovos por exp(previsão) - c. A logística de inclinação livre erra 0,03 a menos que",
+                  "Holling III em ovos, mas falhou em um ajuste da validação; por isso Holling III (2 parâmetros) é o preferido. Tabela completa:",
+                  "table_c2_02_univariados.\n", SOURCE_NOTE))
+save_fig2(fig, "fig_c2_02_food_response_models", height = 7.2)
 cat("Passo 02 concluído.\n")

@@ -20,7 +20,7 @@ est <- load_stations(nutrients = TRUE)
 disp <- function(x, y, log_x = FALSE) {
   g <- ggplot(est, aes(.data[[x]], .data[[y]], fill = transect)) +
     geom_point(shape = 21, size = 2.7, colour = "black", stroke = 0.3, alpha = 0.9) +
-    scale_fill_manual(values = COL_TRANSECT, name = "Transect") +
+    scale_fill_manual(values = COL_TRANSECT, name = "Transecto") +
     labs(x = LAB[[x]], y = LAB[[y]])
   if (log_x) g <- g + scale_x_log10()
   g
@@ -34,14 +34,14 @@ fig6 <- (disp("chl_integrated", "egg_production", log_x = TRUE) +
          disp("no3_0_80",       "chl_integrated") + scale_y_log10()) +
   plot_layout(guides = "collect") +
   plot_annotation(
-    title = "Figure 6. Egg production, explanatory variables and nutrients",
+    title = "Figura 6. Produção de ovos, variáveis explicativas e nutrientes",
     tag_levels = "a",
     caption = wrap(paste(
-      "Each point is one station, coloured by transect. (a-c) egg production against integrated",
-      "chlorophyll a (log scale), mean temperature and ice cover; (d) ice cover against chlorophyll a",
-      "(log scale), to show how two explanatory variables relate to each other; (e) ice cover against",
-      "nitrate and (f) nitrate against chlorophyll a (log scale), nitrate as the mean of the upper 80 m",
-      "(Kattner et al. 2016, doi:10.1594/PANGAEA.867129). No lines are fitted and no test is applied at",
-      "this stage.", SOURCE_NOTE), 130))
+      "Cada ponto é uma estação, colorida por transecto. (a-c) produção de ovos contra clorofila a",
+      "integrada (escala log), temperatura média e cobertura de gelo; (d) cobertura de gelo contra clorofila a",
+      "(escala log), para mostrar como duas variáveis explicativas se relacionam; (e) cobertura de gelo contra",
+      "nitrato e (f) nitrato contra clorofila a (escala log), nitrato como média dos 80 m superiores",
+      "(Kattner et al. 2016, doi:10.1594/PANGAEA.867129). Nenhuma linha é ajustada e nenhum teste é aplicado",
+      "nesta etapa.", SOURCE_NOTE), 130))
 
 save_fig(fig6, "fig6_relationships", height = 8.6)

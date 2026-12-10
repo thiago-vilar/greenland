@@ -60,23 +60,23 @@ grade$fit  <- predict(m, grade)
 grade$low  <- apply(bandas, 1, quantile, 0.025, na.rm = TRUE)
 grade$high <- apply(bandas, 1, quantile, 0.975, na.rm = TRUE)
 k  <- coef(m)[["K"]]
-d$wm_lab <- factor(ifelse(is.na(d$water_mass), "No CTD (station 105)",
-                          ifelse(d$water_mass == "polar", "Polar Water", "Non-Polar water")),
-                   levels = c("Non-Polar water", "Polar Water", "No CTD (station 105)"))
+d$wm_lab <- factor(ifelse(is.na(d$water_mass), "Sem CTD (estação 105)",
+                          ifelse(d$water_mass == "polar", "Água Polar", "Água não Polar")),
+                   levels = c("Água não Polar", "Água Polar", "Sem CTD (estação 105)"))
 fig <- ggplot(d, aes(chl, E)) +
   geom_ribbon(data = grade, aes(chl, ymin = low, ymax = high), inherit.aes = FALSE, fill = "grey85") +
   geom_line(data = grade, aes(chl, fit), linewidth = 0.8) +
   geom_vline(xintercept = c(k, 3 * k), linetype = c(2, 3), colour = "grey40") +
-  annotate("text", x = k, y = max(d$E) * 1.08, label = "C50", hjust = -0.15, size = 3) +
-  annotate("text", x = 3 * k, y = max(d$E) * 1.08, label = "C90", hjust = -0.15, size = 3) +
+  annotate("text", x = k, y = max(d$E) * 1.08, label = sprintf("C50 = %.0f", k), hjust = -0.15, size = 3) +
+  annotate("text", x = 3 * k, y = max(d$E) * 1.08, label = sprintf("C90 = %.0f", 3 * k), hjust = -0.15, size = 3) +
   geom_point(aes(colour = wm_lab, shape = wm_lab), size = 1.9) +
   scale_x_log10() +
-  scale_colour_manual(values = c("Non-Polar water" = "#E69F00", "Polar Water" = "#0072B2", "No CTD (station 105)" = "grey45")) +
+  scale_colour_manual(values = c("Água não Polar" = "#E69F00", "Água Polar" = "#0072B2", "Sem CTD (estação 105)" = "grey45")) +
   scale_shape_manual(values = c(16, 16, 1)) +
-  labs(x = expression("Integrated chlorophyll a (mg m"^-2*", log scale)"),
-       y = expression("Egg production (eggs female"^-1~d^-1*")"), colour = NULL, shape = NULL,
-       title = "Egg production saturates with food",
-       caption = paste("Holling type III fit to all 48 stations; grey band: 95% bootstrap interval of the curve.",
-                       "C50 = half-saturation; C90 = 90% of maximum (values and CIs in table_c2_05).\n", SOURCE_NOTE))
+  labs(x = expression("Clorofila a integrada (mg m"^-2*", escala log)"),
+       y = expression("Produção de ovos (ovos fêmea"^-1~dia^-1*")"), colour = NULL, shape = NULL,
+       title = "A produção de ovos satura com a clorofila (Holling tipo III)",
+       caption = paste("Holling tipo III ajustado às 48 estações; faixa cinza: intervalo de 95% da curva por bootstrap.",
+                       "C50 = meia saturação; C90 = 90% do máximo (valores e IC em table_c2_05).\n", SOURCE_NOTE))
 save_fig2(fig, "fig_c2_05_food_saturation", height = 4.4)
 cat("Passo 05 concluído.\n")

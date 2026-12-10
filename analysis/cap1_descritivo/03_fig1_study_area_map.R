@@ -32,7 +32,7 @@ linhas_tr <- do.call(rbind, lapply(split(est, est$transect), function(d) {
 # BLOCO 2. Rótulos -------------------------------------------------------------------
 # Posições escolhidas à mão (lon/lat) para não cobrir as estações.
 lugares <- data.frame(
-  nome = c("GREENLAND", "SVALBARD", "Fram Strait", "Greenland Sea"),
+  nome = c("GROENLÂNDIA", "SVALBARD", "Estreito de Fram", "Mar da Groenlândia"),
   lon  = c(-27, 17.5, -1, -4.5),
   lat  = c(78.0, 78.6, 80.3, 72.4),
   tipo = c("land", "land", "sea", "sea"))
@@ -63,7 +63,7 @@ grade_geo <- st_graticule(lat = seq(68, 82, 2), lon = seq(-40, 30, 10), crs = 43
 mapa <- ggplot() +
   # camada 1: profundidade (cores do claro = raso ao escuro = fundo)
   geom_sf(data = base$bathy, aes(fill = depth_class), colour = NA) +
-  scale_fill_manual(values = BATHY_BLUE(n_classes), name = "Depth (m)") +
+  scale_fill_manual(values = BATHY_BLUE(n_classes), name = "Profundidade (m)") +
   # camada 2: continentes e geleiras
   geom_sf(data = base$land, fill = "#E3DCCB", colour = "grey45", linewidth = 0.2) +
   geom_sf(data = base$glaciers, fill = "white", colour = NA) +
@@ -84,7 +84,7 @@ mapa <- ggplot() +
   geom_sf_label(data = rot_tr_sf, aes(label = transect, colour = transect),
                 fontface = "bold", size = 3.6, linewidth = 0, fill = alpha("white", 0.8),
                 show.legend = FALSE) +
-  scale_colour_manual(values = COL_TRANSECT, name = "Transect") +
+  scale_colour_manual(values = COL_TRANSECT, name = "Transecto") +
   # camada 6: nomes de lugares
   geom_sf_text(data = lugares_sf[lugares$tipo == "land", ], aes(label = nome),
                size = 3.2, fontface = "bold", colour = "grey20") +
@@ -123,19 +123,19 @@ inset <- ggplot() +
 
 # BLOCO 5. Montar, legendar e salvar ---------------------------------------------------------
 legenda <- wrap(paste(
-  "Points: the 48 stations where Calanus finmarchicus egg production was measured, on four",
-  "hydrobiological transects (T1, ~72 °N, 9-10 June 1988, to T4, ~79 °N across Fram Strait, 25-29 June",
-  "1988); on every transect the ship worked from east (open sea) to west (Greenland). Dashed line: ship",
-  "track of RV Polarstern cruise ARK V/2 from 8 June 1988 (Miller 2015, doi:10.1594/PANGAEA.855904).",
-  "Arrows: main currents, schematic, after Hirche et al. (1991): EGC = East Greenland Current (cold",
-  "Polar water); WSC = West Spitsbergen Current (warm Atlantic water). Blue shades: depth classes",
-  "(ETOPO 2022, via ggOceanMapsLargeData); white on land: glaciers and ice sheet (Natural Earth).",
-  "Thin white lines: parallels every 2° and meridians every 10° (parallels are curved in this",
-  "projection, so axis labels apply at the map edge). Inset: location in the Arctic. Lambert azimuthal",
-  "equal-area projection.", SOURCE_NOTE))
+  "Pontos: as 48 estações onde a produção de ovos de Calanus finmarchicus foi medida, em quatro",
+  "transectos hidrobiológicos (T1, ~72 °N, 9-10 de junho de 1988, a T4, ~79 °N no Estreito de Fram, 25-29 de junho",
+  "de 1988); em cada transecto o navio trabalhou de leste (mar aberto) para oeste (Groenlândia). Linha tracejada: rota",
+  "do RV Polarstern no cruzeiro ARK V/2 a partir de 8 de junho de 1988 (Miller 2015, doi:10.1594/PANGAEA.855904).",
+  "Setas: correntes principais, esquemáticas, segundo Hirche et al. (1991): EGC = Corrente da Groenlândia Oriental (água",
+  "Polar fria); WSC = Corrente de Spitsbergen Ocidental (água Atlântica quente). Tons de azul: classes de profundidade",
+  "(ETOPO 2022, via ggOceanMapsLargeData); branco em terra: geleiras e manto de gelo (Natural Earth).",
+  "Linhas brancas finas: paralelos a cada 2° e meridianos a cada 10° (os paralelos são curvos nesta",
+  "projeção, por isso os rótulos valem na borda do mapa). Detalhe: localização no Ártico. Projeção azimutal",
+  "equivalente de Lambert.", SOURCE_NOTE))
 
 fig1 <- mapa + inset_element(inset, left = 0.70, bottom = 0.02, right = 0.98, top = 0.29) +
-  plot_annotation(title = "Figure 1. Study area: RV Polarstern cruise ARK V/2, Greenland Sea, June 1988",
+  plot_annotation(title = "Figura 1. Área de estudo: cruzeiro ARK V/2 (RV Polarstern), junho de 1988",
                   caption = legenda)
 
 save_fig(fig1, "fig1_study_area_map", height = 7.0)

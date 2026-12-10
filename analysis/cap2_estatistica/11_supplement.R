@@ -155,7 +155,7 @@ writeLines(c(
   "3. Follow raw and literature data to their DOI, page and license in the two manifests.",
   "4. Rerun everything from the repository root: `analysis/cap1_descritivo/run_cap1.R`, then `analysis/cap2_estatistica/run_cap2.R`.",
   "",
-  "Figures are in `output/cap1/figures/` and `output/cap2/figures/`. Methods, results and references: `Readme2.md`.",
+  "Figures are in `output/cap1/figures/` and `output/cap2/figures/`. Methods, results and references: `capitulo2_estatistica.md`.",
   "",
   "The origin and license of `ARKV.csv` (egg production at 48 stations) are described in",
   "`data/raw/README.md`; only the T4 values have been found published (Hirche et al. 1991)."),

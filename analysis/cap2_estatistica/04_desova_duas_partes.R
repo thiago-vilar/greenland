@@ -67,19 +67,42 @@ grade <- expand.grid(chl = exp(seq(log(min(s$chl_integrated)), log(max(s$chl_int
 grade$lchl <- log(grade$chl)
 X <- model.matrix(~ lchl + water_mass, grade)
 grade$prob <- plogis(as.numeric(X %*% coef(mf)))
-grade$water_mass <- factor(grade$water_mass, labels = c("Non-Polar water", "Polar Water"))
-s$wm_lab <- factor(s$water_mass, labels = c("Non-Polar water", "Polar Water"))
-fig <- ggplot() +
-  geom_line(data = grade, aes(chl, prob, colour = water_mass), linewidth = 0.8) +
-  geom_point(data = s, aes(chl_integrated, spawn, colour = wm_lab),
-             position = position_jitter(height = 0.03, width = 0, seed = SEMENTE), size = 1.6, alpha = 0.8) +
-  scale_x_log10() +
-  scale_colour_manual(values = c("Non-Polar water" = "#E69F00", "Polar Water" = "#0072B2")) +
-  labs(x = expression("Integrated chlorophyll a (mg m"^-2*", log scale)"),
-       y = "Probability of spawning", colour = NULL,
-       title = "Spawning depends on food and water mass",
-       caption = paste("Lines: Firth logistic regression, spawning (EPR >= 0.1 eggs female-1 d-1) ~ log(Chl a) + water mass (n = 47).",
-                       "Points: stations (0 = no spawning, 1 = spawning), slightly jittered.\n",
-                       "Polar Water: 0-80 m mean T < 0 degC and S < 34.4 (Hirche et al. 1991). ", SOURCE_NOTE))
-save_fig2(fig, "fig_c2_04_spawning_probability", height = 4.2)
+grade$water_mass <- factor(grade$water_mass, labels = c("Água não Polar", "Água Polar"))
+s$wm_lab <- factor(s$water_mass, labels = c("Água não Polar", "Água Polar"))
+COL_WM <- c("Água não Polar" = "#E69F00", "Água Polar" = "#0072B2")
+pa <- ggplot() +
+  annotate("rect", xmin = min(s$chl_integrated) * 0.92, xmax = 20, ymin = -Inf, ymax = Inf, fill = "grey93") +
+  geom_line(data = grade, aes(chl, prob, colour = water_mass), linewidth = 0.9) +
+  geom_point(data = s, aes(chl_integrated, ifelse(spawn == 1, 1.04, -0.04), colour = wm_lab),
+             position = position_jitter(height = 0.015, width = 0, seed = SEMENTE), size = 1.6, alpha = 0.85) +
+  annotate("text", x = 24, y = 0.3, hjust = 0, size = 2.6,
+           label = "12 estações sem desova:\ntodas em Água Polar\ne com chl < 20") +
+  scale_x_log10() + scale_y_continuous(breaks = c(0, 0.5, 1), labels = c("0\n(não)", "0,5", "1\n(sim)")) +
+  scale_colour_manual(values = COL_WM) +
+  labs(x = expression("Clorofila a integrada (mg m"^-2*", escala log)"),
+       y = "Probabilidade de desova", colour = NULL,
+       title = "a) Desova: sim ou não")
+mg <- glm(egg_production ~ lchl + water_mass, data = p2, family = Gamma(link = "log"))
+g2 <- expand.grid(chl = exp(seq(log(min(p2$chl_integrated)), log(max(p2$chl_integrated)), length.out = 120)),
+                  water_mass = levels(s$water_mass))
+g2$lchl <- log(g2$chl); g2$fit <- predict(mg, g2, type = "response")
+g2$water_mass <- factor(g2$water_mass, labels = names(COL_WM))
+p2$wm_lab <- factor(p2$water_mass, labels = names(COL_WM))
+pb <- ggplot() +
+  geom_point(data = p2, aes(chl_integrated, egg_production, colour = wm_lab), size = 1.8, alpha = 0.85) +
+  geom_line(data = g2, aes(chl, fit, colour = water_mass), linewidth = 0.9) +
+  scale_x_log10() + scale_colour_manual(values = COL_WM, guide = "none") +
+  labs(x = expression("Clorofila a integrada (mg m"^-2*", escala log)"),
+       y = expression("Produção de ovos (ovos fêmea"^-1~dia^-1*")"), colour = NULL,
+       title = "b) Ovos, só estações com desova") +
+  theme(legend.position = "none")
+fig <- (pa | pb) + plot_layout(guides = "collect") &
+  theme(legend.position = "bottom", plot.title = element_text(size = 9.5))
+fig <- fig + plot_annotation(
+  title = "A massa d'água decide se as fêmeas desovam; o alimento decide (pouco) quanto",
+  caption = paste("a) Regressão logística de Firth, desova (ovos >= 0,1) ~ log(Chl a) + massa d'água (n = 47); pontos no alto = com desova,",
+                  "embaixo = sem desova; área cinza: chl < 20 mg m-2. b) GLM Gama (ligação log), ovos ~ log(Chl a) + massa d'água,",
+                  "só estações com desova (n = 35); explica 16% da desviância. Água Polar: média de 0-80 m com T < 0 °C e",
+                  "S < 34,4 (Hirche et al. 1991). Tabelas: table_c2_04_*.\n", SOURCE_NOTE))
+save_fig2(fig, "fig_c2_04_spawning_probability", height = 4.6)
 cat("Passo 04 concluído.\n")

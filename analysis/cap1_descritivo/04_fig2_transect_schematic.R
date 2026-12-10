@@ -17,9 +17,9 @@ est <- load_stations()
 
 # 1. Nome de cada painel: transecto, latitude e datas ---------------------------------
 info <- do.call(rbind, lapply(split(est, est$transect), function(d) {
-  datas <- format(as.Date(substr(d$date_time_utc, 1, 10)), "%d %b")
+  datas <- paste(format(as.Date(substr(d$date_time_utc, 1, 10)), "%d"), "jun")
   data.frame(transect = d$transect[1],
-             painel = sprintf("%s  ·  %.1f–%.1f °N  ·  %s to %s 1988  ·  n = %d",
+             painel = sprintf("%s  ·  %.1f–%.1f °N  ·  %s a %s 1988  ·  n = %d",
                               d$transect[1], min(d$lat), max(d$lat),
                               min(datas), max(datas), nrow(d)))
 }))
@@ -67,17 +67,17 @@ fig2 <- ggplot(est) +
   scale_x_continuous(breaks = seq(0, 300, 50), expand = c(0.01, 0)) +
   scale_colour_manual(values = COL_TRANSECT, guide = "none") +
   scale_fill_gradient(low = "#08519C", high = "white", limits = c(0, 1),
-                      name = "Ice cover (fraction)",
+                      name = "Cobertura de gelo (fração)",
                       guide = guide_colourbar(barwidth = unit(5, "cm"), title.vjust = 0.8)) +
-  labs(x = "Distance from the westernmost station, i.e. towards Greenland on the left (km)",
-       y = "Depth (m)",
-       title = "Figure 2. Schematic cross-sections of the four transects",
+  labs(x = "Distância à estação mais a oeste, isto é, Groenlândia à esquerda (km)",
+       y = "Profundidade (m)",
+       title = "Figura 2. Seções esquemáticas dos quatro transectos",
        caption = wrap(paste(
-         "Each panel is one transect seen from the side, with Greenland to the left (west) and the open",
-         "Greenland Sea or Fram Strait to the right (east); all panels share the same distance scale.",
-         "Dashed lines: stations (number above, = Polarstern station PS13/xxx). Grey area: sea floor, joined",
-         "linearly between the bottom depths recorded at the stations (schematic; no bathymetric grid used).",
-         "Top bar: sea-ice cover at each station (white = closed ice, dark blue = open water).",
+         "Cada painel é um transecto visto de lado, com a Groenlândia à esquerda (oeste) e o Mar da",
+         "Groenlândia aberto ou o Estreito de Fram à direita (leste); todos os painéis têm a mesma escala de distância.",
+         "Linhas tracejadas: estações (número acima = estação PS13/xxx do Polarstern). Área cinza: fundo do mar, ligado",
+         "linearmente entre as profundidades registradas nas estações (esquemático; sem grade batimétrica).",
+         "Barra superior: cobertura de gelo em cada estação (branco = gelo fechado, azul-escuro = água aberta).",
          SOURCE_NOTE), 130)) +
   theme(strip.text = element_text(hjust = 0, face = "bold"),
         legend.position = "bottom", panel.grid.major.y = element_line(colour = "grey92"))

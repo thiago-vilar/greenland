@@ -11,7 +11,7 @@
 #         output/cap2/tables/table_c2_00_dicionario.csv (o que é cada coluna e de onde vem)
 #
 # Nenhum valor é digitado aqui: tudo vem dos arquivos acima. As únicas regras
-# próprias deste capítulo são as definidas no Readme2.md (seção 2, Definições):
+# próprias deste capítulo são as definidas no capitulo2_estatistica.md (seção 2, Definições):
 #   - massa d'água Polar: T < 0 °C e S < 34,4 na média de 0–80 m do CTD
 #     (definição de Hirche et al. 1991, p. 481);
 #   - fase da floração: consumo de nitrato = 1 − nitrato mínimo em 0–10 m /

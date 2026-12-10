@@ -9,7 +9,7 @@
 #      (data/external/literatura/MANIFEST.csv) pelo MD5;
 #   2. confere que os produtos do Capítulo 1 usados aqui existem e são idênticos
 #      aos registrados em output/cap1/lineage.csv;
-#   3. roda os passos 00 a 10 (métodos em Readme2.md, seção 3);
+#   3. roda os passos 00 a 10 (métodos em capitulo2_estatistica.md, seção 3);
 #   4. grava output/cap2/lineage.csv e output/cap2/session_info.txt;
 #   5. monta a pasta supplement/ (passo 11): tabelas, dados e registros de
 #      origem, cada arquivo conferido por MD5 e listado em supplement/INDEX.csv.

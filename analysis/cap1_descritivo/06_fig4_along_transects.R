@@ -18,8 +18,8 @@ perfil <- function(variavel, log_y = FALSE, mostra_x = FALSE) {
   g <- ggplot(est, aes(dist_km, .data[[variavel]], colour = transect)) +
     geom_line(linewidth = 0.7) +
     geom_point(size = 1.9) +
-    scale_colour_manual(values = COL_TRANSECT, name = "Transect") +
-    labs(x = if (mostra_x) "Distance from the westernmost (Greenland-side) station (km)" else NULL,
+    scale_colour_manual(values = COL_TRANSECT, name = "Transecto") +
+    labs(x = if (mostra_x) "Distância à estação mais a oeste, lado da Groenlândia (km)" else NULL,
          y = LAB[[variavel]])
   if (log_y) g <- g + scale_y_log10()
   if (!mostra_x) g <- g + theme(axis.text.x = element_blank())
@@ -34,14 +34,14 @@ fig4 <- perfil("egg_production") /
         perfil("si_0_80", mostra_x = TRUE) +
   plot_layout(guides = "collect") +            # uma legenda só, para os 4 gráficos
   plot_annotation(
-    title = "Figure 4. Egg production and environmental variables along each transect",
+    title = "Figura 4. Produção de ovos e variáveis ambientais ao longo de cada transecto",
     tag_levels = "a",
     caption = wrap(paste(
-      "x axis: distance of each station from the westernmost station of its transect, so 0 km is the",
-      "Greenland (ice-covered) side and larger distances are towards the open sea. Lines join neighbouring",
-      "stations of the same transect. (a) egg production; (b) ice cover; (c) integrated chlorophyll a,",
-      "log scale; (d) mean water-column temperature; (e) nitrate and (f) silicate, mean of the upper 80 m",
-      "(Kattner et al. 2016, doi:10.1594/PANGAEA.867129), described here, not used as explanatory variables.",
+      "Eixo x: distância de cada estação à estação mais a oeste do seu transecto; 0 km é o lado",
+      "da Groenlândia (com gelo) e distâncias maiores vão para o mar aberto. As linhas ligam estações vizinhas",
+      "do mesmo transecto. (a) produção de ovos; (b) cobertura de gelo; (c) clorofila a integrada,",
+      "escala log; (d) temperatura média da coluna d'água; (e) nitrato e (f) silicato, média dos 80 m superiores",
+      "(Kattner et al. 2016, doi:10.1594/PANGAEA.867129), só descritos, não usados como variáveis explicativas.",
       SOURCE_NOTE), 130))
 
 save_fig(fig4, "fig4_along_transects", height = 10.2)

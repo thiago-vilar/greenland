@@ -91,7 +91,7 @@ corte <- function(g, escala, titulo, isolinha) {
     scale_y_reverse(limits = c(PROF_MAX, -25), breaks = seq(0, 500, 100), expand = c(0, 0)) +
     scale_x_continuous(limits = c(-5, 320), breaks = seq(0, 300, 100), expand = c(0, 0)) +
     escala +
-    labs(title = titulo, x = "Distance from westernmost station (km)", y = "Depth (m)") +
+    labs(title = titulo, x = "Distância à estação mais a oeste (km)", y = "Profundidade (m)") +
     theme(legend.position = "bottom", legend.key.width = unit(1.3, "cm"),
           legend.key.height = unit(0.3, "cm"), panel.grid = element_blank(),
           plot.title = element_text(size = 10, face = "bold"))
@@ -100,8 +100,8 @@ corte <- function(g, escala, titulo, isolinha) {
 # Temperatura: escala divergente centrada em 0 °C (azul = água polar, vermelho = atlântica)
 p_temp <- corte(g_temp,
                 scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B",
-                                     midpoint = 0, name = "Temperature (°C)"),
-                "a  Temperature (black line: 0 °C)", isolinha = 0)
+                                     midpoint = 0, name = "Temperatura (°C)"),
+                "a  Temperatura (linha preta: 0 °C)", isolinha = 0)
 # Salinidade: quase toda a água fica entre 34 e 35, então as cores são "esticadas"
 # nessa faixa (argumento values); amarelo = água doce (degelo), roxo = água atlântica.
 p_sal <- corte(g_sal,
@@ -109,22 +109,22 @@ p_sal <- corte(g_sal,
                                                 "#414487", "#440154"),
                                     values = scales::rescale(c(32, 33.5, 34.2, 34.5, 34.8, 35.1)),
                                     limits = c(32, 35.1), oob = scales::squish,
-                                    breaks = c(32, 33, 34, 35), name = "Salinity"),
-               "b  Salinity (black line: 34.4)", isolinha = 34.4)
+                                    breaks = c(32, 33, 34, 35), name = "Salinidade"),
+               "b  Salinidade (linha preta: 34,4)", isolinha = 34.4)
 
 # BLOCO 5. Montar e salvar -------------------------------------------------------------------
 fig7 <- (p_temp | p_sal) +
   plot_annotation(
-    title = "Figure 7. Temperature and salinity sections in the upper 500 m of each transect",
+    title = "Figura 7. Temperatura e salinidade nos 500 m superiores",
     caption = wrap(paste(
-      "CTD profiles (Neil Brown Mark III B; Fahrbach 2010, doi:10.1594/PANGAEA.742613) at 47 of the",
-      "48 stations, linearly interpolated onto a 2 km x 5 m grid between stations (no extrapolation).",
-      "Station 105 (T4) has no published CTD profile and is marked with x; triangles mark the other stations.",
-      "Distance 0 km = westernmost (Greenland-side) station; station positions and bottom depths from the cruise",
-      "report (Spindler 1989, Annex A.2). Grey: sea floor below the bottom depth recorded at the stations. Black lines: 0 °C isotherm and 34.4 isohaline; water colder than",
-      "0 °C and fresher than 34.4 is Polar Water (definition used by Hirche et al. 1991), carried by the",
-      "East Greenland Current. Warmer, saltier water is of Atlantic origin: the West Spitsbergen Current in",
-      "the eastern part of T4, and Atlantic Intermediate Water beneath the Polar Water on T1-T3.",
-      "Salinity colours are stretched between 34 and 35 and capped at 32 and 35.1.", SOURCE_NOTE)))
+      "Perfis de CTD (Neil Brown Mark III B; Fahrbach 2010, doi:10.1594/PANGAEA.742613) em 47 das",
+      "48 estações, interpolados linearmente numa grade de 2 km x 5 m entre estações (sem extrapolação).",
+      "A estação 105 (T4) não tem perfil de CTD publicado e está marcada com x; triângulos marcam as demais.",
+      "Distância 0 km = estação mais a oeste (lado da Groenlândia); posições e profundidades do relatório",
+      "do cruzeiro (Spindler 1989, Anexo A.2). Cinza: fundo do mar abaixo da profundidade registrada nas estações. Linhas pretas: isoterma de 0 °C e isohalina de 34,4; água mais fria que",
+      "0 °C e menos salina que 34,4 é Água Polar (definição de Hirche et al. 1991), trazida pela",
+      "Corrente da Groenlândia Oriental. Água mais quente e salina é de origem atlântica: a Corrente de Spitsbergen Ocidental na",
+      "parte leste de T4, e a Água Atlântica Intermediária abaixo da Água Polar em T1-T3.",
+      "As cores de salinidade são esticadas entre 34 e 35 e limitadas a 32 e 35,1.", SOURCE_NOTE)))
 
 save_fig(fig7, "fig7_ts_sections", height = 8.6)

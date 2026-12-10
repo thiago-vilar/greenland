@@ -221,7 +221,7 @@ Abra os dois arquivos no painel *Files* e localize, em `lineage.csv`, a linha da
 1. Com o Capítulo 1 já rodado, abra `analysis/cap2_estatistica/run_cap2.R` e clique em *Source*. Leva alguns minutos (bootstraps de 9999 réplicas); para só testar o código, rode antes no Console `Sys.setenv(GREENLAND_NBOOT = 199)`.
 2. O Console mostra a conferência dos dados brutos, dos dados da literatura e dos produtos do Capítulo 1, depois os passos 00 a 10 e, no fim, `Suplemento montado em supplement com … arquivos conferidos por MD5`.
 3. Abra `supplement/INDEX.csv`: cada tabela tem um identificador (S01, S02…), o script que a gerou e o MD5. Escolha uma linha e confira o MD5 no Console: `tools::md5sum("supplement/tables/cap2/table_c2_05_saturacao.csv")`.
-4. Os métodos e a leitura de cada tabela estão em `Readme2.md`.
+4. Os métodos e a leitura de cada tabela estão em `capitulo2_estatistica.md`.
 
 **Commit:** `Capítulo 2: análises e material suplementar`
 

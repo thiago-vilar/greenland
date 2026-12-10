@@ -4,7 +4,7 @@
 # Todo script em analysis/cap2_estatistica/ começa com  source("R/cap2_setup.R").
 # Reaproveita cores e estilo de figura do Capítulo 1 (R/setup.R) e define:
 # pacotes estatísticos, pastas de saída do Capítulo 2, constantes do plano
-# registrado em Readme2.md e funções de apoio.
+# registrado em capitulo2_estatistica.md e funções de apoio.
 # =============================================================================
 source("R/setup.R")          # cores dos transectos, tema das figuras, SOURCE_NOTE
 
@@ -31,7 +31,7 @@ DIR_CAP2_FIG  <- "output/cap2/figures"
 for (pasta in c(DIR_CAP2_DATA, DIR_CAP2_TAB, DIR_CAP2_FIG))
   dir.create(pasta, recursive = TRUE, showWarnings = FALSE)
 
-# 3. Constantes (definidas no Readme2.md, seção 2) ----------------------------
+# 3. Constantes (definidas no capitulo2_estatistica.md, seção 2) ----------------------------
 ALFA          <- 0.05
 # Réplicas de bootstrap e permutações. Para um teste rápido do código, defina
 # antes de rodar:  Sys.setenv(GREENLAND_NBOOT = 199)  (o padrão é 9999).

@@ -123,7 +123,7 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ## Capítulo 2 (análises estatísticas)
 
-Os métodos de cada script de `analysis/cap2_estatistica/` (00 a 11), as hipóteses e os resultados estão em [`Readme2.md`](../Readme2.md), seções 3 e 4. O passo 11 monta a pasta `supplement/`.
+Os métodos de cada script de `analysis/cap2_estatistica/` (00 a 11), as hipóteses e os resultados estão em [`capitulo2_estatistica.md`](../capitulo2_estatistica.md), seções 3 e 4. O passo 11 monta a pasta `supplement/`.
 
 ## Rastreabilidade
 
