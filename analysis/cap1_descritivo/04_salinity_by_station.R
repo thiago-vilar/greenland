@@ -66,4 +66,4 @@ cat("Medições de CTD na camada 0–80 m por estação: de", min(sal$n_ctd_0_80
     min(sal$depth_surface_m), "a", max(sal$depth_surface_m), "m\n")
 print(aggregate(cbind(s_0_80, s_surface, depth_s344_m) ~ transect, data = resumo,
                 FUN = function(x) round(median(x, na.rm = TRUE), 2), na.action = na.pass))
-cat("\nPasso 13 concluído: salinidade de 0–80 m e de superfície em 47 estações.\n")
+cat("\nPasso 4 concluído: salinidade de 0–80 m e de superfície em 47 estações.\n")

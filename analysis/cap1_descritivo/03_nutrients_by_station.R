@@ -94,4 +94,4 @@ cat("Estações sem nitraclina até", PROF_BUSCA_M, "m:", sum(is.na(nut_est$nitr
 resumo <- merge(est[, c("station", "transect")], nut_est, by = "station")
 print(aggregate(cbind(no3_0_80, si_0_80, po4_0_80) ~ transect, data = resumo,
                 FUN = function(x) round(median(x), 2)))
-cat("\nPasso 11 concluído: nutrientes médios de 0–80 m nas 48 estações.\n")
+cat("\nPasso 3 concluído: nutrientes médios de 0–80 m nas 48 estações.\n")
