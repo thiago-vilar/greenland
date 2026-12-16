@@ -1,9 +1,9 @@
 "product","script","inputs","md5","bytes"
 "output/cap3b/tables/table_c3b_01_dados.csv","analysis/cap3b_relatorio_arkv/01_estacoes.R","data/raw/ARKV.csv","8f8cbe820eb2536adf77caa91f719a1f",1677
-"output/cap3b/figures/fig_c3b_01_estacoes.png","analysis/cap3b_relatorio_arkv/01_estacoes.R","data/raw/ARKV.csv","5b948140be5c2a70f5d3fbf4610791f3",217382
-"output/cap3b/figures/fig_c3b_02_mapa_calor.png","analysis/cap3b_relatorio_arkv/01_estacoes.R","data/raw/ARKV.csv","a70b9bf1d80f6cea879fe061cb02af1b",418123
+"output/cap3b/figures/fig_c3b_01_estacoes.png","analysis/cap3b_relatorio_arkv/01_estacoes.R","data/raw/ARKV.csv","f3d1abe358949057bda20adcbc039747",210062
+"output/cap3b/figures/fig_c3b_02_mapa_calor.png","analysis/cap3b_relatorio_arkv/01_estacoes.R","data/raw/ARKV.csv","c720a2a80f4db5829ca04a7f25aaf59c",408257
 "output/cap3b/tables/table_c3b_02_transectos.csv","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv","bde5f179b839f9484b4eb02ca36095bc",770
 "output/cap3b/tables/table_c3b_03_correlacoes.csv","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv","b67901c6dbe524f14ac1383acde4caff",519
 "output/cap3b/tables/table_c3b_04_sintese.csv","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv; output/cap2b/tables (table_c2b_02, table_c2b_03_*)","bcb2882ca1cf2098c1e924c1043931ff",1886
-"output/cap3b/figures/fig_c3b_03_transectos.png","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv","23f18fc7b0185d9927a216ccc34c56d9",232899
-"output/cap3b/figures/fig_c3b_04_correlacoes.png","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv","2a509ec77114953210912b89b3da9918",135885
+"output/cap3b/figures/fig_c3b_03_transectos.png","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv","facde892cb68664249d23495c3d0483b",227204
+"output/cap3b/figures/fig_c3b_04_correlacoes.png","analysis/cap3b_relatorio_arkv/02_transectos_correlacoes.R","data/raw/ARKV.csv","6055de204bf57debf174950d8212d475",132148

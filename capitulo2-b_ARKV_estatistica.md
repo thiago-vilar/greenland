@@ -296,7 +296,7 @@ Não depende de nenhum outro capítulo e leva menos de 1 minuto. O script confer
 | `02_cada_variavel.R` | 2 | `table_c2b_02_cada_variavel`, Figura C2b.2 |
 | `03_modelo_conjunto.R` | 3, 4 e 5 | `table_c2b_03_coeficientes`, `_testes`, `_shapley`, `_sensibilidade_c`, `_hipoteses`, `_interacao`; Figuras C2b.3 a C2b.5 |
 
-As configurações comuns (leitura do ARKV.csv, transformações, cores, salvamento) estão em `R/cap2b_setup.R`. Tabelas em `output/cap2b/tables/`, figuras em `output/cap2b/figures/`. Programas: R (R Core Team 2025), com os pacotes `ggplot2` (Wickham 2016), `patchwork` (Pedersen 2019) e `scales`; versões em `output/cap2b/session_info.txt`. Semente: 20261216.
+Cada script lê o ARKV.csv e define as próprias transformações, cores e constantes na seção 0; nenhum depende de arquivo de configuração. Tabelas em `output/cap2b/tables/`, figuras em `output/cap2b/figures/`. Programas: R (R Core Team 2025), com os pacotes `ggplot2` (Wickham 2016), `patchwork` (Pedersen 2019) e `scales`; versões em `output/cap2b/session_info.txt`. Semente: 20261216.
 
 ---
 

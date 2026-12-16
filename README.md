@@ -265,11 +265,7 @@ greenland/
 ├── README.md
 ├── LICENSE.md                      licenças (código, documentação, dados de terceiros)
 ├── CITATION.cff                    como citar este repositório e as fontes de dados
-├── R/setup.R                       configurações comuns (pacotes, projeção, cores, estilo)
-├── R/cap2a_setup.R                  pacotes, constantes e funções do Capítulo 2a
-├── R/cap2b_setup.R                 leitura do ARKV.csv, constantes e funções do Capítulo 2b
-├── R/cap3b_setup.R                 pastas e rótulos do Capítulo 3b (usa R/cap2b_setup.R)
-├── R/provenance.R                  conferência das entradas e registro da linhagem
+├── R/provenance.R                  conferência das entradas e registro da linhagem (só para os run_*.R)
 ├── analysis/
 │   ├── cap1_descritivo/            Capítulo 1: scripts 00 a 13 e run_cap1.R
 │   ├── cap2a_estatistica/           Capítulo 2a: scripts 00 a 11 e run_cap2a.R (ver capitulo2-a_estatistica.md)

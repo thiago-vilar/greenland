@@ -245,7 +245,7 @@ source("analysis/cap3b_relatorio_arkv/run_cap3b.R") # este relatório, menos de 
 | `01_estacoes.R` | todos os dados, estação por estação | `table_c3b_01_dados`; Figuras C3b.1 e C3b.2 |
 | `02_transectos_correlacoes.R` | comparação entre transectos, correlações e síntese | `table_c3b_02_transectos`, `table_c3b_03_correlacoes`, `table_c3b_04_sintese`; Figuras C3b.3 e C3b.4 |
 
-Programas: R (R Core Team 2025) e `ggplot2` (Wickham 2016). Configurações em `R/cap3b_setup.R`. Tabelas em `output/cap3b/tables/` (em inglês, como todas as tabelas do projeto), figuras em `output/cap3b/figures/`. O `run_cap3b.R` confere o MD5 de `data/raw/ARKV.csv` e grava `output/cap3b/lineage.csv` e `output/cap3b/session_info.txt`.
+Programas: R (R Core Team 2025) e `ggplot2` (Wickham 2016). Cada script é independente (pacotes, cores e constantes na seção 0). Tabelas em `output/cap3b/tables/` (em inglês, como todas as tabelas do projeto), figuras em `output/cap3b/figures/`. O `run_cap3b.R` confere o MD5 de `data/raw/ARKV.csv` e grava `output/cap3b/lineage.csv` e `output/cap3b/session_info.txt`.
 
 ---
 

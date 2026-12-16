@@ -19,7 +19,7 @@ Tempo estimado: 2 a 3 horas para percorrer tudo com calma.
 
 ### Duas formas de executar
 
-- **Bloco a bloco (recomendada para aprender).** Selecione as linhas de um bloco com o mouse e pressione `Ctrl + Enter`. Só as linhas selecionadas rodam. Os scripts estão divididos em blocos marcados por `# BLOCO 1.`, `# BLOCO 2.` etc., ou por seções numeradas `# 1.`, `# 2.`.
+- **Bloco a bloco (recomendada para aprender).** Selecione as linhas de um bloco com o mouse e pressione `Ctrl + Enter`. Só as linhas selecionadas rodam. Os scripts estão divididos em seções numeradas (`# 0. Preparação`, `# 1. ...`, `# 2. ...`). A seção 0 carrega os pacotes e define as cores e constantes do próprio script: cada script funciona sozinho, sem depender de outro arquivo de configuração. Ele só precisa que os arquivos de entrada (listados em `ENTRA`, no cabeçalho) já existam.
 - **Script inteiro.** Botão **Source**, no canto superior direito do editor. Use depois de entender o script.
 
 ### Regra de ouro
@@ -48,7 +48,7 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 | Bloco | Execute | Observe |
 |---|---|---|
-| `source("R/setup.R")` | `Ctrl + Enter` na linha | Console: pacotes carregados (ou instalados, na primeira vez). Environment: aparecem `COL_TRANSECT`, `PROJ` e as funções `load_stations`, `save_fig` etc. |
+| 0. Preparação | linhas da seção 0 | Cria as pastas de saída. (Este script não usa pacotes; os de figura carregam `ggplot2` etc. aqui.) |
 | 1. Ler o arquivo | linhas do bloco 1 | Console: `48 6` e a estrutura (`str`). Repare que os nomes originais têm espaços. |
 | 2. Nomes simples | bloco 2 | Clique em `arkv` no Environment: os nomes mudaram. `transect` agora é um fator (T1–T4). |
 | 3. Conferências | bloco 3 | Se nada aparecer em vermelho, todas as condições do `stopifnot()` são verdadeiras. Console: `10 11 8 19` e `6` estações com produção zero. |
@@ -108,17 +108,17 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 Um mapa em `ggplot2` é construído em **camadas**, somadas com `+`, de baixo para cima: batimetria → continentes → geleiras → rota → correntes → estações → rótulos.
 
-**Para entender as camadas:** rode os blocos 1 e 2. Depois, no Console, rode só o início do mapa e vá acrescentando uma camada de cada vez:
+**Para entender as camadas:** rode as seções 0 a 5. Depois, no Console, rode só o início do mapa e vá acrescentando uma camada de cada vez:
 
 ```r
-ggplot() + geom_sf(data = base$bathy, aes(fill = depth_class), colour = NA) +
-  coord_sf(crs = PROJ, xlim = LIM_STUDY$x, ylim = LIM_STUDY$y)
+ggplot() + geom_sf(data = batimetria, aes(fill = depth_class), colour = NA) +
+  coord_sf(crs = projecao, xlim = lim_x, ylim = lim_y)
 ```
 
-Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, depois `+ geom_sf(data = est_sf)`.
+Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = terra)`, depois `+ geom_sf(data = est_sf)`.
 
 **Rode o script inteiro** (Source) e abra `output/cap1/figures/fig1_study_area_map.png`.
-**Experimente:** troque `COL_TRANSECT` em `R/setup.R` por outras cores e rode de novo. Desfaça depois.
+**Experimente:** troque as cores de `cores_transecto` (seção 0 do script) por outras e rode de novo. Desfaça depois.
 **Commit:** `Passo 5: Figura 1 – mapa da área de estudo`
 
 ---
@@ -143,7 +143,7 @@ Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, d
 
 **Script:** `analysis/cap1_descritivo/07_fig3_variable_maps.R`
 
-O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variável. O bloco 3 chama a função oito vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
+A seção 3 define a função `desenha_painel()`, que desenha um mapa para qualquer variável. A seção 4 chama a função oito vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
 
 **Experimente:** rode só `pa` no Console para ver um painel isolado. Depois troque `trans = "sqrt"` por nada (apague o argumento) e compare.
 **Commit:** `Passo 7: Figura 3 – mapas das variáveis`

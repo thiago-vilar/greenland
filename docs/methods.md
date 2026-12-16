@@ -1,14 +1,14 @@
 # Métodos
 
-Descrição científica do processamento dos dados e da construção das figuras. Cada seção corresponde a um script em `analysis/` e informa o objetivo, as entradas, os procedimentos e os produtos. Todos os scripts carregam as configurações comuns de `R/setup.R`.
+Descrição científica do processamento dos dados e da construção das figuras. Cada seção corresponde a um script em `analysis/` e informa o objetivo, as entradas, os procedimentos e os produtos. Cada script é independente: carrega os próprios pacotes e define, na seção 0, as cores, a projeção e as constantes que usa.
 
 ---
 
-## 0. Configurações comuns (`R/setup.R`)
+## 0. Configurações comuns (repetidas na seção 0 de cada script)
 
 - **Ambiente.** R (≥ 4.3), com os pacotes `ggplot2` (gráficos), `patchwork` (composição de painéis), `sf` (dados vetoriais), `rnaturalearth`/`rnaturalearthdata` (linha de costa), `ggspatial` (escala gráfica e indicação do norte) e `ragg` (exportação em PNG).
 - **Projeção cartográfica.** Lambert Azimutal Equivalente centrada em 76 °N, 4 °W (`+proj=laea +lat_0=76 +lon_0=-4 +datum=WGS84`). A projeção conserva as áreas e minimiza a distorção de distâncias na área de estudo, que fica em alta latitude.
-- **Limites dos mapas.** São calculados no sistema projetado, como o retângulo envolvente de pontos de controle definidos em coordenadas geográficas, acrescido de uma margem fixa (função `map_limits`).
+- **Limites dos mapas.** São calculados no sistema projetado, como o retângulo envolvente de pontos de controle definidos em coordenadas geográficas, acrescido de uma margem fixa.
 - **Identidade visual.** Os transectos são identificados por cores da paleta Okabe-Ito, distinguível por pessoas com deficiência de visão de cores. As figuras são exportadas com 18,3 cm de largura (página inteira), em PNG a 300 dpi.
 - **Camadas cartográficas.** Batimetria do ETOPO 2022 (NOAA NCEI 2022), vetorizada em classes de profundidade (ggOceanMapsLargeData), e geleiras do Natural Earth 1:10m. As duas camadas foram recortadas para 34 °W–24 °E, 67–83 °N e simplificadas com tolerância de 800 m (algoritmo de Douglas-Peucker, `sf::st_simplify`). A linha de costa é a do Natural Earth 1:50m.
 
@@ -143,7 +143,7 @@ O Capítulo 3b (`analysis/cap3b_relatorio_arkv/`, scripts 01 e 02) é um relató
 ## Rastreabilidade
 
 - **Conferência das entradas:** `run_cap1.R` chama `verify_inputs()` (`R/provenance.R`), que compara o MD5 de cada arquivo de `data/raw/` com `data/raw/MANIFEST.csv` e interrompe a execução em caso de diferença ou ausência.
-- **Registro da linhagem:** ao final, `record_run()` grava `output/cap1/lineage.csv` (produto, script, entradas e MD5 de cada produto) e `output/cap1/session_info.txt` (versões do R, dos pacotes e de GEOS/GDAL/PROJ).
+- **Registro da linhagem:** ao final, `write_run_record()` grava `output/cap1/lineage.csv` (produto, script, entradas e MD5 de cada produto) e `output/cap1/session_info.txt` (versões do R, dos pacotes e de GEOS/GDAL/PROJ).
 - **Integridade no Git:** `.gitattributes` desativa a conversão de fim de linha em `data/raw/`, preservando os MD5 em qualquer clone.
 - **Capítulo 2a:** `run_cap2a.R` confere também `data/external/literatura/MANIFEST.csv` e o MD5 dos produtos do Capítulo 1 que usa; grava `output/cap2a/lineage.csv`, `output/cap2a/session_info.txt` e a pasta `supplement/` com `INDEX.csv`.
 - A cadeia completa está descrita em `docs/data_provenance.md`.

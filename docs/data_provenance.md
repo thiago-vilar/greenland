@@ -140,5 +140,5 @@ Registradas para conhecimento. As posições adotadas vêm do relatório; a úni
 ## 5. Como atualizar a cadeia
 
 - **Novo arquivo de entrada:** colocar em `data/raw/`, acrescentar uma linha em `data/raw/MANIFEST.csv` (origem, DOI, licença, data, MD5 com `tools::md5sum()`) e citar o script que o usa.
-- **Novo produto:** acrescentar uma linha em `LINEAGE`, em `R/provenance.R` (Capítulo 1), em `LINEAGE_CAP2A`, em `analysis/cap2a_estatistica/lineage_cap2a.R` (Capítulo 2a), ou em `LINEAGE_CAP2B`, em `analysis/cap2b_arkv/run_cap2b.R` (Capítulo 2b). Uma tabela nova entra no suplemento automaticamente; dê a ela uma descrição em `DESC`, no `11_supplement.R`.
+- **Novo produto:** acrescentar uma linha na tabela `linhagem` do script `run_capX.R` do capítulo (produto, script e entradas). Uma tabela nova entra no suplemento automaticamente; dê a ela uma descrição em `descricao`, no `11_supplement.R`.
 - **Arquivo de entrada alterado:** nunca editar à mão; obter a nova versão da fonte, atualizar o MD5 no manifesto e registrar a mudança na mensagem do commit.
