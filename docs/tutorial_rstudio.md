@@ -91,6 +91,17 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 ---
 
+## Passo 2c · Salinidade de cada estação (script 13)
+
+**Script:** `analysis/cap1_descritivo/13_salinity_by_station.R` (roda logo depois do script 11, porque as Figuras 3, 4 e 6 usam o resultado dele)
+**Objetivo:** calcular, para cada estação com CTD, a salinidade média de 0–80 m e a de superfície (5–10 m).
+
+**Observe:** no Console, `47 de 48` estações (a 105 não tem CTD), de 15 a 16 medições na camada de 0–80 m e as medianas por transecto. Abra `data/processed/salinity_0_80m.csv`.
+**Verifique:** as medianas de 0–80 m dos quatro transectos são parecidas? E a de superfície, é sempre menor?
+**Commit:** `Passo 13: salinidade de 0–80 m por estação`
+
+---
+
 ## Passo 3 · Figura 1, área de estudo
 
 **Script:** `analysis/cap1_descritivo/03_fig1_study_area_map.R`
@@ -132,7 +143,7 @@ Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, d
 
 **Script:** `analysis/cap1_descritivo/05_fig3_variable_maps.R`
 
-O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variável. O bloco 3 chama a função quatro vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
+O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variável. O bloco 3 chama a função oito vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
 
 **Experimente:** rode só `pa` no Console para ver um painel isolado. Depois troque `trans = "sqrt"` por nada (apague o argumento) e compare.
 **Commit:** `Passo 5: Figura 3 – mapas das variáveis`
@@ -143,9 +154,9 @@ O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variá
 
 | Passo | Script | Pergunta a responder olhando a figura |
 |---|---|---|
-| 6 | `06_fig4_along_transects.R` | Do lado do gelo (0 km) para o mar aberto, o que acontece com a clorofila e com os ovos? |
+| 6 | `06_fig4_along_transects.R` | Do lado do gelo (0 km) para o mar aberto, o que acontece com a clorofila, com a salinidade e com os ovos? |
 | 7 | `07_fig5_distributions.R` | Que transecto se destaca em clorofila? E em temperatura? |
-| 8 | `08_fig6_relationships.R` | Os ovos acompanham melhor a clorofila, o gelo ou a temperatura? T1 segue o mesmo padrão dos outros? |
+| 8 | `08_fig6_relationships.R` | Os ovos acompanham melhor a clorofila, o gelo, a temperatura ou a salinidade? T1 segue o mesmo padrão dos outros? |
 
 Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
 **Commits:** `Passo 6: Figura 4`, `Passo 7: Figura 5`, `Passo 8: Figura 6`

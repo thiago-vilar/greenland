@@ -84,6 +84,8 @@ O grupo de zooplâncton da etapa (H.-J. Hirche, K. Knickmeier, N. Mumm e S. Nehr
 - **Coleta dos copépodes:** fêmeas de *C. finmarchicus* coletadas com rede bongo nos 80 m superiores.
 - **Produção de ovos:** grupos de 30 a 50 fêmeas incubados, com os ovos postos contados após 24 horas. Os experimentos com *C. finmarchicus* foram feitos em **48 estações**, o que corresponde ao conteúdo do arquivo `ARKV.csv`.
 
+**Origem do arquivo `ARKV.csv`.** A tabela foi entregue pelo próprio H.-J. Hirche (Alfred-Wegener-Institut), responsável pelos experimentos, ao orientador deste trabalho (comunicação pessoal). Os valores por estação não estão publicados como conjunto de dados: o relatório da expedição descreve o método, mas não traz os valores (Spindler 1989, seção 3.3.5.3). Por isso a tabela é citada como dados não publicados de Hirche, e as variáveis ambientais usadas para descrevê-la (posição, temperatura, salinidade e nutrientes) vêm de fontes publicadas com DOI (seção 4.2). As evidências e o que ainda falta estão em [`data/raw/README.md`](data/raw/README.md), seção "Origem do ARKV.csv".
+
 ### 3.6 Confiabilidade da fonte
 
 A origem e a localização dos dados se apoiam em três fontes independentes e verificáveis, que concordam entre si:
@@ -91,7 +93,7 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 1. **Relatório oficial da expedição**, publicado na série institucional *Berichte zur Polarforschung* do AWI (Spindler 1989). Descreve o número de estações e de transectos e o método de medição.
    O Anexo A.2 do relatório lista, para cada estação, data, hora, posição e profundidade no início e no fim; é dele que vêm as posições usadas neste estudo.
 2. **Banco de dados PANGAEA** (Fahrbach 2010; Kattner et al. 2016; Miller 2015), repositório de dados ambientais com DOI, mantido pelo AWI e pelo MARUM. Os números de estação do `ARKV.csv` coincidem com a numeração oficial do navio. Dois conjuntos independentes (perfis CTD e amostras de nutrientes) registram posição, data e profundidade idênticas para as 47 estações que têm em comum, e essas posições ficam a uma mediana de 0,9 km (máximo de 7,2 km) das do relatório (Tabela 4).
-3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 25–29 de junho de 1988) foram analisados por Hirche et al. (1991), com datas e estações compatíveis com as deste conjunto de dados.
+3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 25–29 de junho de 1988) foram publicados por Hirche et al. (1991, Fig. 7c) em carbono de ovos. Divididos por 0,23 µg C por ovo (Hirche 1990), os valores da figura reproduzem os do `ARKV.csv` nas 19 estações (razão média de 4,34, contra 1/0,23 = 4,35; tabela `output/cap2/tables/table_c2_01_conferencia_hirche1991.csv`). Para T1, T2 e T3 não há publicação com valores por estação.
 
 ## 4. Dados
 
@@ -105,16 +107,20 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | `temp_mean` | Temperatura média da coluna d'água | °C | explicativa |
 | `no3_0_80`, `si_0_80`, `po4_0_80` | Nitrato, silicato e fosfato médios de 0–80 m (Kattner et al. 2016; calculados no passo 11) | µmol L⁻¹ | descritiva (contexto do fitoplâncton) |
 | `nitracline_m` | Profundidade da nitraclina (passo 11) | m | descritiva |
+| `s_0_80` | Salinidade média de 0–80 m (Fahrbach 2010; calculada no passo 13; 47 estações) | escala prática | descritiva (massa d'água) |
+| `s_surface` | Salinidade na medição mais rasa do CTD, entre 5 e 10 m (passo 13) | escala prática | descritiva (água de degelo) |
 | `transect` | Transecto hidrobiológico (T1 a T4, de sul para norte) | – | agrupamento |
 | `station` | Número da estação do navio (PS13/xxx) | – | identificador |
+
+As quatro primeiras variáveis vêm do `ARKV.csv` (dados não publicados de H.-J. Hirche; seção 3.5). As demais foram calculadas neste repositório a partir de conjuntos de dados públicos do PANGAEA.
 
 ### 4.2 Fontes
 
 | Conjunto | Arquivo | Conteúdo |
 |---|---|---|
-| Dados biológicos | `data/raw/ARKV.csv` | 48 estações, 4 transectos, sem coordenadas geográficas |
+| Dados biológicos | `data/raw/ARKV.csv` | 48 estações, 4 transectos, sem coordenadas geográficas; dados não publicados de H.-J. Hirche, entregues por ele ao orientador (seção 3.5) |
 | Posições das estações | `data/raw/cruise_report/stations_Spindler1989_annexA2.csv` | início e fim das 48 estações (data, hora, posição, profundidade), transcritos do Anexo A.2 de Spindler (1989), p. 181–185; posição adotada: início da estação |
-| Perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | perfis de temperatura e salinidade de 47 estações; posições usadas como conferência |
+| Perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | perfis de temperatura e salinidade de 47 estações; salinidade por estação (passo 13, Figuras 3, 4 e 6), cortes da Figura 7, conferência das posições |
 | Rota do navio | `data/raw/pangaea/Miller_2015_…` | posições a cada 10 minutos |
 | Nutrientes | `data/raw/pangaea/Kattner_2016_…` | nitrato, nitrito, amônio, silicato e fosfato em garrafas, nas 48 estações; nitrato, silicato e fosfato são descritos (passo 11 e Figura 8); posições usadas como conferência |
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
@@ -138,16 +144,17 @@ Em todos os transectos, o navio trabalhou de leste (mar aberto) para oeste (plat
 
 ## 6. Métodos
 
-O processamento é feito em doze scripts de R, executados em sequência por `analysis/cap1_descritivo/run_cap1.R` (o passo 11 roda logo após o 2), que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
+O processamento é feito em treze scripts de R, executados em sequência por `analysis/cap1_descritivo/run_cap1.R` (os passos 11 e 13 rodam logo após o 2), que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
 
 | Passo | Script | Procedimento | Produto |
 |---|---|---|---|
 | 1 | `01_import_check.R` | leitura, padronização dos nomes e controle de qualidade | `arkv_clean.csv`, tabelas 1 e 2 |
 | 2 | `02_station_coordinates.R` | associação de cada estação à sua posição (relatório da expedição), conferência com o PANGAEA e cálculo da distância ao longo do transecto | `arkv_with_coordinates.csv`, Tabela 4 |
 | 11 | `11_nutrients_by_station.R` | médias de nitrato, silicato e fosfato em 0–80 m e profundidade da nitraclina | `nutrients_0_80m.csv` |
+| 13 | `13_salinity_by_station.R` | salinidade média de 0–80 m e de superfície (5–10 m) em cada estação, a partir dos perfis CTD | `salinity_0_80m.csv` |
 | 3 | `03_fig1_study_area_map.R` | mapa da área de estudo | Figura 1 |
 | 4 | `04_fig2_transect_schematic.R` | cortes esquemáticos dos transectos | Figura 2 |
-| 5 | `05_fig3_variable_maps.R` | mapas das variáveis e dos nutrientes | Figura 3 |
+| 5 | `05_fig3_variable_maps.R` | mapas das variáveis, dos nutrientes e da salinidade | Figura 3 |
 | 6 | `06_fig4_along_transects.R` | gradientes ao longo dos transectos | Figura 4 |
 | 7 | `07_fig5_distributions.R` | distribuições por transecto | Figura 5 |
 | 8 | `08_fig6_relationships.R` | relações entre as variáveis | Figura 6 |
@@ -171,11 +178,13 @@ Cada transecto visto em corte, com a profundidade local de cada estação e a co
 
 ![Figura 3](output/cap1/figures/fig3_variable_maps.png)
 
+A cor de cada estação mostra o valor da variável. Os painéis g e h mostram a salinidade: em marrom, abaixo de 34,4 (Água Polar e degelo); em verde-azulado, acima (água de origem atlântica).
+
 ### Figura 4. Gradientes ao longo dos transectos
 
 ![Figura 4](output/cap1/figures/fig4_along_transects.png)
 
-Variação de cada variável entre o setor coberto de gelo, junto à Groenlândia (0 km), e o mar aberto.
+Variação de cada variável entre o setor coberto de gelo, junto à Groenlândia (0 km), e o mar aberto. No painel g, a linha tracejada marca a salinidade de 34,4, limite da Água Polar.
 
 ### Figura 5. Distribuições por transecto
 
@@ -184,6 +193,8 @@ Variação de cada variável entre o setor coberto de gelo, junto à Groenlândi
 ### Figura 6. Relações entre as variáveis
 
 ![Figura 6](output/cap1/figures/fig6_relationships.png)
+
+Cada ponto é uma estação. Os painéis g e h relacionam a salinidade com a produção de ovos e com o gelo.
 
 ### Figura 7. Massas d'água
 
@@ -206,6 +217,8 @@ Nitrato e silicato nos 200 m superiores, com a profundidade da nitraclina em cad
 | **Gelo.** Em T2 e T4, o setor coberto de gelo tem menos clorofila e menor produção. T1 é a exceção: cobertura de gelo alta e, ao mesmo tempo, a maior clorofila (mediana de 122 mg m⁻²) e a maior produção. | Fig. 4b, 5, 6c–d |
 | **Temperatura.** Valores acima de 0 °C ocorrem quase só no setor oriental de T4. As estações frias de T1 têm as maiores taxas de produção. | Fig. 3d, 6b |
 | **Massas d'água.** A Água Polar ocupa a camada superficial, mais espessa junto à Groenlândia. Abaixo dela, e no setor oriental de T4, predomina água de origem atlântica. Temperatura e massa d'água variam juntas. | Fig. 7 |
+| **Salinidade.** Em todos os transectos a salinidade média de 0–80 m aumenta da Groenlândia para o mar aberto e é menor onde há gelo; as medianas dos transectos são parecidas (34,25 a 34,45), e a variação está dentro de cada um. Nas 24 estações abaixo de 34,4, a produção de ovos mediana é de 0,1 ovo fêmea⁻¹ dia⁻¹ e o gelo mediano, de 0,5; nas 23 acima, de 3,0 e 0. As seis estações sem produção têm salinidade entre 33,4 e 33,9. T1 é a exceção: produção alta (mediana de 4,1) com salinidade entre 34,1 e 34,5. | Fig. 3g, 4g, 6g–h |
+| **Degelo na superfície.** A salinidade entre 5 e 10 m é menor que a média de 0–80 m em todas as estações; os valores abaixo de 33 ficam no setor ocidental, coberto de gelo, de T4 (estações 107–114; mínimo de 31,99) e na estação 75 (T2). A água com salinidade de 34,4 começa a 35–57 m de profundidade (mediana por transecto). | Fig. 3h, 7 |
 | **Diferenças entre transectos.** Os transectos diferem em clorofila e produção de ovos e foram amostrados em datas sucessivas, de 9 a 29 de junho. | Fig. 5 |
 | **Nutrientes sob o gelo.** Nas 32 estações com gelo, a mediana de nitrato em 0–80 m é de 7,1 µmol L⁻¹ e a de silicato, de 4,6; nas 16 sem gelo, de 6,0 e 3,0. A clorofila mediana é menor sob o gelo (16,8 contra 26,3 mg m⁻²). Sob o gelo sobra nutriente e há menos fitoplâncton, padrão compatível com limitação por luz. | Fig. 3e–f, 6e |
 | **Consumo de nutrientes.** Os menores valores de nitrato (< 4 µmol L⁻¹ em 0–80 m) aparecem no setor oriental, sem gelo, de T3 (estações 80 e 82) e de T4 (96 e 98), e nas estações 105 e 106, junto à borda do gelo em T4. Em todas as estações a camada superficial já está empobrecida: a nitraclina fica entre 3 e 52 m. | Fig. 4e–f, 8 |
@@ -250,7 +263,7 @@ greenland/
 ├── R/cap2_setup.R                  pacotes, constantes e funções do Capítulo 2
 ├── R/provenance.R                  conferência das entradas e registro da linhagem
 ├── analysis/
-│   ├── cap1_descritivo/            Capítulo 1: scripts 00 a 12 e run_cap1.R
+│   ├── cap1_descritivo/            Capítulo 1: scripts 00 a 13 e run_cap1.R
 │   └── cap2_estatistica/           Capítulo 2: scripts 00 a 11 e run_cap2.R (ver capitulo2_estatistica.md)
 ├── data/
 │   ├── raw/                        dados originais (não editados) e MANIFEST.csv
@@ -312,10 +325,12 @@ A rastreabilidade da fonte até cada resultado é garantida por três registros,
 | Elo | Registro |
 |---|---|
 | Fonte → dado bruto | [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv): origem, DOI, licença, data e forma de obtenção e MD5 de cada arquivo de entrada; conferido automaticamente no início de cada execução |
-| Dado bruto → resultado | scripts de `analysis/` e `output/cap1/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas |
-| Ambiente | `output/cap1/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
+| Literatura → valor usado | [`data/external/literatura/MANIFEST.csv`](data/external/literatura/MANIFEST.csv): valores lidos de artigos (por exemplo, a Fig. 7c de Hirche et al. 1991), com referência, página e MD5 |
+| Dado bruto → resultado | scripts de `analysis/`, `output/cap1/lineage.csv` e `output/cap2/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas, com o MD5 do produto |
+| Ambiente | `output/cap1/session_info.txt` e `output/cap2/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
+| Conjunto para auditoria | [`supplement/INDEX.csv`](supplement/INDEX.csv): tabelas, dados e registros de origem reunidos, com MD5 |
 
-**Pendência.** A fonte primária e as condições de redistribuição de `ARKV.csv` ainda precisam ser confirmadas com quem forneceu os dados. Até lá, esse arquivo não é relicenciado por este repositório.
+**Pendência.** A origem de `ARKV.csv` é conhecida (H.-J. Hirche, via orientador; seção 3.5), mas a redistribuição pública da tabela ainda precisa ser autorizada pelo autor dos dados. Até lá, o arquivo não é relicenciado por este repositório e deve ser citado como dados não publicados de H.-J. Hirche (comunicação pessoal).
 
 **Licença.** Código sob MIT; documentação, figuras e tabelas geradas sob CC-BY 4.0; dados de terceiros sob as licenças originais. Detalhes em [`LICENSE.md`](LICENSE.md).
 
@@ -323,16 +338,20 @@ A rastreabilidade da fonte até cada resultado é garantida por três registros,
 
 ## 12. Referências
 
-- Fahrbach, E. (2010). Physical oceanography during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.742613
-- Hirche, H.-J. (1990). Egg production of *Calanus finmarchicus* at low temperature. *Marine Biology* 106, 53–58. https://doi.org/10.1007/BF02114674
-- Hirche, H.-J. & Bohrer, R.N. (1987). Reproduction of the Arctic copepod *Calanus glacialis* in Fram Strait. *Marine Biology* 94, 11–17. https://doi.org/10.1007/BF00392894
-- Hirche, H.-J., Baumann, M.E.M., Kattner, G. & Gradinger, R. (1991). Plankton distribution and the impact of copepod grazing on primary production in Fram Strait, Greenland Sea. *Journal of Marine Systems* 2, 477–494. https://doi.org/10.1016/0924-7963(91)90048-Y
-- Kattner, G., Becker, H. & Rüte, S. (2016). Inorganic nutrients measured on water bottle samples during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.867129
-- Knust, R. (2017). Polar Research and Supply Vessel POLARSTERN operated by the Alfred-Wegener-Institute. *Journal of Large-Scale Research Facilities* 3, A119. https://doi.org/10.17815/jlsrf-3-163
-- König-Langlo, G. (2005). Meteorological observations during POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.269593
-- Miller, H. (2015). Station list and links to master tracks of POLARSTERN cruise ARK-V/2. PANGAEA. https://doi.org/10.1594/PANGAEA.855904
-- NOAA National Centers for Environmental Information (2022). ETOPO 2022 15 Arc-Second Global Relief Model. https://doi.org/10.25921/fd45-gt74
-- Spindler, M. (ed.) (1989). Die Expedition ARKTIS V/1a, 1b und 2 mit FS "Polarstern" 1988. *Berichte zur Polarforschung* 59. https://doi.org/10.2312/BzP_0059_1989
-- Vihtakari, M. ggOceanMapsLargeData. https://github.com/MikkoVihtakari/ggOceanMapsLargeData
+No padrão da ABNT NBR 6023:2018. A lista completa do repositório, com as obras usadas no Capítulo 2 e os pacotes do R, está em [`papers/referencias_ABNT.md`](papers/referencias_ABNT.md) e, em BibTeX, em [`papers/referencias.bib`](papers/referencias.bib).
+
+- FAHRBACH, E. **Physical oceanography during POLARSTERN cruise ARK-V/2**. [*S. l.*]: PANGAEA, 2010. Conjunto de dados. Licença CC-BY 3.0. DOI: 10.1594/PANGAEA.742613. Disponível em: https://doi.org/10.1594/PANGAEA.742613. Acesso em: 10 dez. 2026.
+- HIRCHE, H.-J. **Produção de ovos de *Calanus finmarchicus*, clorofila integrada, cobertura de gelo e temperatura em 48 estações da expedição ARK V/2 (RV Polarstern, junho de 1988)**. Bremerhaven: Alfred-Wegener-Institut, [1988]. Dados não publicados (arquivo `ARKV.csv`), cedidos pelo autor ao orientador deste trabalho; comunicação pessoal, 2026.
+- HIRCHE, H.-J. Egg production of *Calanus finmarchicus* at low temperature. **Marine Biology**, v. 106, n. 1, p. 53-58, 1990. DOI: 10.1007/BF02114674. Disponível em: https://doi.org/10.1007/BF02114674. Acesso em: 10 dez. 2026.
+- HIRCHE, H.-J.; BOHRER, R. N. Reproduction of the Arctic copepod *Calanus glacialis* in Fram Strait. **Marine Biology**, v. 94, n. 1, p. 11-17, 1987. DOI: 10.1007/BF00392894. Disponível em: https://doi.org/10.1007/BF00392894. Acesso em: 10 dez. 2026.
+- HIRCHE, H.-J. *et al*. Plankton distribution and the impact of copepod grazing on primary production in Fram Strait, Greenland Sea. **Journal of Marine Systems**, v. 2, n. 3-4, p. 477-494, 1991. DOI: 10.1016/0924-7963(91)90048-Y. Disponível em: https://doi.org/10.1016/0924-7963(91)90048-Y. Acesso em: 10 dez. 2026.
+- KATTNER, G.; BECKER, H.; RÜTE, S. **Inorganic nutrients measured on water bottle samples during POLARSTERN cruise ARK-V/2**. [*S. l.*]: PANGAEA, 2016. Conjunto de dados. Licença CC-BY 3.0. DOI: 10.1594/PANGAEA.867129. Disponível em: https://doi.org/10.1594/PANGAEA.867129. Acesso em: 10 dez. 2026.
+- KNUST, R. Polar Research and Supply Vessel POLARSTERN Operated by the Alfred-Wegener-Institute. **Journal of Large-Scale Research Facilities**, v. 3, art. A119, 2017. DOI: 10.17815/jlsrf-3-163. Disponível em: https://doi.org/10.17815/jlsrf-3-163. Acesso em: 10 dez. 2026.
+- KÖNIG-LANGLO, G. **Meteorological observations during POLARSTERN cruise ARK-V/2**. [*S. l.*]: PANGAEA, 2005. Conjunto de dados. DOI: 10.1594/PANGAEA.269593. Disponível em: https://doi.org/10.1594/PANGAEA.269593. Acesso em: 10 dez. 2026.
+- MILLER, H. **Station list and links to master tracks of POLARSTERN cruise ARK-V/2**. [*S. l.*]: PANGAEA, 2015. Conjunto de dados. Licença CC-BY 3.0. DOI: 10.1594/PANGAEA.855904. Disponível em: https://doi.org/10.1594/PANGAEA.855904. Acesso em: 10 dez. 2026.
+- NATURAL EARTH. **Natural Earth**: free vector and raster map data at 1:10m, 1:50m, and 1:110m scales. [*S. l.*]: Natural Earth, [2024]. Domínio público. Disponível em: https://www.naturalearthdata.com. Acesso em: 10 dez. 2026. Sem DOI.
+- NOAA NATIONAL CENTERS FOR ENVIRONMENTAL INFORMATION. **ETOPO 2022 15 arc-second global relief model**. Boulder: NOAA NCEI, 2022. Conjunto de dados. DOI: 10.25921/fd45-gt74. Disponível em: https://doi.org/10.25921/fd45-gt74. Acesso em: 10 dez. 2026.
+- SPINDLER, M. (ed.). **Die Expedition ARKTIS V/1a, 1b und 2 mit FS "Polarstern" 1988**. Bremerhaven: Alfred-Wegener-Institut für Polar- und Meeresforschung, 1989. 197 p. (Berichte zur Polarforschung, 59). DOI: 10.2312/BzP_0059_1989. Disponível em: https://doi.org/10.2312/BzP_0059_1989. Acesso em: 10 dez. 2026.
+- VIHTAKARI, M. **ggOceanMapsLargeData**. [*S. l.*]: GitHub, [*s. d.*]. Repositório de dados geográficos do pacote ggOceanMaps; arquivos `dd_bathy.rda` e `dd_glacier.rda`, obtidos em 8 dez. 2026 (MD5 em `analysis/cap1_descritivo/00_prepare_basemap.R`). Disponível em: https://github.com/MikkoVihtakari/ggOceanMapsLargeData. Acesso em: 10 dez. 2026. Sem DOI.
 
 Imagem do navio: Alfred-Wegener-Institut / Folke Mehrtens, licença CC-BY 4.0 (https://www.eurekalert.org/multimedia/744221).

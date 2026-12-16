@@ -23,6 +23,7 @@ RAW_ROTA <- "data/raw/pangaea/Miller_2015_ARK-V2_cruise_track_PANGAEA-855904.tab
 RAW_REL  <- "data/raw/cruise_report/stations_Spindler1989_annexA2.csv"
 GEO      <- "data/processed/arkv_with_coordinates.csv"
 NUT      <- "data/processed/nutrients_0_80m.csv"
+SAL      <- "data/processed/salinity_0_80m.csv"
 BASE     <- c("data/raw/basemap/bathymetry_ETOPO2022_GreenlandSea.gpkg",
               "data/raw/basemap/glaciers_NaturalEarth_GreenlandSea.gpkg",
               "Natural Earth countries (R package rnaturalearthdata)")
@@ -37,13 +38,14 @@ LINEAGE <- rbind(
   L("data/processed/cruise_track.csv",                "analysis/cap1_descritivo/02_station_coordinates.R", RAW_ROTA),
   L(NUT,                                              "analysis/cap1_descritivo/11_nutrients_by_station.R", RAW_NUT, GEO),
   L("data/processed/nutrient_profiles_study_stations.csv", "analysis/cap1_descritivo/11_nutrients_by_station.R", RAW_NUT, GEO),
+  L(SAL,                                              "analysis/cap1_descritivo/13_salinity_by_station.R", RAW_CTD, GEO),
   L("output/cap1/figures/fig1_study_area_map.png",         "analysis/cap1_descritivo/03_fig1_study_area_map.R",
     GEO, "data/processed/cruise_track.csv", BASE),
   L("output/cap1/figures/fig2_transect_schematic.png",     "analysis/cap1_descritivo/04_fig2_transect_schematic.R", GEO),
-  L("output/cap1/figures/fig3_variable_maps.png",          "analysis/cap1_descritivo/05_fig3_variable_maps.R", GEO, NUT, BASE),
-  L("output/cap1/figures/fig4_along_transects.png",        "analysis/cap1_descritivo/06_fig4_along_transects.R", GEO, NUT),
+  L("output/cap1/figures/fig3_variable_maps.png",          "analysis/cap1_descritivo/05_fig3_variable_maps.R", GEO, NUT, SAL, BASE),
+  L("output/cap1/figures/fig4_along_transects.png",        "analysis/cap1_descritivo/06_fig4_along_transects.R", GEO, NUT, SAL),
   L("output/cap1/figures/fig5_distributions.png",          "analysis/cap1_descritivo/07_fig5_distributions.R", GEO),
-  L("output/cap1/figures/fig6_relationships.png",          "analysis/cap1_descritivo/08_fig6_relationships.R", GEO, NUT),
+  L("output/cap1/figures/fig6_relationships.png",          "analysis/cap1_descritivo/08_fig6_relationships.R", GEO, NUT, SAL),
   L("data/processed/ctd_profiles_study_stations.csv", "analysis/cap1_descritivo/09_fig7_ts_sections.R", RAW_CTD, GEO),
   L("output/cap1/figures/fig7_ts_sections.png",            "analysis/cap1_descritivo/09_fig7_ts_sections.R",
     "data/processed/ctd_profiles_study_stations.csv", GEO),

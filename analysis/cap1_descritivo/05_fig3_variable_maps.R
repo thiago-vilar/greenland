@@ -1,12 +1,13 @@
 # =============================================================================
-# 05_fig3_variable_maps.R  –  Figura 3: mapas das quatro variáveis
+# 05_fig3_variable_maps.R  –  Figura 3: mapas das variáveis
 # -----------------------------------------------------------------------------
-# O QUE A FIGURA MOSTRA: o mesmo mapa 6 vezes; em cada um, a cor das estações
+# O QUE A FIGURA MOSTRA: o mesmo mapa 8 vezes; em cada um, a cor das estações
 #   mostra uma variável: (a) produção de ovos, (b) gelo, (c) clorofila, (d) temperatura,
-#   (e) nitrato e (f) silicato médios de 0–80 m (descritivos; passo 11).
+#   (e) nitrato e (f) silicato médios de 0–80 m (descritivos; passo 11),
+#   (g) salinidade média de 0–80 m e (h) salinidade de superfície (passo 13).
 #   Lado a lado, dá para comparar os padrões espaciais.
 # ENTRA : data/processed/arkv_with_coordinates.csv, data/processed/nutrients_0_80m.csv,
-#         data/raw/basemap/*.gpkg
+#         data/processed/salinity_0_80m.csv, data/raw/basemap/*.gpkg
 # SAI   : output/cap1/figures/fig3_variable_maps.png
 # =============================================================================
 
@@ -14,7 +15,7 @@ source("R/setup.R")
 suppressMessages(sf_use_s2(FALSE))
 
 # BLOCO 1. Dados e mapa-base ---------------------------------------------------------
-est    <- load_stations(nutrients = TRUE)
+est    <- load_stations(nutrients = TRUE, salinity = TRUE)
 est_sf <- st_as_sf(est, coords = c("lon", "lat"), crs = 4326)
 base   <- load_basemap()
 n_classes <- nlevels(base$bathy$depth_class)
@@ -28,7 +29,7 @@ rot$lon <- rot$lon + 2.2
 rot_sf <- st_as_sf(rot, coords = c("lon", "lat"), crs = 4326)
 
 # BLOCO 2. Uma função que desenha UM painel ---------------------------------------------
-# Só mudam a variável, a escala de cor e o título. Uma função evita repetir o código 6 vezes.
+# Só mudam a variável, a escala de cor e o título. Uma função evita repetir o código 8 vezes.
 # O fundo é cinza (batimetria em tons de cinza) para não competir com as cores dos dados.
 painel <- function(variavel, escala, titulo) {
   ggplot() +
@@ -58,6 +59,10 @@ painel <- function(variavel, escala, titulo) {
 # - clorofila: logarítmica (os valores vão de 7 a 210 mg m-2)
 # - temperatura: divergente, centrada em 0 °C (azul = frio, vermelho = quente)
 # - nitrato e silicato: amarelo (pouco, esgotado) a azul-escuro (muito)
+# - salinidade: divergente, centrada em 34,4 (limite da Água Polar); marrom = menos
+#   salina (polar, degelo), verde-azulado = mais salina (atlântica). Cada painel
+#   usa a sua faixa de valores (a de superfície desce até 32), sempre com o branco em 34,4.
+#   A estação 105 não tem CTD e aparece em cinza-claro.
 pa <- painel("egg_production",
              scale_fill_viridis_c(option = "magma", trans = "sqrt", breaks = c(0, 1, 4, 9),
                                   name = "ovos\nfêmea⁻¹\ndia⁻¹"),
@@ -80,9 +85,14 @@ pe <- painel("no3_0_80",
 pf <- painel("si_0_80",
              scale_fill_distiller(palette = "YlGnBu", direction = 1, name = "µmol L⁻¹"),
              "f  Silicato, média 0–80 m")
+escala_s <- function(quebras) scale_fill_gradient2(low = "#8C510A", mid = "#F5F5F5", high = "#01665E",
+                                                  midpoint = 34.4, breaks = quebras,
+                                                  na.value = "grey85", name = "salinidade")
+pg <- painel("s_0_80",    escala_s(c(33.5, 34, 34.4, 34.8)), "g  Salinidade, média 0–80 m")
+ph <- painel("s_surface", escala_s(c(32, 33, 34, 34.4)),     "h  Salinidade de superfície (5–10 m)")
 
 # BLOCO 4. Montar e salvar -----------------------------------------------------------------
-fig3 <- (pa + pb) / (pc + pd) / (pe + pf) +
+fig3 <- (pa + pb) / (pc + pd) / (pe + pf) / (pg + ph) +
   plot_annotation(
     title = "Figura 3. Mapas da produção de ovos e das variáveis ambientais",
     caption = wrap(paste(
@@ -92,7 +102,10 @@ fig3 <- (pa + pb) / (pc + pd) / (pe + pf) +
       "(c) clorofila a integrada na coluna d'água, escala log; (d) temperatura média da coluna",
       "d'água, escala centrada em 0 °C; (e) nitrato e (f) silicato, média dos 80 m superiores",
       "(integral trapezoidal / 80 m) das garrafas (Kattner et al. 2016, doi:10.1594/PANGAEA.867129);",
-      "só descritos, não usados como variáveis explicativas. Tons de cinza: profundidade (mais escuro = mais fundo, ETOPO 2022).",
+      "só descritos, não usados como variáveis explicativas; (g) salinidade média dos 80 m superiores e",
+      "(h) salinidade na medição mais rasa do CTD (5–10 m), escala centrada em 34,4, limite da Água Polar",
+      "(Hirche et al. 1991), cada painel com a sua faixa de valores (Fahrbach 2010, doi:10.1594/PANGAEA.742613);",
+      "a estação 105 não tem perfil de CTD (cinza-claro). Tons de cinza: profundidade (mais escuro = mais fundo, ETOPO 2022).",
       "Pontos com valores maiores ficam por cima.", SOURCE_NOTE)))
 
-save_fig(fig3, "fig3_variable_maps", height = 9.8)
+save_fig(fig3, "fig3_variable_maps", height = 12.8)

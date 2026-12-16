@@ -1,6 +1,6 @@
 # Referências (ABNT NBR 6023:2018)
 
-Lista única das obras citadas ou consultadas no repositório (`README.md`, `capitulo2_estatistica.md`, `docs/`, `data/`, pasta `papers/`), incluindo os dados, a cartografia e os pacotes do R. Cada referência traz o DOI e o endereço de acesso com a data de consulta (ABNT NBR 6023:2018, 7.2 e 7.4). Todos os DOIs foram conferidos no Crossref ou no DataCite em 10 dez. 2026. Sem DOI, por não existir: os dados não publicados de H.-J. Hirche, Hirche & Meyer (1990, ICES CM, com handle permanente), Holm (1979, JSTOR), Natural Earth e o R. A mesma lista em BibTeX está em `papers/referencias.bib`. Os PDFs não são distribuídos (direitos autorais).
+Lista única das obras citadas ou consultadas no repositório (`README.md`, `capitulo2_estatistica.md`, `docs/`, `data/`, pasta `papers/`), incluindo os dados, a cartografia e os pacotes do R. Cada referência traz o DOI e o endereço de acesso com a data de consulta (ABNT NBR 6023:2018, 7.2 e 7.4). Todos os DOIs foram conferidos no Crossref ou no DataCite em 10 dez. 2026. Sem DOI, por não existir: os dados não publicados de H.-J. Hirche, Hirche & Meyer (1990, ICES CM, com handle permanente), Holm (1979, JSTOR), Natural Earth, o repositório ggOceanMapsLargeData e o R. A mesma lista em BibTeX está em `papers/referencias.bib`. Os PDFs não são distribuídos (direitos autorais).
 
 ## Dados e expedição
 
@@ -16,6 +16,7 @@ Lista única das obras citadas ou consultadas no repositório (`README.md`, `cap
 - NATURAL EARTH. **Natural Earth**: free vector and raster map data at 1:10m, 1:50m, and 1:110m scales. [*S. l.*]: Natural Earth, [2024]. Domínio público. Disponível em: https://www.naturalearthdata.com. Acesso em: 10 dez. 2026. Sem DOI.
 - NOAA NATIONAL CENTERS FOR ENVIRONMENTAL INFORMATION. **ETOPO 2022 15 arc-second global relief model**. Boulder: NOAA NCEI, 2022. Conjunto de dados. DOI: 10.25921/fd45-gt74. Disponível em: https://doi.org/10.25921/fd45-gt74. Acesso em: 10 dez. 2026.
 - SPINDLER, M. (ed.). **Die Expedition ARKTIS V/1a, 1b und 2 mit FS "Polarstern" 1988**. Bremerhaven: Alfred-Wegener-Institut für Polar- und Meeresforschung, 1989. 197 p. (Berichte zur Polarforschung, 59). DOI: 10.2312/BzP_0059_1989. Disponível em: https://doi.org/10.2312/BzP_0059_1989. Acesso em: 10 dez. 2026.
+- VIHTAKARI, M. **ggOceanMapsLargeData**. [*S. l.*]: GitHub, [*s. d.*]. Repositório de dados geográficos do pacote ggOceanMaps; arquivos `dd_bathy.rda` e `dd_glacier.rda`, obtidos em 8 dez. 2026 (MD5 em `analysis/cap1_descritivo/00_prepare_basemap.R`). Disponível em: https://github.com/MikkoVihtakari/ggOceanMapsLargeData. Acesso em: 10 dez. 2026. Sem DOI.
 
 ## Biologia de *Calanus*
 

@@ -108,9 +108,12 @@ LIM_STUDY <- map_limits(lon = c(-23, -18, 14, 12), lat = c(71, 79.8, 79.8, 70.6)
 # 7. Ler a tabela final (dados + coordenadas) -----------------------------------
 # Usada por todos os scripts de figura a partir do passo 03.
 # Com nutrients = TRUE, junta as médias de nutrientes de 0–80 m (passo 11).
-load_stations <- function(nutrients = FALSE) {
+load_stations <- function(nutrients = FALSE, salinity = FALSE) {
   d <- read.csv("data/processed/arkv_with_coordinates.csv")
   if (nutrients) d <- merge(d, read.csv("data/processed/nutrients_0_80m.csv"), by = "station")
+  # salinidade (passo 13): só 47 estações; a 105, sem CTD, fica com NA
+  if (salinity)  d <- merge(d, read.csv("data/processed/salinity_0_80m.csv"), by = "station",
+                            all.x = TRUE)
   d$transect <- factor(d$transect, levels = names(COL_TRANSECT))
   d[order(d$transect, d$dist_km), ]
 }
@@ -123,7 +126,9 @@ LAB <- c(egg_production = "Produção de ovos\n(ovos fêmea⁻¹ dia⁻¹)",
          no3_0_80       = "Nitrato, 0–80 m\n(µmol L⁻¹)",
          si_0_80        = "Silicato, 0–80 m\n(µmol L⁻¹)",
          po4_0_80       = "Fosfato, 0–80 m\n(µmol L⁻¹)",
-         nitracline_m   = "Profundidade da nitraclina\n(m)")
+         nitracline_m   = "Profundidade da nitraclina\n(m)",
+         s_0_80         = "Salinidade, 0–80 m\n(escala prática)",
+         s_surface      = "Salinidade de superfície\n(5–10 m)")
 
 # 8. Camadas do mapa-base -------------------------------------------------------
 # Batimetria (ETOPO 2022) e geleiras (Natural Earth), já recortadas para a área de

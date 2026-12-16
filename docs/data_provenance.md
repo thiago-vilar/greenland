@@ -48,6 +48,9 @@ flowchart LR
   R3 -- 11 --> P5[nutrients_0_80m.csv]
   P2 -- 11 --> P5
   P5 -- "05, 06, 08" --> F
+  R2 -- 13 --> P6[salinity_0_80m.csv]
+  P2 -- 13 --> P6
+  P6 -- "05, 06, 08" --> F
   P5 -- 12 --> F8[Figura 8]
   P2 -- "03–08" --> F[Figuras 1–6]
   P3 -- 03 --> F
@@ -109,6 +112,7 @@ Gerado pelo último passo do Capítulo 2 (`11_supplement.R`). Reúne cópias de 
 | Transcrição do Anexo A.2 | feita à mão a partir das imagens das páginas, que não têm camada de texto; conferida com a Tab. 9 do relatório (texto extraível; 41 das 48 estações) | `cruise_report/stations_Spindler1989_annexA2.csv` (coluna `printed_page`) |
 | Conferência com o PANGAEA | as 47 estações presentes nos arquivos de CTD e de nutrientes devem ser idênticas entre si; a distância entre relatório e PANGAEA é calculada para as 48 (mediana 0,9 km; máximo 7,2 km, estação 110); o script para acima de 10 km | `02_station_coordinates.R`; `output/cap1/tables/table4_position_check.csv` |
 | Médias de nutrientes de 0–80 m e nitraclina | interpolação linear e regra do trapézio; nitraclina = 1 µmol L⁻¹ acima do valor da garrafa mais rasa | `11_nutrients_by_station.R`; `docs/methods.md`, seção 11 |
+| Salinidade de 0–80 m e de superfície | média simples das medições de CTD de 0–80 m (igual a `s80` do Capítulo 2); superfície = medição mais rasa (4,9–9,9 m) | `13_salinity_by_station.R`; `docs/methods.md`, seção 13 |
 | Recorte do mapa-base | caixa 34 °W–24 °E, 67–83 °N; simplificação Douglas-Peucker, tolerância de 800 m | `00_prepare_basemap.R` |
 | Interpolação dos cortes T–S e de nutrientes | linear, grade de 2 km × 5 m, sem extrapolação lateral | `09_fig7_ts_sections.R`, `12_fig8_nutrient_sections.R`; `docs/methods.md` |
 

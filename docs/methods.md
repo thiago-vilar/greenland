@@ -62,18 +62,19 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ## 5. Figura 3, distribuição espacial das variáveis (`05_fig3_variable_maps.R`)
 
-- **Representação:** seis mapas idênticos, recortados para a região amostrada. Em cada um, a cor das estações representa uma variável: as quatro do arquivo de dados e, nos painéis (e) e (f), o nitrato e o silicato médios de 0–80 m (passo 11).
+- **Representação:** oito mapas idênticos, recortados para a região amostrada. Em cada um, a cor das estações representa uma variável: as quatro do arquivo de dados; nos painéis (e) e (f), o nitrato e o silicato médios de 0–80 m (passo 11); nos painéis (g) e (h), a salinidade média de 0–80 m e a de superfície (passo 13).
 - **Escalas de cor:** foram escolhidas segundo a distribuição de cada variável.
   - Produção de ovos: escala de raiz quadrada, para distinguir os valores baixos, que são frequentes.
   - Cobertura de gelo: sequencial de 0 a 1.
   - Clorofila integrada: escala logarítmica (amplitude de 7 a 211 mg m⁻²).
   - Temperatura: divergente, centrada em 0 °C.
   - Nitrato e silicato: sequencial, do amarelo (concentração baixa) ao azul-escuro.
+  - Salinidade: divergente, centrada em 34,4, limite da Água Polar (Hirche et al. 1991); marrom abaixo (água polar e de degelo) e verde-azulado acima (água atlântica). Cada painel tem a sua faixa de valores, porque a salinidade de superfície desce até 32. A estação 105, sem CTD, aparece em cinza-claro.
 - **Fundo e ordem de desenho:** a batimetria aparece em tons de cinza, para não competir com as escalas de cor dos dados. As estações são desenhadas em ordem crescente do valor, para que os valores altos não fiquem encobertos.
 
 ## 6. Figura 4, gradientes ao longo dos transectos (`06_fig4_along_transects.R`)
 
-- **Representação:** as quatro variáveis do arquivo de dados e os nutrientes médios de 0–80 m (nitrato e silicato) em função da distância à estação mais ocidental, com um painel por variável e uma linha por transecto.
+- **Representação:** as quatro variáveis do arquivo de dados, os nutrientes médios de 0–80 m (nitrato e silicato) e a salinidade média de 0–80 m em função da distância à estação mais ocidental, com um painel por variável e uma linha por transecto. No painel da salinidade, uma linha tracejada marca 34,4; a linha de T4 liga diretamente as estações 104 e 106, porque a 105 não tem CTD.
 - **Finalidade:** evidenciar os gradientes entre o setor coberto de gelo, junto à Groenlândia, e o mar aberto. A clorofila é mostrada em escala logarítmica.
 
 ## 7. Figura 5, distribuições por transecto (`07_fig5_distributions.R`)
@@ -84,7 +85,7 @@ Descrição científica do processamento dos dados e da construção das figuras
 
 ## 8. Figura 6, relações entre variáveis (`08_fig6_relationships.R`)
 
-- **Representação:** diagramas de dispersão da produção de ovos contra cada variável explicativa, e da clorofila contra a cobertura de gelo. Este último par permite examinar a associação entre duas variáveis explicativas, que é relevante para a especificação de modelos futuros. Os painéis (e) e (f) mostram o nitrato de 0–80 m contra a cobertura de gelo e a clorofila contra o nitrato, para descrever a hipótese H5 (limitação do fitoplâncton por luz ou por nutriente).
+- **Representação:** diagramas de dispersão da produção de ovos contra cada variável explicativa, e da clorofila contra a cobertura de gelo. Este último par permite examinar a associação entre duas variáveis explicativas, que é relevante para a especificação de modelos futuros. Os painéis (e) e (f) mostram o nitrato de 0–80 m contra a cobertura de gelo e a clorofila contra o nitrato, para descrever a hipótese H5 (limitação do fitoplâncton por luz ou por nutriente). Os painéis (g) e (h) mostram a produção de ovos e a cobertura de gelo contra a salinidade média de 0–80 m (47 estações), com uma linha tracejada em 34,4.
 - **Natureza:** nenhuma reta ou curva é ajustada.
 
 ## 9. Figura 7, cortes de temperatura e salinidade (`09_fig7_ts_sections.R`)
@@ -118,6 +119,15 @@ Descrição científica do processamento dos dados e da construção das figuras
 - **Representação:** seções de nitrato e silicato nos 200 m superiores de cada transecto, construídas como as da Figura 7 (interpolação linear em grade de 2 km × 5 m, sem extrapolação lateral). Acima da garrafa mais rasa repete-se o valor dela, para que a cor chegue à superfície.
 - **Elementos:** isolinhas a cada 2 µmol L⁻¹ (nitrato) e 1 µmol L⁻¹ (silicato); posição das estações; profundidade da nitraclina (círculos brancos).
 - **Natureza:** descritiva; nenhum teste é aplicado.
+
+## 13. Salinidade por estação (`13_salinity_by_station.R`; executado logo após o passo 11)
+
+- **Entrada:** perfis de CTD (Fahrbach 2010, PANGAEA 742613), lidos do arquivo bruto como no passo 9, até 500 m; 47 estações (a 105 não tem perfil).
+- **Salinidade média de 0–80 m (`s_0_80`):** média simples das medições entre a superfície e 80 m (15 ou 16 por estação, a cada ~5 m), que equivale à média na profundidade. É a mesma camada de `temp_mean` (passo 10) e a mesma definição da variável `s80` do Capítulo 2 (diferença máxima de 0,0005, por arredondamento).
+- **Salinidade de superfície (`s_surface`):** valor na medição mais rasa do perfil, entre 4,9 e 9,9 m. Indica a água de degelo.
+- **Profundidade de 34,4 (`depth_s344_m`):** primeira profundidade em que a salinidade chega a 34,4; aproxima a espessura da camada menos salina.
+- **Natureza:** descritiva. No Capítulo 1 a salinidade é apenas descrita (Figuras 3, 4 e 6); no Capítulo 2 ela entra nos modelos.
+- **Produto:** `data/processed/salinity_0_80m.csv` (um registro por estação).
 
 ---
 
