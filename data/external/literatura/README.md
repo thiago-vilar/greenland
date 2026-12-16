@@ -1,6 +1,6 @@
-# Dados tirados da literatura (Capítulo 2)
+# Dados tirados da literatura (Capítulo 2a)
 
-Valores transcritos de artigos publicados e usados nas análises do Capítulo 2. Cada arquivo está registrado em `MANIFEST.csv` (MD5, fonte, DOI, página, forma de conferência). O script `analysis/cap2_estatistica/run_cap2.R` confere o MD5 antes de rodar e para se algum arquivo tiver sido alterado.
+Valores transcritos de artigos publicados e usados nas análises do Capítulo 2. Cada arquivo está registrado em `MANIFEST.csv` (MD5, fonte, DOI, página, forma de conferência). O script `analysis/cap2a_estatistica/run_cap2a.R` confere o MD5 antes de rodar e para se algum arquivo tiver sido alterado.
 
 Os PDFs dos artigos não estão no repositório (direitos autorais). As referências completas estão em [`papers/README.md`](../../../papers/README.md).
 
@@ -35,7 +35,7 @@ Leitura da Figura 7c de Hirche et al. (1991, p. 488), com produção de ovos e c
 | `epr_fig7c` | barra de *C. finmarchicus*, na unidade impressa no eixo ("eggs female⁻¹ d⁻¹") |
 | `chl_fig7c_mg_m2` | linha contínua de clorofila *a* (mg m⁻²) |
 
-**Para que serve:** conferir a origem do `data/raw/ARKV.csv`. O passo 01 do Capítulo 2 gera a comparação em `output/cap2/tables/table_c2_01_conferencia_hirche1991.csv`.
+**Para que serve:** conferir a origem do `data/raw/ARKV.csv`. O passo 01 do Capítulo 2 gera a comparação em `output/cap2a/tables/table_c2a_01_conferencia_hirche1991.csv`.
 
 **O que mostra:**
 - **Produção de ovos:** em T4, a produção de ovos do `ARKV.csv` é a barra da figura dividida por 0,23. Esse é o carbono de um ovo (0,23 µg C) usado pelo mesmo grupo (Hirche 1990, p. 53). Em todas as estações com barra ≥ 0,1, a razão `ARKV.csv`/figura fica entre 4,2 e 4,5, com média 4,35 = 1/0,23. A figura, portanto, mostra carbono de ovos (µg C fêmea⁻¹ d⁻¹), apesar do rótulo do eixo.

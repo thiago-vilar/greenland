@@ -1,0 +1,10 @@
+"c","variable","estimate","p","R2"
+0.005,"Chlorophyll (log)",1.609,3.81e-07,0.541
+0.005,"Temperature",0.867,0.000676,0.541
+0.005,"Ice cover",0.714,0.43,0.541
+0.1,"Chlorophyll (log)",1.069,2.15e-07,0.542
+0.1,"Temperature",0.507,0.00186,0.542
+0.1,"Ice cover",0.332,0.569,0.542
+1,"Chlorophyll (log)",0.533,2.07e-06,0.469
+1,"Temperature",0.223,0.0126,0.469
+1,"Ice cover",0.164,0.616,0.469

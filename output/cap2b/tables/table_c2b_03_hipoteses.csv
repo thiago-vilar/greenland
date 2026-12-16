@@ -1,0 +1,5 @@
+"hypothesis","expected_sign","estimate","standardized","p_one_sided","p_holm","decision"
+"H1: more chlorophyll (food) -> more eggs","+",1.609,0.62,1.9e-07,5.7e-07,"supported"
+"H2: warmer water -> more eggs","+",0.867,0.44,0.000338,0.000676,"supported"
+"H3: more ice -> fewer eggs","-",0.714,0.1,0.785,0.785,"not supported (sign opposite to expected, not significant)"
+"H4: food is the factor that explains egg production most",NA,NA,NA,NA,NA,"supported (68.2% of explained R2)"

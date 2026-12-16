@@ -1,0 +1,5 @@
+"term","variable","estimate","se","ci_low","ci_high","boot_low","boot_high","p","factor_per_unit","standardized","std_low","std_high"
+"(Intercept)","(Intercept)",-5.456,0.97,-7.412,-3.501,-7.538,-3.37,1.2e-06,NA,NA,NA,NA
+"lchl","Chlorophyll (log)",1.609,0.27,1.065,2.153,1.068,2.22,3.81e-07,5,0.62,0.41,0.83
+"temp_mean","Temperature",0.867,0.237,0.389,1.345,0.446,1.247,0.000676,2.38,0.44,0.2,0.68
+"ice_cover","Ice cover",0.714,0.897,-1.093,2.521,-1.018,2.416,0.43,2.04,0.1,-0.15,0.34

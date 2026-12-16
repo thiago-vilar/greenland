@@ -80,31 +80,31 @@ Depois de cada passo, faça um **commit** na aba *Git* do RStudio, marcando os a
 
 ---
 
-## Passo 2b · Nutrientes de cada estação (script 11)
+## Passo 3 · Nutrientes de cada estação
 
-**Script:** `analysis/cap1_descritivo/11_nutrients_by_station.R` (roda logo depois do passo 2, porque as Figuras 3, 4, 6 e 8 usam o resultado dele)
+**Script:** `analysis/cap1_descritivo/03_nutrients_by_station.R` (roda logo depois do passo 2, porque as Figuras 3, 4, 6 e 8 usam o resultado dele)
 **Objetivo:** resumir nitrato, silicato e fosfato de cada estação na camada de 0–80 m e achar a profundidade da nitraclina.
 
 **Observe:** no Console, `48 de 48` estações, de 6 a 12 garrafas na camada de 0–80 m e as medianas por transecto. Abra `data/processed/nutrients_0_80m.csv`.
 **Verifique:** qual transecto tem o nitrato mais baixo? Isso combina com a clorofila da Figura 4?
-**Commit:** `Passo 11: nutrientes de 0–80 m por estação`
+**Commit:** `Passo 03: nutrientes de 0–80 m por estação`
 
 ---
 
-## Passo 2c · Salinidade de cada estação (script 13)
+## Passo 4 · Salinidade de cada estação
 
-**Script:** `analysis/cap1_descritivo/13_salinity_by_station.R` (roda logo depois do script 11, porque as Figuras 3, 4 e 6 usam o resultado dele)
+**Script:** `analysis/cap1_descritivo/04_salinity_by_station.R` (roda logo depois do script 03, porque as Figuras 3, 4 e 6 usam o resultado dele)
 **Objetivo:** calcular, para cada estação com CTD, a salinidade média de 0–80 m e a de superfície (5–10 m).
 
 **Observe:** no Console, `47 de 48` estações (a 105 não tem CTD), de 15 a 16 medições na camada de 0–80 m e as medianas por transecto. Abra `data/processed/salinity_0_80m.csv`.
 **Verifique:** as medianas de 0–80 m dos quatro transectos são parecidas? E a de superfície, é sempre menor?
-**Commit:** `Passo 13: salinidade de 0–80 m por estação`
+**Commit:** `Passo 04: salinidade de 0–80 m por estação`
 
 ---
 
-## Passo 3 · Figura 1, área de estudo
+## Passo 5 · Figura 1, área de estudo
 
-**Script:** `analysis/cap1_descritivo/03_fig1_study_area_map.R`
+**Script:** `analysis/cap1_descritivo/05_fig1_study_area_map.R`
 
 Um mapa em `ggplot2` é construído em **camadas**, somadas com `+`, de baixo para cima: batimetria → continentes → geleiras → rota → correntes → estações → rótulos.
 
@@ -119,13 +119,13 @@ Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, d
 
 **Rode o script inteiro** (Source) e abra `output/cap1/figures/fig1_study_area_map.png`.
 **Experimente:** troque `COL_TRANSECT` em `R/setup.R` por outras cores e rode de novo. Desfaça depois.
-**Commit:** `Passo 3: Figura 1 – mapa da área de estudo`
+**Commit:** `Passo 5: Figura 1 – mapa da área de estudo`
 
 ---
 
-## Passo 4 · Figura 2, desenho esquemático dos transectos
+## Passo 6 · Figura 2, desenho esquemático dos transectos
 
-**Script:** `analysis/cap1_descritivo/04_fig2_transect_schematic.R`
+**Script:** `analysis/cap1_descritivo/06_fig2_transect_schematic.R`
 
 | Bloco | Ideia |
 |---|---|
@@ -135,37 +135,37 @@ Veja o resultado no painel *Plots* e acrescente `+ geom_sf(data = base$land)`, d
 | 4 | Desenha. `facet_wrap(~ painel, ncol = 1)` gera um painel por transecto, todos com a mesma escala horizontal. |
 
 **Verifique:** qual transecto é o mais longo? Em qual deles a plataforma continental (fundo raso) aparece com mais clareza?
-**Commit:** `Passo 4: Figura 2 – perfis esquemáticos dos transectos`
+**Commit:** `Passo 6: Figura 2 – perfis esquemáticos dos transectos`
 
 ---
 
-## Passo 5 · Figura 3, mapas das variáveis
+## Passo 7 · Figura 3, mapas das variáveis
 
-**Script:** `analysis/cap1_descritivo/05_fig3_variable_maps.R`
+**Script:** `analysis/cap1_descritivo/07_fig3_variable_maps.R`
 
 O bloco 2 define a função `painel()`, que desenha um mapa para qualquer variável. O bloco 3 chama a função oito vezes, cada uma com uma escala de cor própria. Repare nas escalas: raiz quadrada para os ovos, logarítmica para a clorofila e divergente (centrada em 0 °C) para a temperatura. O comentário no script explica a razão de cada uma.
 
 **Experimente:** rode só `pa` no Console para ver um painel isolado. Depois troque `trans = "sqrt"` por nada (apague o argumento) e compare.
-**Commit:** `Passo 5: Figura 3 – mapas das variáveis`
+**Commit:** `Passo 7: Figura 3 – mapas das variáveis`
 
 ---
 
-## Passos 6 a 8 · Figuras 4, 5 e 6
+## Passos 8 a 10 · Figuras 4, 5 e 6
 
 | Passo | Script | Pergunta a responder olhando a figura |
 |---|---|---|
-| 6 | `06_fig4_along_transects.R` | Do lado do gelo (0 km) para o mar aberto, o que acontece com a clorofila, com a salinidade e com os ovos? |
-| 7 | `07_fig5_distributions.R` | Que transecto se destaca em clorofila? E em temperatura? |
-| 8 | `08_fig6_relationships.R` | Os ovos acompanham melhor a clorofila, o gelo, a temperatura ou a salinidade? T1 segue o mesmo padrão dos outros? |
+| 6 | `08_fig4_along_transects.R` | Do lado do gelo (0 km) para o mar aberto, o que acontece com a clorofila, com a salinidade e com os ovos? |
+| 7 | `09_fig5_distributions.R` | Que transecto se destaca em clorofila? E em temperatura? |
+| 8 | `10_fig6_relationships.R` | Os ovos acompanham melhor a clorofila, o gelo, a temperatura ou a salinidade? T1 segue o mesmo padrão dos outros? |
 
 Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
-**Commits:** `Passo 6: Figura 4`, `Passo 7: Figura 5`, `Passo 8: Figura 6`
+**Commits:** `Passo 8: Figura 4`, `Passo 9: Figura 5`, `Passo 10: Figura 6`
 
 ---
 
-## Passo 9 · Figura 7, cortes de temperatura e salinidade
+## Passo 11 · Figura 7, cortes de temperatura e salinidade
 
-**Script:** `analysis/cap1_descritivo/09_fig7_ts_sections.R`
+**Script:** `analysis/cap1_descritivo/11_fig7_ts_sections.R`
 
 | Bloco | Observe |
 |---|---|
@@ -176,30 +176,30 @@ Registre as respostas no diário. Elas são a matéria-prima das hipóteses.
 
 **Verifique:** em qual transecto a água atlântica (vermelha) chega mais perto da superfície? A água polar (azul, acima da linha preta) é mais espessa do lado da Groenlândia ou do lado do mar aberto?
 **Experimente:** mude `PROF_MAX <- 500` para `200` e rode de novo.
-**Commit:** `Passo 9: Figura 7 – cortes de temperatura e salinidade`
+**Commit:** `Passo 11: Figura 7 – cortes de temperatura e salinidade`
 
 ---
 
-## Passo 10 · Qual camada de água a temperatura média representa?
+## Passo 12 · Qual camada de água a temperatura média representa?
 
-**Script:** `analysis/cap1_descritivo/10_check_temperature_layer.R`
+**Script:** `analysis/cap1_descritivo/12_check_temperature_layer.R`
 
 O `ARKV.csv` não diz sobre qual camada `temp_mean` foi calculada. O script calcula a temperatura média do CTD em várias camadas e compara cada uma com `temp_mean`.
 
 **Observe:** no Console, a tabela com uma linha por camada. A menor `mean_abs_diff_C` indica a camada mais provável.
 **Verifique:** qual camada vence? Ela coincide com a profundidade em que as fêmeas foram coletadas (80 m)?
-**Commit:** `Passo 10: verificação da camada de temperatura`
+**Commit:** `Passo 12: verificação da camada de temperatura`
 
 ---
 
-## Passo 10b · Figura 8, cortes de nutrientes
+## Passo 13 · Figura 8, cortes de nutrientes
 
-**Script:** `analysis/cap1_descritivo/12_fig8_nutrient_sections.R`
+**Script:** `analysis/cap1_descritivo/13_fig8_nutrient_sections.R`
 
 Mesmo método da Figura 7, agora para nitrato e silicato nos 200 m superiores. Os círculos brancos marcam a nitraclina.
 
 **Verifique:** onde a camada superficial está mais pobre em nitrato? Sob o gelo ou no mar aberto?
-**Commit:** `Passo 12: Figura 8`
+**Commit:** `Passo 13: Figura 8`
 
 ---
 
@@ -227,14 +227,36 @@ Abra os dois arquivos no painel *Files* e localize, em `lineage.csv`, a linha da
 
 ---
 
-## Capítulo 2 · Análises estatísticas
+## Capítulo 2b · Análises só com ARKV.csv
 
-1. Com o Capítulo 1 já rodado, abra `analysis/cap2_estatistica/run_cap2.R` e clique em *Source*. Leva alguns minutos (bootstraps de 9999 réplicas); para só testar o código, rode antes no Console `Sys.setenv(GREENLAND_NBOOT = 199)`.
+1. Digite no Console `source("analysis/cap2b_arkv/run_cap2b.R")`. Não depende de nenhum outro capítulo e leva menos de 1 minuto.
+2. O Console mostra a conferência de `ARKV.csv` e os três passos: resumo das variáveis, cada variável contra a produção de ovos e o modelo com as três juntas.
+3. Abra `output/cap2b/figures/fig_c2b_02_cada_variavel.png`: qual variável, sozinha, acompanha melhor a produção de ovos? Depois abra `fig_c2b_03_modelo_conjunto.png`: o gelo ainda tem efeito quando a temperatura entra no modelo?
+4. A explicação de cada análise (o que, por quê, como, objetivo e resultado) está em `capitulo2-b_ARKV_estatistica.md`.
+
+**Commit:** `Capítulo 2b: análises só com ARKV.csv`
+
+---
+
+## Capítulo 3b · Relatório da planilha
+
+1. Com o Capítulo 2b já rodado, digite no Console `source("analysis/cap3b_relatorio_arkv/run_cap3b.R")`.
+2. Abra `output/cap3b/figures/fig_c3b_01_estacoes.png`: em quais transectos aparecem as estações sem desova (marcadas com x)?
+3. Abra `output/cap3b/tables/table_c3b_04_sintese.csv`: cada linha é uma conclusão do relatório com o teste que a sustenta.
+4. O texto completo está em `Relatório_ARKV.md`.
+
+**Commit:** `Capítulo 3b: relatório da planilha ARKV.csv`
+
+---
+
+## Capítulo 2a · Análises estatísticas com todas as fontes
+
+1. Com o Capítulo 1 já rodado, abra `analysis/cap2a_estatistica/run_cap2a.R` e clique em *Source*. Leva alguns minutos (bootstraps de 9999 réplicas); para só testar o código, rode antes no Console `Sys.setenv(GREENLAND_NBOOT = 199)`.
 2. O Console mostra a conferência dos dados brutos, dos dados da literatura e dos produtos do Capítulo 1, depois os passos 00 a 10 e, no fim, `Suplemento montado em supplement com … arquivos conferidos por MD5`.
-3. Abra `supplement/INDEX.csv`: cada tabela tem um identificador (S01, S02…), o script que a gerou e o MD5. Escolha uma linha e confira o MD5 no Console: `tools::md5sum("supplement/tables/cap2/table_c2_05_saturacao.csv")`.
-4. Os métodos e a leitura de cada tabela estão em `capitulo2_estatistica.md`.
+3. Abra `supplement/INDEX.csv`: cada tabela tem um identificador (S01, S02…), o script que a gerou e o MD5. Escolha uma linha e confira o MD5 no Console: `tools::md5sum("supplement/tables/cap2a/table_c2a_05_saturacao.csv")`.
+4. Os métodos e a leitura de cada tabela estão em `capitulo2-a_estatistica.md`.
 
-**Commit:** `Capítulo 2: análises e material suplementar`
+**Commit:** `Capítulo 2a: análises e material suplementar`
 
 ---
 

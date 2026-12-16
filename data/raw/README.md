@@ -8,7 +8,7 @@ Arquivos de entrada do estudo. Nenhum deles é editado pelos scripts; todos os p
 
 | Arquivo | Dimensões | Colunas | Conteúdo |
 |---|---|---|---|
-| `ARKV.csv` | 48 linhas × 6 colunas | `Transect`, `Station`, `eggs fem day`, `ice cover`, `chl int`, `Tmean` | Produção de ovos de *Calanus finmarchicus* e variáveis ambientais em 48 estações da expedição ARK V/2 (RV *Polarstern*, junho de 1988); usada nos passos 01 a 10 |
+| `ARKV.csv` | 48 linhas × 6 colunas | `Transect`, `Station`, `eggs fem day`, `ice cover`, `chl int`, `Tmean` | Produção de ovos de *Calanus finmarchicus* e variáveis ambientais em 48 estações da expedição ARK V/2 (RV *Polarstern*, junho de 1988); usada nos passos 01 a 12 |
 
 ### Origem do `ARKV.csv`
 
@@ -18,7 +18,7 @@ A tabela foi entregue pelo próprio H.-J. Hirche (AWI), chefe do grupo que fez o
 |---|---|
 | Spindler (1989), seção 3.3.5.3 | O grupo de H.-J. Hirche (AWI) mediu a produção de ovos de *C. finmarchicus* em 48 estações de 4 transectos, com 30 a 50 fêmeas incubadas por 24 h, de arrastos de rede bongo. É o mesmo número de estações e de transectos do `ARKV.csv`. |
 | Hirche et al. (1991), Métodos (p. 478–480) | Protocolo: 30 a 60 fêmeas de arrastos bongo de 0–80 m, 24 h à temperatura ambiente, em geral duas réplicas, segundo Hirche & Bohrer (1987). Só o transecto T4 (estações 96–114, 25–29 jun.) é analisado. |
-| Hirche et al. (1991), Figura 7c (p. 488) | Mostra a produção de ovos e a clorofila de T4 estação a estação. A produção do `ARKV.csv` é igual à barra da figura dividida por 0,23 µg C, o carbono de um ovo usado pelo grupo (Hirche 1990, p. 53): a razão fica entre 4,2 e 4,5 em todas as 11 estações com barra legível (média 4,35 = 1/0,23). Leitura e conferência em `data/external/literatura/hirche1991_fig7c_leitura.csv` e `output/cap2/tables/table_c2_01_conferencia_hirche1991.csv`. |
+| Hirche et al. (1991), Figura 7c (p. 488) | Mostra a produção de ovos e a clorofila de T4 estação a estação. A produção do `ARKV.csv` é igual à barra da figura dividida por 0,23 µg C, o carbono de um ovo usado pelo grupo (Hirche 1990, p. 53): a razão fica entre 4,2 e 4,5 em todas as 11 estações com barra legível (média 4,35 = 1/0,23). Leitura e conferência em `data/external/literatura/hirche1991_fig7c_leitura.csv` e `output/cap2a/tables/table_c2a_01_conferencia_hirche1991.csv`. |
 | Hirche et al. (1991), texto (p. 489) | A maior taxa de T4 equivale a 37% do máximo de laboratório de 24,4 ovos fêmea⁻¹ d⁻¹ (≈ 9,0); no `ARKV.csv` é 8,91 (estação 100). A média nas estações com desova é 15% do máximo (≈ 3,7); no `ARKV.csv`, 3,6. A primeira desova aparece na última estação com gelo (106). |
 | Hirche (1990) | As fêmeas de Água Polar da ARK V/2 (11 jun. 1988) foram levadas ao laboratório e desovaram a 0 °C com alimento farto. |
 
@@ -37,6 +37,6 @@ A tabela foi entregue pelo próprio H.-J. Hirche (AWI), chefe do grupo que fez o
 
 ### Nutrientes
 
-`pangaea/Kattner_2016_ARK-V2_nutrients_PANGAEA-867129.tab` contém nitrato, nitrito, amônio, silicato e fosfato por profundidade, nas 48 estações do estudo. Nitrato, silicato e fosfato são **descritos** nesta fase: médias de 0–80 m e nitraclina (script `11_nutrients_by_station.R`) e cortes (Figura 8). Não entram como variável explicativa da produção de ovos. As posições do cabeçalho servem de conferência (script `02_station_coordinates.R`).
+`pangaea/Kattner_2016_ARK-V2_nutrients_PANGAEA-867129.tab` contém nitrato, nitrito, amônio, silicato e fosfato por profundidade, nas 48 estações do estudo. Nitrato, silicato e fosfato são **descritos** nesta fase: médias de 0–80 m e nitraclina (script `03_nutrients_by_station.R`) e cortes (Figura 8). Não entram como variável explicativa da produção de ovos. As posições do cabeçalho servem de conferência (script `02_station_coordinates.R`).
 
 Referências completas em [`papers/README.md`](../../papers/README.md).

@@ -2,7 +2,12 @@
 
 Estudo descritivo sobre os fatores ambientais associados à produção secundária do copépode *Calanus finmarchicus* no Mar da Groenlândia e no Estreito de Fram. Os dados vêm de 48 estações amostradas pelo navio de pesquisa *Polarstern* durante a expedição ARK V/2, entre 9 e 29 de junho de 1988.
 
-Este repositório reúne os dados, os scripts em R, as figuras e a documentação da **fase descritiva**, que vai da organização dos dados à formulação de hipóteses. A inferência estatística (testes e modelos) é a fase seguinte.
+Este repositório reúne os dados, os scripts em R, as figuras e a documentação da **fase descritiva** (Capítulo 1, este documento), que vai da organização dos dados à formulação de hipóteses. As análises estatísticas estão em dois capítulos:
+
+- [`capitulo2-a_estatistica.md`](capitulo2-a_estatistica.md) — **Capítulo 2a**, com todas as fontes de dados rastreadas (planilha, CTD, nutrientes, literatura) e análises por transecto;
+- [`capitulo2-b_ARKV_estatistica.md`](capitulo2-b_ARKV_estatistica.md) — **Capítulo 2b**, só com a planilha `ARKV.csv`, numa análise geral e simplificada.
+
+O relatório [`Relatório_ARKV.md`](Relatório_ARKV.md) (**Capítulo 3b**) reúne, só com a planilha, todos os dados estação por estação, as análises estatísticas resumidas e as conclusões.
 
 ---
 
@@ -93,7 +98,7 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 1. **Relatório oficial da expedição**, publicado na série institucional *Berichte zur Polarforschung* do AWI (Spindler 1989). Descreve o número de estações e de transectos e o método de medição.
    O Anexo A.2 do relatório lista, para cada estação, data, hora, posição e profundidade no início e no fim; é dele que vêm as posições usadas neste estudo.
 2. **Banco de dados PANGAEA** (Fahrbach 2010; Kattner et al. 2016; Miller 2015), repositório de dados ambientais com DOI, mantido pelo AWI e pelo MARUM. Os números de estação do `ARKV.csv` coincidem com a numeração oficial do navio. Dois conjuntos independentes (perfis CTD e amostras de nutrientes) registram posição, data e profundidade idênticas para as 47 estações que têm em comum, e essas posições ficam a uma mediana de 0,9 km (máximo de 7,2 km) das do relatório (Tabela 4).
-3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 25–29 de junho de 1988) foram publicados por Hirche et al. (1991, Fig. 7c) em carbono de ovos. Divididos por 0,23 µg C por ovo (Hirche 1990), os valores da figura reproduzem os do `ARKV.csv` nas 19 estações (razão média de 4,34, contra 1/0,23 = 4,35; tabela `output/cap2/tables/table_c2_01_conferencia_hirche1991.csv`). Para T1, T2 e T3 não há publicação com valores por estação.
+3. **Literatura revisada por pares.** O método de incubação foi publicado por Hirche & Bohrer (1987). Os resultados do transecto T4 (estações 96–114, 25–29 de junho de 1988) foram publicados por Hirche et al. (1991, Fig. 7c) em carbono de ovos. Divididos por 0,23 µg C por ovo (Hirche 1990), os valores da figura reproduzem os do `ARKV.csv` nas 19 estações (razão média de 4,34, contra 1/0,23 = 4,35; tabela `output/cap2a/tables/table_c2a_01_conferencia_hirche1991.csv`). Para T1, T2 e T3 não há publicação com valores por estação.
 
 ## 4. Dados
 
@@ -105,10 +110,10 @@ A origem e a localização dos dados se apoiam em três fontes independentes e v
 | `chl_integrated` | Clorofila *a* integrada na coluna d'água | mg m⁻² | explicativa |
 | `ice_cover` | Fração da superfície do mar coberta por gelo | 0–1 | explicativa |
 | `temp_mean` | Temperatura média da coluna d'água | °C | explicativa |
-| `no3_0_80`, `si_0_80`, `po4_0_80` | Nitrato, silicato e fosfato médios de 0–80 m (Kattner et al. 2016; calculados no passo 11) | µmol L⁻¹ | descritiva (contexto do fitoplâncton) |
-| `nitracline_m` | Profundidade da nitraclina (passo 11) | m | descritiva |
-| `s_0_80` | Salinidade média de 0–80 m (Fahrbach 2010; calculada no passo 13; 47 estações) | escala prática | descritiva (massa d'água) |
-| `s_surface` | Salinidade na medição mais rasa do CTD, entre 5 e 10 m (passo 13) | escala prática | descritiva (água de degelo) |
+| `no3_0_80`, `si_0_80`, `po4_0_80` | Nitrato, silicato e fosfato médios de 0–80 m (Kattner et al. 2016; calculados no passo 03) | µmol L⁻¹ | descritiva (contexto do fitoplâncton) |
+| `nitracline_m` | Profundidade da nitraclina (passo 03) | m | descritiva |
+| `s_0_80` | Salinidade média de 0–80 m (Fahrbach 2010; calculada no passo 04; 47 estações) | escala prática | descritiva (massa d'água) |
+| `s_surface` | Salinidade na medição mais rasa do CTD, entre 5 e 10 m (passo 04) | escala prática | descritiva (água de degelo) |
 | `transect` | Transecto hidrobiológico (T1 a T4, de sul para norte) | – | agrupamento |
 | `station` | Número da estação do navio (PS13/xxx) | – | identificador |
 
@@ -120,9 +125,9 @@ As quatro primeiras variáveis vêm do `ARKV.csv` (dados não publicados de H.-J
 |---|---|---|
 | Dados biológicos | `data/raw/ARKV.csv` | 48 estações, 4 transectos, sem coordenadas geográficas; dados não publicados de H.-J. Hirche, entregues por ele ao orientador (seção 3.5) |
 | Posições das estações | `data/raw/cruise_report/stations_Spindler1989_annexA2.csv` | início e fim das 48 estações (data, hora, posição, profundidade), transcritos do Anexo A.2 de Spindler (1989), p. 181–185; posição adotada: início da estação |
-| Perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | perfis de temperatura e salinidade de 47 estações; salinidade por estação (passo 13, Figuras 3, 4 e 6), cortes da Figura 7, conferência das posições |
+| Perfis CTD | `data/raw/pangaea/Fahrbach_2010_…` | perfis de temperatura e salinidade de 47 estações; salinidade por estação (passo 04, Figuras 3, 4 e 6), cortes da Figura 7, conferência das posições |
 | Rota do navio | `data/raw/pangaea/Miller_2015_…` | posições a cada 10 minutos |
-| Nutrientes | `data/raw/pangaea/Kattner_2016_…` | nitrato, nitrito, amônio, silicato e fosfato em garrafas, nas 48 estações; nitrato, silicato e fosfato são descritos (passo 11 e Figura 8); posições usadas como conferência |
+| Nutrientes | `data/raw/pangaea/Kattner_2016_…` | nitrato, nitrito, amônio, silicato e fosfato em garrafas, nas 48 estações; nitrato, silicato e fosfato são descritos (passo 03 e Figura 8); posições usadas como conferência |
 | Camadas cartográficas | `data/raw/basemap/` | batimetria (ETOPO 2022) e geleiras (Natural Earth), recortadas para a área de estudo |
 
 Cada arquivo de entrada está registrado em [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv), com origem, DOI, licença, data de obtenção e impressão digital (MD5); ver a seção 11. As referências completas estão em [`papers/referencias_ABNT.md`](papers/referencias_ABNT.md) (ABNT NBR 6023:2018) e [`papers/referencias.bib`](papers/referencias.bib); links de acesso, licenças e o uso de cada uma no estudo, em [`papers/README.md`](papers/README.md). Todas as tabelas, os dados e os registros de origem estão reunidos, com MD5, em [`supplement/`](supplement/). Os artigos em PDF não são distribuídos com o repositório por estarem sujeitos a direitos autorais.
@@ -144,23 +149,23 @@ Em todos os transectos, o navio trabalhou de leste (mar aberto) para oeste (plat
 
 ## 6. Métodos
 
-O processamento é feito em treze scripts de R, executados em sequência por `analysis/cap1_descritivo/run_cap1.R` (os passos 11 e 13 rodam logo após o 2), que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
+O processamento é feito em treze scripts de R, executados em sequência por `analysis/cap1_descritivo/run_cap1.R`, que antes confere os dados de entrada e, ao final, registra a linhagem dos resultados (seção 11). Um script adicional, `00_prepare_basemap.R`, documenta e refaz o recorte do mapa-base; ele precisa de internet e não faz parte da execução normal.
 
 | Passo | Script | Procedimento | Produto |
 |---|---|---|---|
 | 1 | `01_import_check.R` | leitura, padronização dos nomes e controle de qualidade | `arkv_clean.csv`, tabelas 1 e 2 |
 | 2 | `02_station_coordinates.R` | associação de cada estação à sua posição (relatório da expedição), conferência com o PANGAEA e cálculo da distância ao longo do transecto | `arkv_with_coordinates.csv`, Tabela 4 |
-| 11 | `11_nutrients_by_station.R` | médias de nitrato, silicato e fosfato em 0–80 m e profundidade da nitraclina | `nutrients_0_80m.csv` |
-| 13 | `13_salinity_by_station.R` | salinidade média de 0–80 m e de superfície (5–10 m) em cada estação, a partir dos perfis CTD | `salinity_0_80m.csv` |
-| 3 | `03_fig1_study_area_map.R` | mapa da área de estudo | Figura 1 |
-| 4 | `04_fig2_transect_schematic.R` | cortes esquemáticos dos transectos | Figura 2 |
-| 5 | `05_fig3_variable_maps.R` | mapas das variáveis, dos nutrientes e da salinidade | Figura 3 |
-| 6 | `06_fig4_along_transects.R` | gradientes ao longo dos transectos | Figura 4 |
-| 7 | `07_fig5_distributions.R` | distribuições por transecto | Figura 5 |
-| 8 | `08_fig6_relationships.R` | relações entre as variáveis | Figura 6 |
-| 9 | `09_fig7_ts_sections.R` | cortes de temperatura e salinidade (interpolação linear dos perfis CTD) | Figura 7 |
-| 10 | `10_check_temperature_layer.R` | comparação de `temp_mean` com a temperatura média do CTD em camadas de 0–20 m a 0–500 m, para identificar a camada de referência | Tabela 3 |
-| 12 | `12_fig8_nutrient_sections.R` | cortes de nitrato e silicato (interpolação linear das garrafas) | Figura 8 |
+| 3 | `03_nutrients_by_station.R` | médias de nitrato, silicato e fosfato em 0–80 m e profundidade da nitraclina | `nutrients_0_80m.csv` |
+| 4 | `04_salinity_by_station.R` | salinidade média de 0–80 m e de superfície (5–10 m) em cada estação, a partir dos perfis CTD | `salinity_0_80m.csv` |
+| 5 | `05_fig1_study_area_map.R` | mapa da área de estudo | Figura 1 |
+| 6 | `06_fig2_transect_schematic.R` | cortes esquemáticos dos transectos | Figura 2 |
+| 7 | `07_fig3_variable_maps.R` | mapas das variáveis, dos nutrientes e da salinidade | Figura 3 |
+| 8 | `08_fig4_along_transects.R` | gradientes ao longo dos transectos | Figura 4 |
+| 9 | `09_fig5_distributions.R` | distribuições por transecto | Figura 5 |
+| 10 | `10_fig6_relationships.R` | relações entre as variáveis | Figura 6 |
+| 11 | `11_fig7_ts_sections.R` | cortes de temperatura e salinidade (interpolação linear dos perfis CTD) | Figura 7 |
+| 12 | `12_check_temperature_layer.R` | comparação de `temp_mean` com a temperatura média do CTD em camadas de 0–20 m a 0–500 m, para identificar a camada de referência | Tabela 3 |
+| 13 | `13_fig8_nutrient_sections.R` | cortes de nitrato e silicato (interpolação linear das garrafas) | Figura 8 |
 
 Todos os mapas usam a projeção Lambert Azimutal Equivalente centrada em 76 °N, 4 °W. A descrição completa de cada procedimento (parâmetros, escalas, critérios) está em [`docs/methods.md`](docs/methods.md).
 
@@ -232,7 +237,7 @@ Esta seção indica o que os dados não permitem afirmar com segurança, e o que
 
 | Limitação | O que significa | Consequência | Situação |
 |---|---|---|---|
-| **Camada da temperatura média** | O `ARKV.csv` não informa sobre qual camada `temp_mean` foi calculada. | Sem essa informação, não se sabe a qual massa d'água a temperatura corresponde. | **Reduzida.** A comparação com os perfis CTD (script 10, Tabela 3) mostra que `temp_mean` coincide melhor com a média de 0–80 m (diferença absoluta média de 0,24 °C), camada em que as fêmeas foram coletadas. A concordância não é exata, o que indica pequenas diferenças de cálculo ou de horário entre as medições. |
+| **Camada da temperatura média** | O `ARKV.csv` não informa sobre qual camada `temp_mean` foi calculada. | Sem essa informação, não se sabe a qual massa d'água a temperatura corresponde. | **Reduzida.** A comparação com os perfis CTD (script 12, Tabela 3) mostra que `temp_mean` coincide melhor com a média de 0–80 m (diferença absoluta média de 0,24 °C), camada em que as fêmeas foram coletadas. A concordância não é exata, o que indica pequenas diferenças de cálculo ou de horário entre as medições. |
 | **Profundidade de integração da clorofila** | O arquivo não informa até que profundidade a clorofila foi somada. | Valores integrados em camadas diferentes não seriam comparáveis entre si. | **Em aberto.** Hirche et al. (1991) trabalham com os 100 m superiores, o que torna provável a integração em 0–100 m, mas isso não está declarado para a ARK V/2. Não foram encontrados perfis de clorofila desta etapa no PANGAEA. |
 | **Fundo marinho esquemático** | O perfil do fundo na Figura 2 liga, por retas, as profundidades medidas em cada estação. | Relevos entre estações (cânions, elevações) não aparecem. | **Em aberto.** Pode ser reduzida com uma grade batimétrica completa ao longo dos transectos (ver seção 10.2). |
 | **Local e data confundidos** | Cada transecto foi amostrado em lugar e semana diferentes (9 a 29 de junho). | Diferenças entre transectos misturam o efeito da região com o do avanço da estação do ano. | **Inerente ao delineamento.** Não pode ser eliminada; deve ser considerada na interpretação de qualquer efeito de transecto. |
@@ -249,6 +254,7 @@ Requisitos: R ≥ 4.3 e RStudio. Os pacotes necessários são instalados automat
 1. Clone o repositório: `git clone https://github.com/thiago-vilar/greenland.git`
 2. Abra `greenland.Rproj` no RStudio.
 3. Execute `analysis/cap1_descritivo/run_cap1.R` (botão **Source**). O script confere os dados de entrada contra `data/raw/MANIFEST.csv`, gera todas as tabelas e as oito figuras em menos de um minuto, a partir apenas dos arquivos de `data/raw/` e sem acesso à internet, e registra a execução em `output/cap1/lineage.csv` e `output/cap1/session_info.txt`.
+4. Para as análises estatísticas e o relatório, execute em seguida, nesta ordem: `analysis/cap2a_estatistica/run_cap2a.R` (Capítulo 2a, cerca de 3 minutos), `analysis/cap2b_arkv/run_cap2b.R` (Capítulo 2b) e `analysis/cap3b_relatorio_arkv/run_cap3b.R` (Capítulo 3b, `Relatório_ARKV.md`). Cada um refaz a pasta `supplement/` com o que já tiver sido rodado.
 
 Para executar e compreender cada etapa separadamente, siga o roteiro [`docs/tutorial_rstudio.md`](docs/tutorial_rstudio.md).
 
@@ -260,20 +266,28 @@ greenland/
 ├── LICENSE.md                      licenças (código, documentação, dados de terceiros)
 ├── CITATION.cff                    como citar este repositório e as fontes de dados
 ├── R/setup.R                       configurações comuns (pacotes, projeção, cores, estilo)
-├── R/cap2_setup.R                  pacotes, constantes e funções do Capítulo 2
+├── R/cap2a_setup.R                  pacotes, constantes e funções do Capítulo 2a
+├── R/cap2b_setup.R                 leitura do ARKV.csv, constantes e funções do Capítulo 2b
+├── R/cap3b_setup.R                 pastas e rótulos do Capítulo 3b (usa R/cap2b_setup.R)
 ├── R/provenance.R                  conferência das entradas e registro da linhagem
 ├── analysis/
 │   ├── cap1_descritivo/            Capítulo 1: scripts 00 a 13 e run_cap1.R
-│   └── cap2_estatistica/           Capítulo 2: scripts 00 a 11 e run_cap2.R (ver capitulo2_estatistica.md)
+│   ├── cap2a_estatistica/           Capítulo 2a: scripts 00 a 11 e run_cap2a.R (ver capitulo2-a_estatistica.md)
+│   ├── cap2b_arkv/                 Capítulo 2b: scripts 01 a 03 e run_cap2b.R (ver capitulo2-b_ARKV_estatistica.md)
+│   └── cap3b_relatorio_arkv/       Capítulo 3b: scripts 01 e 02 e run_cap3b.R (ver Relatório_ARKV.md)
 ├── data/
 │   ├── raw/                        dados originais (não editados) e MANIFEST.csv
 │   ├── external/literatura/        valores tirados de artigos, com fonte, página e MANIFEST.csv
-│   └── processed/                  tabelas geradas pelos scripts (cap2/ = tabela de análise)
+│   └── processed/                  tabelas geradas pelos scripts (cap2a/ = tabela de análise do Capítulo 2a)
 ├── output/
 │   ├── cap1/                       Figuras 1 a 8, Tabelas 1 a 4, lineage.csv, session_info.txt
-│   └── cap2/                       tabelas, figuras e registro de execução do Capítulo 2
+│   ├── cap2a/                      tabelas, figuras e registro de execução do Capítulo 2a
+│   ├── cap2b/                      tabelas, figuras e registro de execução do Capítulo 2b
+│   └── cap3b/                      tabelas, figuras e registro de execução do Capítulo 3b
 ├── supplement/                     material suplementar: tabelas CSV, dados e registros, com INDEX.csv (MD5)
-├── capitulo2_estatistica.md                      Capítulo 2: métodos, resultados e limitações das análises estatísticas
+├── capitulo2-a_estatistica.md      Capítulo 2a: análises estatísticas com todas as fontes de dados
+├── capitulo2-b_ARKV_estatistica.md Capítulo 2b: análises estatísticas só com ARKV.csv
+├── Relatório_ARKV.md               Capítulo 3b: relatório completo da planilha ARKV.csv
 ├── docs/
 │   ├── methods.md                  descrição científica dos procedimentos
 │   ├── data_provenance.md          cadeia completa: fonte → dado bruto → produto
@@ -289,7 +303,7 @@ greenland/
 
 ## 10. Próxima etapa: hipóteses para a fase inferencial
 
-> **Capítulo 2.** As análises estatísticas, com métodos, resultados e limitações, estão em [`capitulo2_estatistica.md`](capitulo2_estatistica.md). Lá as hipóteses abaixo foram reformuladas para incluir a massa d'água e a fase da floração; esta seção fica como registro da formulação inicial.
+> **Capítulo 2.** As análises estatísticas estão em [`capitulo2-a_estatistica.md`](capitulo2-a_estatistica.md) (todas as fontes de dados; as hipóteses abaixo foram reformuladas para incluir a massa d'água e a fase da floração) e em [`capitulo2-b_ARKV_estatistica.md`](capitulo2-b_ARKV_estatistica.md) (só `ARKV.csv`). Esta seção fica como registro da formulação inicial.
 
 As hipóteses abaixo decorrem dos padrões da seção 7 e da literatura da própria campanha. Elas orientam a fase seguinte, em que serão testadas formalmente. O desenvolvimento completo está em [`docs/hypotheses.md`](docs/hypotheses.md).
 
@@ -326,8 +340,8 @@ A rastreabilidade da fonte até cada resultado é garantida por três registros,
 |---|---|
 | Fonte → dado bruto | [`data/raw/MANIFEST.csv`](data/raw/MANIFEST.csv): origem, DOI, licença, data e forma de obtenção e MD5 de cada arquivo de entrada; conferido automaticamente no início de cada execução |
 | Literatura → valor usado | [`data/external/literatura/MANIFEST.csv`](data/external/literatura/MANIFEST.csv): valores lidos de artigos (por exemplo, a Fig. 7c de Hirche et al. 1991), com referência, página e MD5 |
-| Dado bruto → resultado | scripts de `analysis/`, `output/cap1/lineage.csv` e `output/cap2/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas, com o MD5 do produto |
-| Ambiente | `output/cap1/session_info.txt` e `output/cap2/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
+| Dado bruto → resultado | scripts de `analysis/`, `output/cap1/lineage.csv` e `output/cap2a/lineage.csv`: qual script gerou cada tabela e figura, a partir de quais entradas, com o MD5 do produto |
+| Ambiente | `output/cap1/session_info.txt` e `output/cap2a/session_info.txt`: versões do R, dos pacotes e das bibliotecas espaciais |
 | Conjunto para auditoria | [`supplement/INDEX.csv`](supplement/INDEX.csv): tabelas, dados e registros de origem reunidos, com MD5 |
 
 **Pendência.** A origem de `ARKV.csv` é conhecida (H.-J. Hirche, via orientador; seção 3.5), mas a redistribuição pública da tabela ainda precisa ser autorizada pelo autor dos dados. Até lá, o arquivo não é relicenciado por este repositório e deve ser citado como dados não publicados de H.-J. Hirche (comunicação pessoal).

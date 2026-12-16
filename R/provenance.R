@@ -2,7 +2,7 @@
 # R/provenance.R  –  rastreabilidade: da fonte ao resultado
 # -----------------------------------------------------------------------------
 # Funções chamadas por analysis/cap1_descritivo/run_cap1.R e
-# analysis/cap2_estatistica/run_cap2.R:
+# analysis/cap2a_estatistica/run_cap2a.R:
 #   verify_inputs() – ANTES da análise: confere se cada arquivo de data/raw/
 #                     é exatamente o registrado em data/raw/MANIFEST.csv (MD5).
 #                     Se algum arquivo foi alterado ou falta, a execução para.
@@ -36,22 +36,22 @@ LINEAGE <- rbind(
   L("output/cap1/tables/table4_position_check.csv",        "analysis/cap1_descritivo/02_station_coordinates.R",
     RAW_REL, paste(RAW_CTD, "(header only)"), paste(RAW_NUT, "(header only)")),
   L("data/processed/cruise_track.csv",                "analysis/cap1_descritivo/02_station_coordinates.R", RAW_ROTA),
-  L(NUT,                                              "analysis/cap1_descritivo/11_nutrients_by_station.R", RAW_NUT, GEO),
-  L("data/processed/nutrient_profiles_study_stations.csv", "analysis/cap1_descritivo/11_nutrients_by_station.R", RAW_NUT, GEO),
-  L(SAL,                                              "analysis/cap1_descritivo/13_salinity_by_station.R", RAW_CTD, GEO),
-  L("output/cap1/figures/fig1_study_area_map.png",         "analysis/cap1_descritivo/03_fig1_study_area_map.R",
+  L(NUT,                                              "analysis/cap1_descritivo/03_nutrients_by_station.R", RAW_NUT, GEO),
+  L("data/processed/nutrient_profiles_study_stations.csv", "analysis/cap1_descritivo/03_nutrients_by_station.R", RAW_NUT, GEO),
+  L(SAL,                                              "analysis/cap1_descritivo/04_salinity_by_station.R", RAW_CTD, GEO),
+  L("output/cap1/figures/fig1_study_area_map.png",         "analysis/cap1_descritivo/05_fig1_study_area_map.R",
     GEO, "data/processed/cruise_track.csv", BASE),
-  L("output/cap1/figures/fig2_transect_schematic.png",     "analysis/cap1_descritivo/04_fig2_transect_schematic.R", GEO),
-  L("output/cap1/figures/fig3_variable_maps.png",          "analysis/cap1_descritivo/05_fig3_variable_maps.R", GEO, NUT, SAL, BASE),
-  L("output/cap1/figures/fig4_along_transects.png",        "analysis/cap1_descritivo/06_fig4_along_transects.R", GEO, NUT, SAL),
-  L("output/cap1/figures/fig5_distributions.png",          "analysis/cap1_descritivo/07_fig5_distributions.R", GEO),
-  L("output/cap1/figures/fig6_relationships.png",          "analysis/cap1_descritivo/08_fig6_relationships.R", GEO, NUT, SAL),
-  L("data/processed/ctd_profiles_study_stations.csv", "analysis/cap1_descritivo/09_fig7_ts_sections.R", RAW_CTD, GEO),
-  L("output/cap1/figures/fig7_ts_sections.png",            "analysis/cap1_descritivo/09_fig7_ts_sections.R",
+  L("output/cap1/figures/fig2_transect_schematic.png",     "analysis/cap1_descritivo/06_fig2_transect_schematic.R", GEO),
+  L("output/cap1/figures/fig3_variable_maps.png",          "analysis/cap1_descritivo/07_fig3_variable_maps.R", GEO, NUT, SAL, BASE),
+  L("output/cap1/figures/fig4_along_transects.png",        "analysis/cap1_descritivo/08_fig4_along_transects.R", GEO, NUT, SAL),
+  L("output/cap1/figures/fig5_distributions.png",          "analysis/cap1_descritivo/09_fig5_distributions.R", GEO),
+  L("output/cap1/figures/fig6_relationships.png",          "analysis/cap1_descritivo/10_fig6_relationships.R", GEO, NUT, SAL),
+  L("data/processed/ctd_profiles_study_stations.csv", "analysis/cap1_descritivo/11_fig7_ts_sections.R", RAW_CTD, GEO),
+  L("output/cap1/figures/fig7_ts_sections.png",            "analysis/cap1_descritivo/11_fig7_ts_sections.R",
     "data/processed/ctd_profiles_study_stations.csv", GEO),
-  L("output/cap1/tables/table3_temperature_layer_check.csv", "analysis/cap1_descritivo/10_check_temperature_layer.R",
+  L("output/cap1/tables/table3_temperature_layer_check.csv", "analysis/cap1_descritivo/12_check_temperature_layer.R",
     "data/processed/arkv_clean.csv", "data/processed/ctd_profiles_study_stations.csv"),
-  L("output/cap1/figures/fig8_nutrient_sections.png",      "analysis/cap1_descritivo/12_fig8_nutrient_sections.R",
+  L("output/cap1/figures/fig8_nutrient_sections.png",      "analysis/cap1_descritivo/13_fig8_nutrient_sections.R",
     "data/processed/nutrient_profiles_study_stations.csv", NUT, GEO)
 )
 

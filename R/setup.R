@@ -106,12 +106,12 @@ map_limits <- function(lon, lat, pad_km = 40) {
 LIM_STUDY <- map_limits(lon = c(-23, -18, 14, 12), lat = c(71, 79.8, 79.8, 70.6))
 
 # 7. Ler a tabela final (dados + coordenadas) -----------------------------------
-# Usada por todos os scripts de figura a partir do passo 03.
-# Com nutrients = TRUE, junta as médias de nutrientes de 0–80 m (passo 11).
+# Usada por todos os scripts de figura a partir do passo 05.
+# Com nutrients = TRUE, junta as médias de nutrientes de 0–80 m (passo 03).
 load_stations <- function(nutrients = FALSE, salinity = FALSE) {
   d <- read.csv("data/processed/arkv_with_coordinates.csv")
   if (nutrients) d <- merge(d, read.csv("data/processed/nutrients_0_80m.csv"), by = "station")
-  # salinidade (passo 13): só 47 estações; a 105, sem CTD, fica com NA
+  # salinidade (passo 04): só 47 estações; a 105, sem CTD, fica com NA
   if (salinity)  d <- merge(d, read.csv("data/processed/salinity_0_80m.csv"), by = "station",
                             all.x = TRUE)
   d$transect <- factor(d$transect, levels = names(COL_TRANSECT))

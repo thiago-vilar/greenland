@@ -1,6 +1,6 @@
 # Hipóteses da dinâmica ecológica
 
-> **Registro da formulação inicial (Capítulo 1).** As hipóteses testadas, reformuladas com a massa d'água e a fase da floração, e os resultados estão em [`capitulo2_estatistica.md`](../capitulo2_estatistica.md).
+> **Registro da formulação inicial (Capítulo 1).** As hipóteses testadas, reformuladas com a massa d'água e a fase da floração, e os resultados estão em [`capitulo2-a_estatistica.md`](../capitulo2-a_estatistica.md) (todas as fontes de dados) e [`capitulo2-b_ARKV_estatistica.md`](../capitulo2-b_ARKV_estatistica.md) (só a planilha `ARKV.csv`).
 
 *Construídas a partir das Figuras 1–7 e da literatura da própria campanha. Nenhum teste estatístico foi feito ainda: aqui só dizemos o que esperamos e o que os gráficos sugerem.*
 

@@ -4,7 +4,7 @@
 # Todo script em analysis/cap2_estatistica/ começa com  source("R/cap2_setup.R").
 # Reaproveita cores e estilo de figura do Capítulo 1 (R/setup.R) e define:
 # pacotes estatísticos, pastas de saída do Capítulo 2, constantes do plano
-# registrado em capitulo2_estatistica.md e funções de apoio.
+# registrado em capitulo2-a_estatistica.md e funções de apoio.
 # =============================================================================
 source("R/setup.R")          # cores dos transectos, tema das figuras, SOURCE_NOTE
 
@@ -31,7 +31,7 @@ DIR_CAP2_FIG  <- "output/cap2/figures"
 for (pasta in c(DIR_CAP2_DATA, DIR_CAP2_TAB, DIR_CAP2_FIG))
   dir.create(pasta, recursive = TRUE, showWarnings = FALSE)
 
-# 3. Constantes (definidas no capitulo2_estatistica.md, seção 2) ----------------------------
+# 3. Constantes (definidas no capitulo2-a_estatistica.md, seção 3) ----------------------------
 ALFA          <- 0.05
 # Réplicas de bootstrap e permutações. Para um teste rápido do código, defina
 # antes de rodar:  Sys.setenv(GREENLAND_NBOOT = 199)  (o padrão é 9999).
@@ -119,12 +119,16 @@ frb_lmrob <- function(m, estrato, B = N_BOOT, seed = SEMENTE) {
              n_valid  = colSums(!is.na(rep)), row.names = NULL)
 }
 
-# Erro de previsão deixando uma estação de fora (LOO).
-# ajusta(d) devolve o modelo; prediz(m, nova) devolve a previsão na escala de ovos.
-loo_pred <- function(d, ajusta, prediz) {
-  vapply(seq_len(nrow(d)), function(i) {
-    m <- try(suppressWarnings(ajusta(d[-i, , drop = FALSE])), silent = TRUE)
-    if (inherits(m, "try-error")) return(NA_real_)
-    as.numeric(prediz(m, d[i, , drop = FALSE]))
-  }, numeric(1))
+# Comparação de modelos pelo AIC (critério de informação de Akaike), com TODAS as
+# estações: não há separação em treino e teste. Menor AIC = melhor equilíbrio
+# entre ajuste e número de parâmetros. Só se comparam modelos com a mesma
+# variável resposta na mesma escala (ovos com ovos; log com log).
+#   delta_AIC = AIC - menor AIC do grupo (0 = melhor; até ~2 = praticamente empatados)
+#   peso de Akaike = probabilidade relativa de cada modelo ser o melhor do grupo
+pesos_aic <- function(aic) {
+  d <- aic - min(aic, na.rm = TRUE)
+  w <- exp(-d / 2); w / sum(w, na.rm = TRUE)
 }
+# R2 na escala de ovos: 1 - soma dos quadrados dos resíduos / soma dos quadrados
+# totais, com os valores ajustados (não previstos) de cada modelo.
+r2_ovos <- function(obs, ajustado) 1 - sum((obs - ajustado)^2) / sum((obs - mean(obs))^2)

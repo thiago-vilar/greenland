@@ -1,0 +1,7 @@
+"variable_1","variable_2","n","rho","p"
+"Egg production (eggs female-1 d-1)","Integrated chlorophyll a (mg m-2)",48,0.67,2.49e-07
+"Egg production (eggs female-1 d-1)","Mean temperature (degC)",48,0.38,0.0077
+"Egg production (eggs female-1 d-1)","Ice cover (fraction 0-1)",48,-0.25,0.087
+"Integrated chlorophyll a (mg m-2)","Mean temperature (degC)",48,0.15,0.307
+"Integrated chlorophyll a (mg m-2)","Ice cover (fraction 0-1)",48,-0.22,0.132
+"Mean temperature (degC)","Ice cover (fraction 0-1)",48,-0.68,1.34e-07

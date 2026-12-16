@@ -5,9 +5,9 @@ Este documento descreve, para cada resultado do estudo, de onde vieram os dados 
 | Elo | Registro | O que garante |
 |---|---|---|
 | **Fonte → dado bruto** | `data/raw/MANIFEST.csv` | origem, DOI, licença, data e forma de obtenção, e a impressão digital (MD5) de cada arquivo de entrada |
-| **Literatura → dado** | `data/external/literatura/MANIFEST.csv` | DOI, página e forma de conferência de cada valor tirado de artigos (Capítulo 2) |
-| **Dado bruto → produto** | scripts de `analysis/`, `output/cap1/lineage.csv` e `output/cap2/lineage.csv` | qual script gerou cada tabela e figura, a partir de quais entradas, com o MD5 do produto |
-| **Ambiente de execução** | `output/cap1/session_info.txt` e `output/cap2/session_info.txt` | versões do R, dos pacotes e das bibliotecas espaciais usadas na execução |
+| **Literatura → dado** | `data/external/literatura/MANIFEST.csv` | DOI, página e forma de conferência de cada valor tirado de artigos (Capítulo 2a) |
+| **Dado bruto → produto** | scripts de `analysis/`, `output/cap1/lineage.csv` e `output/cap2a/lineage.csv` | qual script gerou cada tabela e figura, a partir de quais entradas, com o MD5 do produto |
+| **Ambiente de execução** | `output/cap1/session_info.txt` e `output/cap2a/session_info.txt` | versões do R, dos pacotes e das bibliotecas espaciais usadas na execução |
 | **Auditoria** | `supplement/INDEX.csv` | cópia de todas as tabelas, dados e registros acima, cada uma com identificador e MD5 conferido |
 
 `analysis/cap1_descritivo/run_cap1.R` confere o primeiro elo antes de começar: se qualquer arquivo de `data/raw/` diferir do registrado (MD5), a execução para. Ao terminar, grava os registros do segundo e do terceiro elos. O arquivo `.gitattributes` impede que o Git altere os bytes dos dados de entrada (por exemplo, ao converter quebras de linha no Windows), de modo que os MD5 permanecem válidos em qualquer cópia do repositório.
@@ -45,33 +45,36 @@ flowchart LR
   R3 -- "02 (conferência)" --> T4
   R5 -- 02 --> T4
   R4 -- 02 --> P3[cruise_track.csv]
-  R3 -- 11 --> P5[nutrients_0_80m.csv]
-  P2 -- 11 --> P5
-  P5 -- "05, 06, 08" --> F
-  R2 -- 13 --> P6[salinity_0_80m.csv]
-  P2 -- 13 --> P6
-  P6 -- "05, 06, 08" --> F
-  P5 -- 12 --> F8[Figura 8]
-  P2 -- "03–08" --> F[Figuras 1–6]
-  P3 -- 03 --> F
-  R6 -- "03, 05" --> F
-  R2 -- 09 --> P4[ctd_profiles_study_stations.csv]
-  P4 -- 09 --> F7[Figura 7]
-  P4 -- 10 --> T3[Tabela 3]
-  P1 -- 10 --> T3
+  R3 -- 03 --> P5[nutrients_0_80m.csv]
+  P2 -- 03 --> P5
+  P5 -- "07, 08, 10" --> F
+  R2 -- 04 --> P6[salinity_0_80m.csv]
+  P2 -- 04 --> P6
+  P6 -- "07, 08, 10" --> F
+  P5 -- 13 --> F8[Figura 8]
+  P2 -- "05–10" --> F[Figuras 1–6]
+  P3 -- 05 --> F
+  R6 -- "05, 07" --> F
+  R2 -- 11 --> P4[ctd_profiles_study_stations.csv]
+  P4 -- 11 --> F7[Figura 7]
+  P4 -- 12 --> T3[Tabela 3]
+  P1 -- 12 --> T3
   P1 -- 01 --> T12[Tabelas 1–2]
   subgraph LIT["data/external/literatura/"]
     L1[Hirche 1991 Tab. 2 e Fig. 7c]
     L2[constantes_literatura.csv]
   end
-  P2 -- "cap2 00" --> A[tabela_analise.csv]
-  P4 -- "cap2 00" --> A
-  P5 -- "cap2 00" --> A
-  L1 -- "cap2 00, 01" --> A
-  L2 -- "cap2 00" --> A
-  A -- "cap2 01–10" --> C2[Tabelas e figuras do Capítulo 2]
-  C2 -- "cap2 11" --> SUP[supplement/]
-  T12 -- "cap2 11" --> SUP
+  P2 -- "cap2a 00" --> A[tabela_analise.csv]
+  P4 -- "cap2a 00" --> A
+  P5 -- "cap2a 00" --> A
+  L1 -- "cap2a 00, 01" --> A
+  L2 -- "cap2a 00" --> A
+  A -- "cap2a 01–10" --> C2[Tabelas e figuras do Capítulo 2a]
+  R1 -- "cap2b 01–03" --> C2B[Tabelas e figuras do Capítulo 2b]
+  R1 -- "cap3b 01–02" --> C3B[Relatório_ARKV: tabelas e figuras do Capítulo 3b]
+  C2B -- "cap3b 02" --> C3B
+  C2 -- "cap2a 11" --> SUP[supplement/]
+  T12 -- "cap2a 11" --> SUP
 ```
 
 ## 2. Entradas (`data/raw/`)
@@ -91,7 +94,7 @@ A linha de costa vem do pacote R `rnaturalearthdata` (Natural Earth, domínio p�
 
 ## 2.1 Dados da literatura (`data/external/literatura/`)
 
-Valores tirados de artigos, usados no Capítulo 2. Cada arquivo tem fonte, DOI, página e forma de conferência em `data/external/literatura/MANIFEST.csv`; o `run_cap2.R` confere os MD5 antes de rodar.
+Valores tirados de artigos, usados no Capítulo 2a. Cada arquivo tem fonte, DOI, página e forma de conferência em `data/external/literatura/MANIFEST.csv`; o `run_cap2a.R` confere os MD5 antes de rodar.
 
 | Arquivo | Origem | Forma de obtenção |
 |---|---|---|
@@ -101,7 +104,7 @@ Valores tirados de artigos, usados no Capítulo 2. Cada arquivo tem fonte, DOI, 
 
 ## 2.2 Material suplementar (`supplement/`)
 
-Gerado pelo último passo do Capítulo 2 (`11_supplement.R`). Reúne cópias de todas as tabelas CSV dos dois capítulos, dos dados brutos, processados e da literatura, dos manifestos, das linhagens e das versões do R. Cada cópia é conferida pelo MD5 registrado antes de ser gravada, e `supplement/INDEX.csv` dá para cada arquivo um identificador (S, D ou P), a descrição, o caminho original, o script ou a fonte que o produziu, as entradas e o MD5.
+Gerado pelo último passo do Capítulo 2a (`11_supplement.R`; refeito também por `run_cap2b.R` e `run_cap3b.R`). Reúne cópias de todas as tabelas CSV dos capítulos, dos dados brutos, processados e da literatura, dos manifestos, das linhagens e das versões do R. Cada cópia é conferida pelo MD5 registrado antes de ser gravada, e `supplement/INDEX.csv` dá para cada arquivo um identificador (S, D ou P), a descrição, o caminho original, o script ou a fonte que o produziu, as entradas e o MD5.
 
 ## 3. Passos que envolvem decisão ou intervenção manual
 
@@ -111,10 +114,10 @@ Gerado pelo último passo do Capítulo 2 (`11_supplement.R`). Reúne cópias de 
 | Fonte das posições | início de cada estação no relatório (Spindler 1989, Anexo A.2), para as 48 estações; data/hora e profundidade também do início | `02_station_coordinates.R`; `cruise_report/stations_Spindler1989_annexA2.csv` |
 | Transcrição do Anexo A.2 | feita à mão a partir das imagens das páginas, que não têm camada de texto; conferida com a Tab. 9 do relatório (texto extraível; 41 das 48 estações) | `cruise_report/stations_Spindler1989_annexA2.csv` (coluna `printed_page`) |
 | Conferência com o PANGAEA | as 47 estações presentes nos arquivos de CTD e de nutrientes devem ser idênticas entre si; a distância entre relatório e PANGAEA é calculada para as 48 (mediana 0,9 km; máximo 7,2 km, estação 110); o script para acima de 10 km | `02_station_coordinates.R`; `output/cap1/tables/table4_position_check.csv` |
-| Médias de nutrientes de 0–80 m e nitraclina | interpolação linear e regra do trapézio; nitraclina = 1 µmol L⁻¹ acima do valor da garrafa mais rasa | `11_nutrients_by_station.R`; `docs/methods.md`, seção 11 |
-| Salinidade de 0–80 m e de superfície | média simples das medições de CTD de 0–80 m (igual a `s80` do Capítulo 2); superfície = medição mais rasa (4,9–9,9 m) | `13_salinity_by_station.R`; `docs/methods.md`, seção 13 |
+| Médias de nutrientes de 0–80 m e nitraclina | interpolação linear e regra do trapézio; nitraclina = 1 µmol L⁻¹ acima do valor da garrafa mais rasa | `03_nutrients_by_station.R`; `docs/methods.md`, seção 11 |
+| Salinidade de 0–80 m e de superfície | média simples das medições de CTD de 0–80 m (igual a `s80` do Capítulo 2a); superfície = medição mais rasa (4,9–9,9 m) | `04_salinity_by_station.R`; `docs/methods.md`, seção 13 |
 | Recorte do mapa-base | caixa 34 °W–24 °E, 67–83 °N; simplificação Douglas-Peucker, tolerância de 800 m | `00_prepare_basemap.R` |
-| Interpolação dos cortes T–S e de nutrientes | linear, grade de 2 km × 5 m, sem extrapolação lateral | `09_fig7_ts_sections.R`, `12_fig8_nutrient_sections.R`; `docs/methods.md` |
+| Interpolação dos cortes T–S e de nutrientes | linear, grade de 2 km × 5 m, sem extrapolação lateral | `11_fig7_ts_sections.R`, `13_fig8_nutrient_sections.R`; `docs/methods.md` |
 
 ## 4. Pendências de proveniência
 
@@ -137,5 +140,5 @@ Registradas para conhecimento. As posições adotadas vêm do relatório; a úni
 ## 5. Como atualizar a cadeia
 
 - **Novo arquivo de entrada:** colocar em `data/raw/`, acrescentar uma linha em `data/raw/MANIFEST.csv` (origem, DOI, licença, data, MD5 com `tools::md5sum()`) e citar o script que o usa.
-- **Novo produto:** acrescentar uma linha em `LINEAGE`, em `R/provenance.R` (Capítulo 1), ou em `LINEAGE_CAP2`, em `analysis/cap2_estatistica/lineage_cap2.R` (Capítulo 2). Uma tabela nova entra no suplemento automaticamente; dê a ela uma descrição em `DESC`, no `11_supplement.R`.
+- **Novo produto:** acrescentar uma linha em `LINEAGE`, em `R/provenance.R` (Capítulo 1), em `LINEAGE_CAP2A`, em `analysis/cap2a_estatistica/lineage_cap2a.R` (Capítulo 2a), ou em `LINEAGE_CAP2B`, em `analysis/cap2b_arkv/run_cap2b.R` (Capítulo 2b). Uma tabela nova entra no suplemento automaticamente; dê a ela uma descrição em `DESC`, no `11_supplement.R`.
 - **Arquivo de entrada alterado:** nunca editar à mão; obter a nova versão da fonte, atualizar o MD5 no manifesto e registrar a mudança na mensagem do commit.
