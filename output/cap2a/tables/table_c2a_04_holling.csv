@@ -1,0 +1,4 @@
+"parameter","estimate","ci_low","ci_high","n_boot_valid","n","p_h4_one_sided_log_chl"
+"a (fração máxima do potencial)",0.319,0.195,0.5,9964,36,0.0014
+"K = C50 (mg m-2)",23.116,10.472,41.666,9964,36,0.0014
+"C90 = 3K (mg m-2)",69.349,31.415,124.999,9964,36,0.0014

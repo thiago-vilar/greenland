@@ -1,0 +1,5 @@
+"threshold_label","threshold_arkv_scale","data_origin","n","rule_correct","rule_accuracy","rule_accuracy_ci_low","rule_accuracy_ci_high","baseline_accuracy","p_rule_better","spawned_below_threshold","failed_above_threshold","polar_low_chl_spawned","polar_low_chl_n","polar_low_chl_ci_low","polar_low_chl_ci_high"
+"20 (escala do ARKV.csv)",20,"published_1991",19,15,0.789,0.544,0.939,0.579,0.0483,4,0,NA,NA,NA,NA
+"20 (escala do ARKV.csv)",20,"unpublished",29,21,0.724,0.528,0.873,0.862,0.987,8,0,6,10,0.262,0.878
+"20 convertido para a escala do ARKV.csv",13.8,"published_1991",19,17,0.895,0.669,0.987,0.579,0.00325,2,0,NA,NA,NA,NA
+"20 convertido para a escala do ARKV.csv",13.8,"unpublished",29,23,0.793,0.603,0.92,0.862,0.905,5,1,NA,NA,NA,NA

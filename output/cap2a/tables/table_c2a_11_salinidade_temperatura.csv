@@ -1,0 +1,3 @@
+"test","b","b_ci_low","b_ci_high","chisq","p","n","rho_s80_t80"
+"D1: salinidade 0-80 m | alimento + temperatura",5.23,-1.12,14.89,2.38,0.123,46,0.8
+"D2: temperatura 0-80 m | alimento + salinidade",-0.2,-2.48,4.23,0.03,0.87,46,0.8

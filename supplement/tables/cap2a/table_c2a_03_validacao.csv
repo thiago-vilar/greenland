@@ -1,0 +1,8 @@
+"model","brier_cv","logloss_cv","auc_cv","accuracy_cv","n"
+"7 só salinidade",0.085,0.333,0.879,0.936,47
+"3 alimento + salinidade",0.092,0.302,0.943,0.872,47
+"4 alimento + temperatura",0.115,0.429,0.833,0.851,47
+"1 alimento",0.145,0.415,0.836,0.702,47
+"2 alimento + Água Polar (0/1)",0.15,0.419,0.843,0.681,47
+"5 alimento + fase da floração",0.155,0.427,0.84,0.702,47
+"6 alimento + gelo",0.213,0.623,0.631,0.723,47

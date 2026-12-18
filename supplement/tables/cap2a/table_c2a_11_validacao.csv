@@ -1,0 +1,13 @@
+"model","brier_cv","accuracy_cv","n"
+"alimento + salinidade 100-200 m",0.079,0.87,46
+"alimento + salinidade 0-80 m",0.094,0.87,46
+"alimento + temperatura + salinidade 0-80 m",0.105,0.848,46
+"alimento + temperatura 0-80 m",0.118,0.848,46
+"alimento + floração + salinidade 0-80 m",0.119,0.826,46
+"alimento",0.148,0.696,46
+"alimento + Água Polar, Hirche 1991",0.153,0.674,46
+"alimento + floração",0.158,0.696,46
+"alimento + água atlântica por baixo (0/1)",0.164,0.674,46
+"alimento + Água Polar, Bourke 1987",0.175,0.63,46
+"alimento + Água Polar, Aagaard & Coachman",0.176,0.652,46
+"alimento + Água Polar, van Aken 1991",0.226,0.587,46

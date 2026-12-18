@@ -1,0 +1,71 @@
+report_page,station,ocr_line,reason
+32,072,"84.000 -1.,720 -1.722 27.386 34.708 27.942",não tem 6 números
+34,088,"28.000 -0.635 -0,.636 28.260 34.689 27.886",não tem 6 números
+54,109,"360.000 -~0.199 ~0.,212 28.937 34.896 28.032",não tem 6 números
+54,109,"500.000 -0,.491 -~0.509 28.748 34.890 28.043",não tem 6 números
+58,115,500.000 -1.016 -1.032 28.287 24.872 28.050,falhou nas conferências de sigma-t e temperatura potencial
+64,128,"460.000 -0.215 ~0,.232 28.970 34.897 28.035",não tem 6 números
+66,132,80.000 -1.169 -1.4171 27.508 34.243 27.546,falhou nas conferências de sigma-t e temperatura potencial
+79,146,"2.000 9.415 0.415 28.892 34,359 27.566",falhou nas conferências de sigma-t e temperatura potencial
+81,148,2.000 -1.411 ~1.411 26.839 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,4.000 -1.439 -1.439 26.848 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,6.000 -1.431 -1.431 26.847 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,8.000 -1.444 -1.444 26.848 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,10.000 -1.564 ~1.564 26.857 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,12.000 -1.615 -1.614 26.861 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,14.000 ~1.641 -1.640 26.861 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,16.000 ~1.651 -1.650 26.873 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,18.000 -1.564 -1.563 27.046 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,20.000 ~1.513 ~1.512 27.119 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,22.000 ~1.319 ~1.318 27.308 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,24.000 -1.339 -1.338 27.301 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,26.000 -1.273 ~1.272 27.377 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,28.000 -1.232 ~1.231 27.427 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,30.000 -1.091 -1.090 27.632 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,32.000 ~0.918 -0.917 27.777 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,34.000 -0.852 -0.851 27.852 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,36.000 ~0.683 ~0.682 28.030 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,38.000 -0.473 -0.472 28.231 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,40.000 -0.208 -~0.207 28.474 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,42.000 -0.124 -0.123 28.550 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,44.000 0.053 0.054 28.734 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,46.000 0.217 0.218 28.910 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,48.000 0.291 0.292 28.974 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,50.000 0.260 0.261 28.980 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,52.000 0.280 0.281 29.005 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,56.000 0.387 0.388 29.134 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,60.000 0.400 0.402 29.158 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,64.000 0.426 0.428 29.192 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,68.000 0.488 0.490 29.260 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,72.000 0.419 0.421 29.214 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,76.000 0.290 0.292 29.121 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,89.000 0.616 0.618 29.450 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,84.000 0.700 0.702 29.521 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,88.000 1.135 1.137 29.921 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,92.000 0.595 0.597 29.453 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,96.000 0.576 0.578 29.428 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,100.000 0.546 0.548 29.403 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,120.000 0.554 0.557 29.439 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,140.000 0.737 0.740 29.634 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,160.000 0.887 0.890 29.807 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,180.000 0.975 0.978 29.894 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,200.000 0.965 0.969 29.894 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,220.000 0.953 0.957 29.899 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,240.000 1.171 1.175 30.123 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,260.000 0.926 0.931 29.900 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,280.000 1.072 1.077 30.042 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,300.000 0.947 0.952 29.936 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,320.000 0.928 0.934 29.921 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,340.000 0.983 0.989 29.994 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,360.000 0.815 0.822 29.846 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,380.000 0.918 0.924 29.954 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,400.000 0.765 0.772 29.818 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,420.000 0.795 0.803 29.858 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,440.000 0.734 0.742 29.808 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,460.000 0.629 0.638 29.710 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,480.000 0.572 0.581 29.678 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+81,148,500.000 0.471 0.481 29.594 0.018 0.000,falhou nas conferências de sigma-t e temperatura potencial
+87,154,500.000 0.062 0.042 29.230 34.904 28.925,falhou nas conferências de sigma-t e temperatura potencial
+94,163,440.Q00 1.538 1.515 30.543 34.983 27.994,não tem 6 números
+95,164,"32.000 -1,.347 ~1.348 27.205 34.060 27.403",não tem 6 números
+106,177,"10.000 -1.398 ~1,.398 27.109 33.999 27.356",não tem 6 números

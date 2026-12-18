@@ -1,0 +1,5 @@
+"transect","data_origin","n_stations","first_day","last_day","lat_mean","n_polar_water","n_no_ctd","n_spawning","n_not_spawning","epr_median","epr_max","chl_median","chl_min","chl_max","temp_median","sal80_median","ice_median"
+"T1","unpublished",10,161,162,71.84,5,0,10,0,4.11,11.96,122,38.2,210.6,-1.27,34.38,0.22
+"T2","unpublished",11,169,172,75.24,5,0,11,0,1.76,10.68,17.8,9,61.3,-0.8,34.43,0.4
+"T3","unpublished",8,173,174,76.66,6,0,4,4,0.55,4.94,12.3,7.4,42.7,-0.95,34.25,0
+"T4","published_1991",19,177,181,78.9,8,1,11,8,0.68,8.91,11.7,7,35,0.75,34.45,0.2

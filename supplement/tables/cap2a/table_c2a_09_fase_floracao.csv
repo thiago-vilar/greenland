@@ -1,6 +1,0 @@
-"predictors","spawning_AIC","spawning_R2_McFadden","spawning_p_LRT","amount_AIC","amount_dev_expl","amount_p_LRT","n_spawning_model","n_amount_model"
-"chlorophyll (log)",34.4,0.436,1.21e-06,167.3,0.137,0.0142,48,36
-"NO3 drawdown (bloom phase)",46.7,0.209,0.000789,173.1,0.007,0.603,48,36
-"chlorophyll + NO3 drawdown",31.1,0.536,5.22e-07,169.2,0.139,0.0497,48,36
-"day of year (reference)",41.9,0.298,6.12e-05,172.3,0.026,0.287,48,36
-"no predictor (constant)",56,0,NA,171.4,0,NA,48,36

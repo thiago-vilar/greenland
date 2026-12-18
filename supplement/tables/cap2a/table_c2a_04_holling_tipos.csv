@@ -1,0 +1,3 @@
+"model","a","K","rss","aic","n","delta_aic","akaike_weight"
+"Holling tipo II (a.Chl/(K + Chl))",0.38,30.2,1.0431,-19.32,36,1.21,0.35
+"Holling tipo III (a.Chl^2/(K^2 + Chl^2))",0.319,23.1,1.0089,-20.53,36,0,0.65

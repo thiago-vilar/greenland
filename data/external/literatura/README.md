@@ -47,3 +47,18 @@ Leitura da Figura 7c de Hirche et al. (1991, p. 488), com produção de ovos e c
 Valores fixados pela literatura antes da análise, usados como referência externa nas hipóteses (por exemplo, o efeito fisiológico máximo da temperatura de Hirche et al. 1997). A coluna `how_checked` diz como cada valor foi conferido; `used_in` diz qual script o usa.
 
 **Ressalva:** a constante `spawning_chl_threshold` (desova só acima de 20) vem de Hirche et al. (1991, p. 489). A unidade impressa, µg l⁻¹, não é compatível com clorofila integrada. Pela Figura 7c, cujo eixo é mg m⁻², o valor está na escala da clorofila da figura, que é 1,1 a 1,7 vez maior que a do `ARKV.csv`. No `ARKV.csv`, as estações 105 e 106 desovaram com 9,1 e 7,4 mg m⁻². Por isso o valor é usado só como referência de comparação, nunca como limiar fixo nos modelos.
+
+## `ark4_1987/` (dados do cruzeiro ARK IV/1, 1987)
+
+Produção de ovos, lista de estações e perfis de CTD do relatório de dados de Hirche (1988, *Berichte zur Polarforschung* 44), usados no passo 10 do Capítulo 2a para testar em outro ano o modelo de desova de 1988. A forma de transcrição e as conferências estão em [`ark4_1987/README.md`](ark4_1987/README.md). O relatório pede consulta prévia ao autor antes de citar os dados.
+
+## `kattner1988_relatorio_nutrientes.csv`
+
+Nutrientes da ARK V/2 garrafa por garrafa (NO₃, NO₂, NH₄, Si, PO₄, µmol L⁻¹), transcritos da camada de texto do relatório impresso de Kattner, Becker & Rüte (1988). Servem para conferir, no passo 12, o arquivo do PANGAEA (Kattner et al. 2016) que alimenta as análises. O programa de transcrição está em `transcricao/parse_kattner.py`. Ele foi rodado uma vez e não faz parte da análise em R.
+
+| Coluna | Significado |
+|---|---|
+| `station`, `date` | estação e data, como no relatório |
+| `depth_m` | profundidade da garrafa (m) |
+| `no3`, `no2`, `nh4`, `si`, `po4` | concentrações (µmol L⁻¹) |
+| `report_page` | página do PDF do relatório |

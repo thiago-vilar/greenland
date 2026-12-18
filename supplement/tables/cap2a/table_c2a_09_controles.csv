@@ -1,0 +1,4 @@
+"control","b_salinity","b_salinity_ci_low","b_salinity_ci_high","chisq_salinity","p_salinity","n"
+"dia do ano",5.93,2.56,11.84,17.39,3.04e-05,47
+"latitude",6.21,2.91,11.92,22.2,2.46e-06,47
+"seção (efeito fixo)",5.62,2.59,10.89,20.27,6.73e-06,47

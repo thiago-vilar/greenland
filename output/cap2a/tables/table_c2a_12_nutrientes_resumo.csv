@@ -1,0 +1,6 @@
+"variable","pairs","agree","disagree","pairs_study_stations","disagree_study_stations","max_abs_difference","bottles_only_in_pangaea","bottles_only_in_report"
+"no3",1300,1297,3,853,2,0.3,28,0
+"no2",1300,1299,1,853,0,0.09,28,0
+"nh4",1300,1297,3,853,2,0.286,28,0
+"si",1300,1296,4,853,2,1,28,0
+"po4",1300,1295,5,853,2,0.43,28,0

@@ -7,7 +7,7 @@ Este repositório reúne os dados, os scripts em R, as figuras e a documentaçã
 - [`capitulo2-a_estatistica.md`](capitulo2-a_estatistica.md) — **Capítulo 2a**, com todas as fontes de dados rastreadas (planilha, CTD, nutrientes, literatura) e análises por transecto;
 - [`capitulo2-b_ARKV_estatistica.md`](capitulo2-b_ARKV_estatistica.md) — **Capítulo 2b**, só com a planilha `ARKV.csv`, numa análise geral e simplificada.
 
-O relatório [`Relatório_ARKV.md`](Relatório_ARKV.md) (**Capítulo 3b**) reúne, só com a planilha, todos os dados estação por estação, as análises estatísticas resumidas e as conclusões.
+O [`capitulo3-a_resultados_discussao.md`](capitulo3-a_resultados_discussao.md) (**Capítulo 3a**) traz os resultados essenciais e a discussão do caminho a. O relatório [`Relatório_ARKV.md`](Relatório_ARKV.md) (**Capítulo 3b**) reúne, só com a planilha, todos os dados estação por estação, as análises estatísticas resumidas e as conclusões.
 
 ---
 

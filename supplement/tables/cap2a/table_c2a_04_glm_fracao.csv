@@ -1,0 +1,9 @@
+"model","term","estimate","ci_low","ci_high","p_wald","dev_expl","aic","n"
+"alimento","(Intercept)",-3.667,-4.935,-2.32,9.02e-07,0.192,-49.5,36
+"alimento","lchl",0.548,0.185,0.915,0.00281,0.192,-49.5,36
+"alimento + temperatura","(Intercept)",-3.589,-4.869,-2.201,1.67e-06,0.199,-47.8,36
+"alimento + temperatura","lchl",0.524,0.145,0.895,0.00472,0.199,-47.8,36
+"alimento + temperatura","temp_mean",-0.061,-0.265,0.161,0.616,0.199,-47.8,36
+"alimento + salinidade","(Intercept)",-12.057,-57.19,34.372,0.638,0.174,-43.5,35
+"alimento + salinidade","lchl",0.502,0.122,0.898,0.00992,0.174,-43.5,35
+"alimento + salinidade","s80",0.249,-1.104,1.571,0.739,0.174,-43.5,35

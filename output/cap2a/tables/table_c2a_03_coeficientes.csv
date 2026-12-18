@@ -1,5 +1,20 @@
-"term","estimate","se","p_wald","frb_low","frb_high","standardized"
-"(Intercept)",-172.748,24.705,1.32e-08,-217.995,-138.863,NA
-"lchl",0.738,0.249,0.00497,0.317,1.198,0.28
-"s80",4.944,0.729,2.64e-08,3.958,6.263,0.75
-"ice_cover",1.509,0.705,0.0381,0.183,2.921,0.21
+"model","term","estimate","ci_low","ci_high","p_profile"
+"1 alimento","(Intercept)",-8.008,-15.277,-3.262,0.000116
+"1 alimento","lchl",3.341,1.497,6.363,2.84e-06
+"2 alimento + Água Polar (0/1)","(Intercept)",-3.158,-11.441,3.39,0.327
+"2 alimento + Água Polar (0/1)","lchl",2.321,0.653,5.964,0.00161
+"2 alimento + Água Polar (0/1)","polar",-2.966,-7.91,-0.487,0.0166
+"3 alimento + salinidade","(Intercept)",-193.057,-402.597,-67.517,0.000742
+"3 alimento + salinidade","lchl",1.338,-0.443,4.854,0.169
+"3 alimento + salinidade","s80",5.574,1.826,11.732,0.00133
+"4 alimento + temperatura","(Intercept)",-2.857,-11.158,3.643,0.379
+"4 alimento + temperatura","lchl",2.251,0.846,5.553,8.45e-05
+"4 alimento + temperatura","t80",2.36,0.502,6.156,0.00614
+"5 alimento + fase da floração","(Intercept)",-10.965,-21.906,-4.631,4.08e-05
+"5 alimento + fase da floração","lchl",3.039,1.128,6.198,0.000125
+"5 alimento + fase da floração","no3_drawdown",5.325,-0.365,12.744,0.0664
+"6 alimento + gelo","(Intercept)",-8.284,-17.725,-2.273,0.00198
+"6 alimento + gelo","lchl",3.391,1.275,6.979,1.78e-05
+"6 alimento + gelo","ice_cover",0.399,-2.544,3.659,0.796
+"7 só salinidade","(Intercept)",-261.963,-479.711,-134.107,3.27e-08
+"7 só salinidade","s80",7.702,3.955,14.091,2.72e-08

@@ -12,6 +12,7 @@
 "c_log","ovos femea-1 d-1","derivado: metade do menor valor positivo de egg_production",0
 "chl_integrated","mg m-2","ARKV.csv",0
 "lchl","ln(mg m-2)","derivado: log(chl_integrated)",0
+"data_origin","-","derivado: published_1991 para T4 (Hirche et al. 1991, Fig. 7c); unpublished para T1-T3",0
 "temp_mean","degC","ARKV.csv",0
 "ice_cover","fracao 0-1","ARKV.csv",0
 "t80","degC","Fahrbach (2010), PANGAEA 742613, media 0-80 m (passo 11)",1
@@ -27,3 +28,5 @@
 "nitracline_m","m","passo 03",0
 "pp_hirche1991","mg C m-2 d-1","Hirche et al. (1991), Tabela 2, p. 484 (so T4; estacao 98 ausente)",30
 "herb_biomass_hirche1991","mg C m-2","Hirche et al. (1991), Tabela 2, p. 484 (so T4; estacao 98 ausente)",30
+"epr_max_T","ovos femea-1 d-1","derivado: 20.414 x 10^(0.0735 temp_mean) (Hirche et al. 1997, p. 611)",0
+"frac_potential","fracao","derivado: egg_production / epr_max_T",0

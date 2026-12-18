@@ -1,0 +1,5 @@
+"dataset","n","r2","adj_r2","b_log_chl","b_log_chl_low","b_log_chl_high","b_temp","b_temp_low","b_temp_high"
+"Hirche & Kosobokova (2007), outro cruzeiro",46,NA,0.48,NA,NA,NA,NA,NA,NA
+"todas (ARK V/2)",48,0.466,0.442,0.524,0.332,0.715,0.087,0.024,0.15
+"T4 (publicado)",19,0.855,0.836,-0.068,-0.579,0.442,0.209,0.131,0.287
+"T1-T3 (inéditos)",29,0.332,0.28,0.452,0.184,0.719,-0.085,-0.308,0.139

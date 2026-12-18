@@ -62,8 +62,8 @@ write_run_record(linhagem, "output/cap2b", "analysis/cap2b_arkv/run_cap2b.R",
 
 # 4. Suplemento (só se o Capítulo 2a já existir) -----------------------------------
 if (file.exists("output/cap2a/lineage.csv")) {
-  cat("\n================  11_supplement.R  ================\n")
-  source("analysis/cap2a_estatistica/11_supplement.R", local = new.env())
+  cat("\n================  08_supplement.R  ================\n")
+  source("analysis/cap2a_estatistica/08_supplement.R", local = new.env())
 }
 cat("\nCapítulo 2b pronto em", round(difftime(Sys.time(), inicio, units = "mins"), 1),
     "min. Tabelas em output/cap2b/tables/, figuras em output/cap2b/figures/.\n")

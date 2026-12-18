@@ -1,0 +1,5 @@
+"model","b_1988","n_test_1987","observed_not_spawning","predicted_not_spawning","brier","brier_no_tracer","auc","accuracy","accuracy_all_spawn"
+"salinidade 0-80 m",7.74,61,3,2,0.042,0.089,0.664,0.951,0.951
+"salinidade 100-200 m",11.61,63,3,1,0.05,0.088,0.622,0.937,0.952
+"temperatura 0-80 m",3.2,61,3,1,0.053,0.089,0.635,0.934,0.951
+"temperatura máxima 100-300 m",-0.34,63,3,0,0.094,0.088,0.717,0.952,0.952

@@ -1,0 +1,7 @@
+"hypothesis","statement","main_effect","test","p_raw","p_holm","decision"
+"H1","Limiar de 20 mg m-2 (Hirche et al. 1991) prevê a desova em T1-T3","acerto da regra 0.724 contra 0.862 de 'todas desovam'; 6 de 10 estações polares com chl < 20 desovaram; com o limiar convertido (13.8), acerto 0.793","binomial unilateral: regra > previsão simples",0.987,0.987,"não sustentada"
+"H2","Salinidade explica a desova além do alimento","b(salinidade) 5.57 (IC 1.83 a 11.73); Brier na validação 0.092 contra 0.145 só com alimento","razão de verossimilhança penalizada (Firth)",0.00133,0.00798,"sustentada"
+"H3","Temperatura não age além do efeito fisiológico","efeito residual -0.061 por °C (IC 90% -0.264 a 0.142); margem ±0.169","equivalência TOST, margem = efeito fisiológico",0.186,0.372,"não sustentada"
+"H4","Fração do potencial cresce com a clorofila","fração máxima 0.319 (IC 0.195 a 0.5); C50 23.116 mg m-2","t unilateral do log(clorofila), GLM Gama",0.0014,0.00798,"sustentada"
+"H5","Salinidade também separa a desova em 1987 (outro ano, outro cruzeiro)","b(salinidade) em 1987 3.2 (IC 0.16 a 6.39); S50 33.76 contra 34.02 em 1988; 3 de 61 estações sem desova","razão de verossimilhança penalizada (Firth), só 1987",0.0399,0.12,"não sustentada"
+"H6","Salinidade explica a desova além da fase da floração","b(salinidade) com a floração no modelo 4.79 (IC 0.83 a 13.17); Spearman salinidade x floração 0.67","razão de verossimilhança penalizada (Firth), salinidade | alimento + floração",0.0124,0.0496,"sustentada"
