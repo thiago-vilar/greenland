@@ -49,6 +49,7 @@ Todas as análises leem uma tabela, `data/processed/cap2a/tabela_analise.csv` (u
 | Potencial fisiológico: EPRmax(T) = 20,414 × 10^(0,0735 T) | Hirche et al. (1997), p. 611 |
 | Validação em outro ano: produção de ovos, posições e CTD do cruzeiro ARK IV/1 (maio–junho de 1987) | Hirche (1988), *Berichte zur Polarforschung* 44, transcrito em `data/external/literatura/ark4_1987/` |
 | Conferência dos nutrientes: relatório impresso da ARK V/2 | Kattner, Becker & Rüte (1988), transcrito em `data/external/literatura/kattner1988_relatorio_nutrientes.csv` |
+| Estágios de *C. finmarchicus*, copepoditos jovens e desova de *C. glacialis* em T4 | Hirche et al. (1991), Figuras 6c, 6d e 7c, lidas em `data/external/literatura/hirche1991_fig6_estagios.csv` e `hirche1991_fig7c_glacialis.csv` |
 
 **Definições.**
 
@@ -365,6 +366,29 @@ Cada passo é um script em `analysis/cap2a_estatistica/`. Os scripts rodam sozin
   - Nenhuma divergência muda as variáveis usadas. O nitrato de superfície é o mínimo de 0–10 m; na única divergência de nitrato nessa faixa (estação 45, 6 m), o mínimo está na garrafa de 0 m, que confere. As divergências que entram no excesso de silicato de 0–80 m (estações 46, 67 e 72) são de 0,01 a 0,03 µmol L⁻¹. As maiores (NH₄ na estação 66, PO₄ na 73) são de nutrientes que as análises não usam.
 - Tabelas: `table_c2a_12_nutrientes_resumo.csv`, `table_c2a_12_nutrientes_divergencias.csv`.
 
+### 5.11 Onde não houve desova, havia fêmeas? Havia jovens? Outra espécie desovou? (passo 13)
+
+- **Por que:** a explicação proposta para o efeito da salinidade é que as fêmeas trazidas na água mais doce ainda não estavam prontas para desovar. Os dados de maturação das gônadas não existem, mas Hirche et al. (1991) publicaram, só para T4, a abundância dos estágios de *C. finmarchicus* (Fig. 6c), dos copepoditos jovens CI–CIII de *Calanus* spp. (Fig. 6d) e a desova de *C. glacialis* (Fig. 7c). Três perguntas se respondem com eles:
+  - **(A)** Copepoditos jovens são filhos de desovas das semanas anteriores. Se faltam, a falha não é só do dia da coleta nem um defeito da incubação de 24 h.
+  - **(B)** Se havia fêmeas onde não houve desova, a falha não é ausência da espécie. A fração de fêmeas indica se a população estava atrasada.
+  - **(C)** Se *C. glacialis* desovou onde *C. finmarchicus* não desovou, o alimento sozinho não explica a falha.
+- **Como:** as barras das figuras foram medidas em pixels (precisão de cerca de ±1 ind. m⁻³ na Fig. 6c e ±3 na Fig. 6d; `data/external/literatura/README.md`). São 18 estações (a 98 não está na Fig. 6), 17 com CTD. Para cada variável: diferença das médias entre estações com e sem desova, com p por permutação das etiquetas (9.999 sorteios), e correlação de Spearman com a salinidade de 0–80 m. São testes auxiliares: não entram no quadro de hipóteses nem na correção de Holm.
+- **Resultado:**
+
+| Variável | Com desova (n = 10): mediana (intervalo) | Sem desova (n = 8): mediana (intervalo) | p (permutação) | ρ com S 0–80 m (p) |
+|---|---|---|---|---|
+| CI–CIII de *Calanus* spp. (ind. m⁻³) | 146,5 (49 a 784) | 0 (0 a 9) | 0,0002 | 0,84 (< 0,001) |
+| Fêmeas de *C. finmarchicus* (ind. m⁻³) | 11,5 (1,0 a 58,7) | 10,9 (3,9 a 16,3) | 0,31 | 0,19 (0,47) |
+| CIV + CV + fêmeas (ind. m⁻³) | 63 (27 a 168) | 83 (35 a 156) | 0,87 | 0,05 (0,86) |
+| Fração de fêmeas em CIV + CV + fêmeas | 0,19 (0,04 a 0,35) | 0,11 (0,09 a 0,16) | 0,054 | 0,39 (0,12) |
+
+  - **(A) Não havia jovens.** Nas 8 estações sem desova, CI–CIII ficou entre 0 e 9 ind. m⁻³; nas 10 com desova, entre 49 e 784. A separação é completa e acompanha a salinidade (ρ = 0,84). A falta de desova, portanto, já durava semanas: não foi um acaso do experimento.
+  - **(B) Havia fêmeas.** O número de fêmeas e o de CIV + CV + fêmeas não diferiram entre os grupos. A população estava na Água Polar e não se reproduzia. A fração de fêmeas foi menor sem desova (0,11 contra 0,19), com a população dominada por CV, mas a diferença fica no limite (p = 0,054).
+  - **(C) *C. glacialis* desovou onde *C. finmarchicus* não desovou.** Nas estações 113 e 107, as duas com barra de *C. glacialis* na Fig. 7c, *C. glacialis* produziu 0,30 e 0,25 µg C fêmea⁻¹ d⁻¹, e *C. finmarchicus*, nada (0,00 e 0,03 ovo fêmea⁻¹ d⁻¹ no `ARKV.csv`). Só quatro experimentos foram feitos com *C. glacialis* (Hirche et al. 1991, p. 488), e a figura mostra dois. Por isso não há teste, e estação sem barra não quer dizer produção zero.
+- **O que isso muda:** os três resultados são o que a explicação das fêmeas imaturas prevê, e nenhum deles a prova. A maturação das gônadas continua sem medida.
+- **Limites:** só T4; a Fig. 6d junta as espécies de *Calanus*; valores lidos de figura; n = 2 para *C. glacialis*.
+- Tabelas: `table_c2a_13_estagios_T4.csv`, `table_c2a_13_testes.csv`, `table_c2a_13_glacialis.csv`. Figura: `fig_c2a_13_estagios_glacialis.png`.
+
 ---
 
 ## 6. Quadro das hipóteses
@@ -380,7 +404,7 @@ Cada passo é um script em `analysis/cap2a_estatistica/`. Os scripts rodam sozin
 
 Tabela: `table_c2a_07_hipoteses.csv`.
 
-**Resposta à pergunta do capítulo.** Em junho de 1988, a desova de *C. finmarchicus* no Mar da Groenlândia foi decidida em dois níveis. Se a fêmea desova ou não depende da influência atlântica na coluna d'água, medida pela salinidade, e não de um limiar de clorofila. O efeito da salinidade resiste ao controle por data, latitude e seção (passo 09). O efeito também não é a fase da floração (passo 11) e vai na mesma direção em 1987, com fronteira de 50% parecida, embora com pouca força estatística (passo 10). O que separa os grupos é o gradiente de salinidade dentro da Água Polar, e não a pertença a uma classe de massa d'água. Quanto ela desova, quando desova, depende do alimento, que satura em cerca de um terço do máximo fisiológico. Depois de descontada a fisiologia, a temperatura não acrescenta nada detectável.
+**Resposta à pergunta do capítulo.** Em junho de 1988, a desova de *C. finmarchicus* no Mar da Groenlândia foi decidida em dois níveis. Se a fêmea desova ou não depende da influência atlântica na coluna d'água, medida pela salinidade, e não de um limiar de clorofila. O efeito da salinidade resiste ao controle por data, latitude e seção (passo 09). O efeito também não é a fase da floração (passo 11) e vai na mesma direção em 1987, com fronteira de 50% parecida, embora com pouca força estatística (passo 10). O que separa os grupos é o gradiente de salinidade dentro da Água Polar, e não a pertença a uma classe de massa d'água. Em T4, onde a desova faltou havia fêmeas, mas não havia copepoditos jovens, e *C. glacialis* desovou em duas dessas estações (passo 13): a falha durava semanas e era da espécie, não do alimento. Quanto ela desova, quando desova, depende do alimento, que satura em cerca de um terço do máximo fisiológico. Depois de descontada a fisiologia, a temperatura não acrescenta nada detectável.
 
 ---
 
@@ -391,6 +415,7 @@ Tabela: `table_c2a_07_hipoteses.csv`.
 - **Poucas estações sem desova.** São 12, todas em dois transectos; sem T4 restam 4. Os intervalos dos efeitos na ocorrência são largos.
 - **Dependência espacial.** Os resíduos do modelo de desova têm I de Moran significativo; o p de H2 é otimista.
 - **Validação em outro ano com pouca força.** Em 1987 só 4 de 75 estações não desovaram, e o cruzeiro foi de três semanas a um mês mais cedo na estação. Os dados de 1987 vieram de um relatório escaneado, transcrito e conferido por regras internas (sigma-t); o próprio relatório pede consulta ao autor antes de citar os dados.
+- **Estágios só em T4.** Os estágios e a desova de *C. glacialis* (passo 13) vêm de figuras publicadas só para T4, lidas em pixels. Os CI–CIII juntam as espécies de *Calanus*, e *C. glacialis* tem só duas estações com valor.
 - **Variáveis não medidas.** Maturação das gônadas, condição e lipídios das fêmeas, qualidade do alimento e identificação genética da espécie (Niehoff & Hirche 1996; Jónasdóttir et al. 2002; Choquet et al. 2017).
 - **Escala da clorofila.** A clorofila do `ARKV.csv` é cerca de 1,45 vez menor que a da Figura 7c de Hirche et al. (1991); a profundidade de integração não está documentada. O teste de H1 foi feito nas duas escalas.
 - **Potencial fisiológico.** EPRmax(T) vem de fêmeas da Groenlândia e do Mar da Noruega em laboratório (Hirche et al. 1997), entre −1,5 e 8 °C. Fêmeas do campo podem ter outro tamanho e outra história.
@@ -406,7 +431,7 @@ source("analysis/cap1_descritivo/run_cap1.R")      # Capítulo 1 (necessário an
 source("analysis/cap2a_estatistica/run_cap2a.R")   # este capítulo, cerca de 2 minutos
 ```
 
-O `run_cap2a.R` confere o MD5 dos dados de entrada, roda os passos 00 a 06, 09 a 12 e, por último, o 07 (que junta as hipóteses de todos), grava `output/cap2a/lineage.csv` e `output/cap2a/session_info.txt` e monta `supplement/` (passo 08). Para só testar o código: `Sys.setenv(GREENLAND_NBOOT = 199)` antes de rodar.
+O `run_cap2a.R` confere o MD5 dos dados de entrada, roda os passos 00 a 06, 09 a 13 e, por último, o 07 (que junta as hipóteses de todos), grava `output/cap2a/lineage.csv` e `output/cap2a/session_info.txt` e monta `supplement/` (passo 08). Para só testar o código: `Sys.setenv(GREENLAND_NBOOT = 199)` antes de rodar.
 
 | Script | O que faz | Seção |
 |---|---|---|
@@ -422,6 +447,7 @@ O `run_cap2a.R` confere o MD5 dos dados de entrada, roda os passos 00 a 06, 09 a
 | `10_validacao_1987.R` | H5: modelos de 1988 aplicados ao cruzeiro de 1987 | 5.8 |
 | `11_massa_dagua_floracao.R` | H6: água atlântica por baixo, definições de Água Polar, fase da floração | 5.9 |
 | `12_conferencia_nutrientes.R` | PANGAEA contra o relatório de nutrientes de 1988 | 5.10 |
+| `13_estagios_glacialis_T4.R` | estágios de *C. finmarchicus* e desova de *C. glacialis* em T4 | 5.11 |
 | `08_supplement.R` | pasta `supplement/` | 2 |
 
 Programas: R ≥ 4.3 e os pacotes `logistf`, `ape`, `ggplot2`, `patchwork` e `ragg`; versões em `output/cap2a/session_info.txt`. Semente: 20261210.

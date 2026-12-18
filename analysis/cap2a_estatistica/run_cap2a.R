@@ -9,7 +9,7 @@
 #      (data/external/literatura/MANIFEST.csv) pelo MD5;
 #   2. confere que os produtos do Capítulo 1 usados aqui existem e são idênticos
 #      aos registrados em output/cap1/lineage.csv;
-#   3. roda os passos 00 a 06, 09 a 12 e por último o 07, que junta as
+#   3. roda os passos 00 a 06, 09 a 13 e por último o 07, que junta as
 #      hipóteses dos passos anteriores (métodos em capitulo2-a_estatistica.md);
 #   4. grava output/cap2a/lineage.csv e output/cap2a/session_info.txt;
 #   5. monta a pasta supplement/ (passo 08).
@@ -60,6 +60,7 @@ passos <- c("00_tabela_analise.R",
             "10_validacao_1987.R",
             "11_massa_dagua_floracao.R",
             "12_conferencia_nutrientes.R",
+            "13_estagios_glacialis_T4.R",
             "07_quadro_hipoteses.R")      # o 07 junta as hipóteses dos passos 02 a 11, por isso vem por último
 for (p in passos) {
   cat("\n================  ", p, "  ================\n")
@@ -82,6 +83,9 @@ tab_87  <- paste(tab, "data/processed/ctd_profiles_study_stations.csv",
 tab_11  <- paste(tab, "data/processed/ctd_profiles_study_stations.csv", sep = "; ")
 tab_12  <- paste(tab, "data/raw/pangaea/Kattner_2016_ARK-V2_nutrients_PANGAEA-867129.tab",
                  "data/external/literatura/kattner1988_relatorio_nutrientes.csv", sep = "; ")
+tab_13  <- paste(tab, "data/external/literatura/hirche1991_fig6_estagios.csv",
+                 "data/external/literatura/hirche1991_fig7c_leitura.csv",
+                 "data/external/literatura/hirche1991_fig7c_glacialis.csv", sep = "; ")
 
 linhagem <- data.frame(
   product = c(tab,
@@ -125,7 +129,11 @@ linhagem <- data.frame(
               paste0(t_dir, "table_c2a_11_validacao.csv"),
               paste0(f_dir, "fig_c2a_11_massa_dagua.png"),
               paste0(t_dir, "table_c2a_12_nutrientes_resumo.csv"),
-              paste0(t_dir, "table_c2a_12_nutrientes_divergencias.csv")),
+              paste0(t_dir, "table_c2a_12_nutrientes_divergencias.csv"),
+              paste0(t_dir, "table_c2a_13_estagios_T4.csv"),
+              paste0(t_dir, "table_c2a_13_testes.csv"),
+              paste0(t_dir, "table_c2a_13_glacialis.csv"),
+              paste0(f_dir, "fig_c2a_13_estagios_glacialis.png")),
   script = paste0(pasta, c("00_tabela_analise.R", "00_tabela_analise.R",
                            "01_conferencia_dados.R", "01_conferencia_dados.R", "01_conferencia_dados.R",
                            "02_limiar_hirche1991.R", "02_limiar_hirche1991.R", "02_limiar_hirche1991.R",
@@ -142,7 +150,9 @@ linhagem <- data.frame(
                            "11_massa_dagua_floracao.R", "11_massa_dagua_floracao.R", "11_massa_dagua_floracao.R",
                            "11_massa_dagua_floracao.R", "11_massa_dagua_floracao.R", "11_massa_dagua_floracao.R",
                            "11_massa_dagua_floracao.R",
-                           "12_conferencia_nutrientes.R", "12_conferencia_nutrientes.R")),
+                           "12_conferencia_nutrientes.R", "12_conferencia_nutrientes.R",
+                           "13_estagios_glacialis_T4.R", "13_estagios_glacialis_T4.R",
+                           "13_estagios_glacialis_T4.R", "13_estagios_glacialis_T4.R")),
   inputs = c(paste("data/processed/arkv_with_coordinates.csv", "data/processed/ctd_profiles_study_stations.csv",
                    "data/processed/nutrient_profiles_study_stations.csv", "data/processed/nutrients_0_80m.csv",
                    "data/external/literatura/hirche1991_tabela2_ARKV2.csv", lit, sep = "; "),
@@ -159,7 +169,8 @@ linhagem <- data.frame(
              tab_ctd, tab_ctd, tab_ctd, tab_ctd, tab_ctd, tab_ctd,                 # 09
              tab_87, tab_87, tab_87, tab_87,                                       # 10
              tab_11, tab_11, tab_11, tab_11, tab_11, tab_11, tab_11,               # 11
-             tab_12, tab_12),                                                      # 12
+             tab_12, tab_12,                                                       # 12
+             tab_13, tab_13, tab_13, tab_13),                                      # 13
   stringsAsFactors = FALSE)
 
 write_run_record(linhagem, "output/cap2a", "analysis/cap2a_estatistica/run_cap2a.R",

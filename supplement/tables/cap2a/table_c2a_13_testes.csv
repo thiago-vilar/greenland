@@ -1,0 +1,5 @@
+"variavel","mediana_desova","intervalo_desova","mediana_sem_desova","intervalo_sem_desova","dif_medias","p_permutacao","rho_spearman_s80","p_spearman","n_desova","n_sem_desova","n_com_ctd","n_permutacoes"
+"log10(CI-CIII + 1)",2.169,"1.7 a 2.89",0,"0 a 1",1.965,2e-04,0.841,2.39e-05,10,8,17,9999
+"fêmeas de C. finmarchicus (ind. m-3)",11.45,"1 a 58.7",10.85,"3.9 a 16.3",7.09,0.308,0.189,0.468,10,8,17,9999
+"CIV + CV + fêmeas de C. finmarchicus (ind. m-3)",62.65,"27.3 a 167.8",83.35,"35.2 a 156.4",-3.73,0.87,0.047,0.859,10,8,17,9999
+"fração de fêmeas em CIV + CV + fêmeas",0.189,"0.04 a 0.35",0.111,"0.09 a 0.16",0.064,0.054,0.39,0.122,10,8,17,9999

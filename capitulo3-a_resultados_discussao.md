@@ -20,7 +20,7 @@ A referência marcada com † foi usada a partir do resumo e precisa ser conferi
 
 *Calanus finmarchicus* é o copépode dominante do Atlântico Norte e chega ao Mar da Groenlândia e ao Ártico levado pelas correntes atlânticas. Se a espécie consegue se reproduzir fora do Atlântico decide se essas populações se mantêm ou apenas atravessam a região. Em junho de 1988, o cruzeiro ARK V/2 do RV *Polarstern* mediu a produção de ovos em 48 estações, em quatro seções entre 72 °N e 79 °N. Só a seção do Estreito de Fram (19 estações) foi publicada, com a conclusão de que a espécie desova apenas com clorofila acima de 20 mg m⁻².
 
-Testamos essa regra nas 29 estações inéditas e comparamos explicações alternativas pela previsão em seções que o modelo não viu. A regra falhou fora da seção em que foi descrita: 6 de 10 estações de Água Polar com menos de 20 mg m⁻² desovaram. A salinidade da coluna d'água previu a desova melhor que a clorofila (erro de Brier 0,092 com a salinidade de 0–80 m e 0,078 com a de 100–200 m, contra 0,145 só com a clorofila). O efeito da salinidade se manteve com a data, a latitude, a seção ou a fase da floração no modelo, e num teste de permutação dentro das seções (P = 0,0002). A falha de desova ficou restrita à parte mais doce da Água Polar, abaixo de salinidade ≈ 34,0 nos 80 m superiores. A pertença à Água Polar, por quatro definições da literatura, previu mal. A temperatura de superfície anda junto com a salinidade e não pôde ser separada dela num mesmo modelo, mas previu pior e falhou quando o modelo foi levado de uma seção para as outras. Num cruzeiro de outro ano (maio–junho de 1987), o modelo de 1988 reduziu à metade o erro de previsão, com a fronteira de 50% de desova quase no mesmo lugar (33,8 contra 34,0). Como só 4 de 75 estações de 1987 não desovaram, essa confirmação ainda é fraca. Entre as estações com desova, a produção cresceu com a clorofila e saturou em cerca de um terço do máximo fisiológico para a temperatura (0,32; IC 95% 0,20–0,50), sem efeito adicional da temperatura ou da salinidade.
+Testamos essa regra nas 29 estações inéditas e comparamos explicações alternativas pela previsão em seções que o modelo não viu. A regra falhou fora da seção em que foi descrita: 6 de 10 estações de Água Polar com menos de 20 mg m⁻² desovaram. A salinidade da coluna d'água previu a desova melhor que a clorofila (erro de Brier 0,092 com a salinidade de 0–80 m e 0,078 com a de 100–200 m, contra 0,145 só com a clorofila). O efeito da salinidade se manteve com a data, a latitude, a seção ou a fase da floração no modelo, e num teste de permutação dentro das seções (P = 0,0002). A falha de desova ficou restrita à parte mais doce da Água Polar, abaixo de salinidade ≈ 34,0 nos 80 m superiores. A pertença à Água Polar, por quatro definições da literatura, previu mal. A temperatura de superfície anda junto com a salinidade e não pôde ser separada dela num mesmo modelo, mas previu pior e falhou quando o modelo foi levado de uma seção para as outras. Num cruzeiro de outro ano (maio–junho de 1987), o modelo de 1988 reduziu à metade o erro de previsão, com a fronteira de 50% de desova quase no mesmo lugar (33,8 contra 34,0). Como só 4 de 75 estações de 1987 não desovaram, essa confirmação ainda é fraca. No Estreito de Fram, as estações sem desova tinham tantas fêmeas quanto as com desova, mas quase nenhum copepodito jovem, e *Calanus glacialis* desovou em duas delas: a falha durava semanas e não se explica só pelo alimento. Entre as estações com desova, a produção cresceu com a clorofila e saturou em cerca de um terço do máximo fisiológico para a temperatura (0,32; IC 95% 0,20–0,50), sem efeito adicional da temperatura ou da salinidade.
 
 A reprodução de *C. finmarchicus* na margem do Ártico parece controlada em dois níveis: a água liga ou desliga a desova, e o alimento regula a quantidade, bem abaixo do potencial.
 
@@ -76,7 +76,7 @@ Perguntamos o que decide se as fêmeas desovam e, quando desovam, quanto. As hip
 
 ### 2.2 Medida da produção de ovos
 
-Nos dois cruzeiros, 40 a 60 fêmeas coletadas com rede bongo na camada superior foram incubadas por 24 h na temperatura do local, e os ovos foram contados (Hirche & Bohrer 1987; Hirche 1988; Hirche et al. 1991). A produção é dada em ovos fêmea⁻¹ dia⁻¹. Consideramos que houve desova quando ela foi de pelo menos 0,1 ovo fêmea⁻¹ dia⁻¹; os cortes de 0,05 e 0,5 foram testados na análise de sensibilidade.
+Em 1988, 30 a 50 fêmeas coletadas com rede bongo (malha de 500 µm) nos 80 m superiores foram incubadas por 24 h na temperatura do local, e os ovos foram contados (Spindler 1989, p. 166; Hirche et al. 1991). Em 1987, o procedimento foi o mesmo, com 40 a 60 fêmeas dos 100 m superiores (Hirche 1988). A produção é dada em ovos fêmea⁻¹ dia⁻¹. Consideramos que houve desova quando ela foi de pelo menos 0,1 ovo fêmea⁻¹ dia⁻¹; os cortes de 0,05 e 0,5 foram testados na análise de sensibilidade.
 
 ### 2.3 Fontes de dados
 
@@ -88,6 +88,7 @@ Nos dois cruzeiros, 40 a 60 fêmeas coletadas com rede bongo na camada superior 
 | Nutrientes de 1988 | Kattner et al. (2016), PANGAEA 867129 | conferidos garrafa por garrafa contra o relatório impresso de Kattner, Becker & Rüte (1988) |
 | Produção de ovos, posições e CTD de 1987 | Hirche (1988), *Berichte zur Polarforschung* 44, p. 6–21, 25–108 e 222 | produção e posições digitadas e conferidas contra a imagem de cada página; CTD por OCR, com cada linha aceita só se o sigma-t impresso batesse com o recalculado (EOS-80) |
 | Máximo fisiológico de produção de ovos | Hirche et al. (1997, p. 611) | — |
+| Estágios de *C. finmarchicus*, copepoditos CI–CIII de *Calanus* spp. e desova de *C. glacialis*, só em T4 | Hirche et al. (1991), Figuras 6c, 6d e 7c | barras medidas em pixels e convertidas pelas marcas dos eixos (±1 ind. m⁻³ na Fig. 6c, ±3 na 6d, ±0,02 na 7c) |
 
 ### 2.4 Variáveis
 
@@ -117,6 +118,8 @@ A análise separou duas perguntas.
 - GLM Gama com ligação log, para valores positivos e assimétricos.
 - Curvas de saturação de Holling tipo III (a·Chl² / (K² + Chl²)) e tipo II (a·Chl / (K + Chl)), comparadas pelo AIC (as duas têm dois parâmetros e os mesmos dados). IC por bootstrap de 9.999 réplicas.
 - Teste de equivalência (TOST; Schuirmann 1987) para o efeito da temperatura que sobra depois de descontada a fisiologia, com margem igual ao próprio efeito fisiológico (±0,169 por °C em log natural).
+
+**Estágios em T4 (análise auxiliar).** Para as 18 estações de T4 com estágios publicados, comparamos estações com e sem desova pela diferença de médias, com p por permutação das etiquetas (9.999 sorteios), e calculamos a correlação de Spearman com a salinidade de 0–80 m. Esses testes não entram na correção de Holm.
 
 **Hipóteses, robustez e dependência espacial.** Os seis valores-p das hipóteses receberam a correção de Holm (1979). A análise de sensibilidade refez os resultados centrais mudando uma escolha de cada vez: o corte de desova, a seção retirada e a temperatura usada no potencial. A dependência espacial dos resíduos foi medida pelo I de Moran.
 
@@ -210,6 +213,16 @@ Depois de descontado o efeito fisiológico, a temperatura não teve efeito detec
 
 O modelo de Hirche & Kosobokova (2007), log(EPR + 1) ~ log(clorofila) + temperatura, explicou nos dados de 1988 quase o mesmo que no conjunto original (R² ajustado 0,44, contra 0,48). A semelhança esconde duas relações opostas. Em T4, só a temperatura teve efeito (0,21; IC 0,13–0,29). Nas seções inéditas, só a clorofila teve efeito (0,45; IC 0,18–0,72), e a temperatura mudou de sinal (−0,09; IC −0,31 a 0,14).
 
+### 3.9 Em T4, onde não houve desova havia fêmeas, mas não havia jovens
+
+Nas 8 estações de T4 sem desova, os copepoditos CI–CIII de *Calanus* spp. ficaram entre 0 e 9 ind. m⁻³; nas 10 com desova, entre 49 e 784 (P = 0,0002; Fig. 7a). Os jovens acompanharam a salinidade de 0–80 m (ρ de Spearman 0,84; P < 0,001; n = 17). As fêmeas não faltaram: a mediana foi de 10,9 ind. m⁻³ sem desova e de 11,5 com desova (P = 0,31), e o total de CIV, CV e fêmeas também não diferiu (P = 0,87). Sem desova, a população era dominada por CV, com fração de fêmeas de 0,11 contra 0,19, no limite da significância (P = 0,054; Fig. 7b).
+
+*C. glacialis* desovou em duas estações de Água Polar onde *C. finmarchicus* não desovou: 113 e 107, com 0,30 e 0,25 µg C fêmea⁻¹ dia⁻¹ (Fig. 7c). Só quatro experimentos foram feitos com *C. glacialis* (Hirche et al. 1991, p. 488), e a figura mostra dois valores. Por isso não há teste.
+
+![Figura 7](output/cap2a/figures/fig_c2a_13_estagios_glacialis.png)
+
+**Figura 7 | Onde *C. finmarchicus* não desovou, havia fêmeas, mas não havia jovens.** Seção T4, Estreito de Fram, junho de 1988; estágios e desova de *C. glacialis* lidos das Figuras 6c, 6d e 7c de Hirche et al. (1991). a, Copepoditos CI–CIII de *Calanus* spp. (todas as espécies; escala log) contra a salinidade de 0–80 m. b, Fração de fêmeas em CIV + CV + fêmeas de *C. finmarchicus*. a e b: n = 17 estações com CTD. c, Desova das duas espécies ao longo da seção, na unidade da Fig. 7c (carbono de ovos); estação sem barra de *C. glacialis* não significa produção zero.
+
 ---
 
 ## 4. Discussão
@@ -241,6 +254,10 @@ Três explicações foram propostas para esse padrão. Os dados enfraquecem duas
 **Momento da estação.** As seções foram feitas de sul para norte ao longo de três semanas, e a falta de desova aparece só nas duas mais tardias. Parte da falha pode ser fim do período reprodutivo: Hirche (1990) encontrou mais fêmeas esgotadas na Água Polar de junho de 1988 que na água atlântica de abril de 1989. Mas o efeito da salinidade não diminuiu com a data ou a seção no modelo, e embaralhar a salinidade dentro das seções nunca reproduziu o efeito observado. O momento da estação pode somar-se ao efeito da água, mas não o substitui.
 
 **Fêmeas trazidas de longe, ainda imaturas (hipótese).** A Água Polar mais doce do Estreito de Fram acabou de sair do Oceano Ártico, onde *C. finmarchicus* não completa o ciclo de vida (Hirche & Kosobokova 2007). Fêmeas trazidas nessa água teriam outra origem e outra história. Elas estariam ainda imaturas, ou com as gônadas reabsorvidas, e não desovariam mesmo com algum alimento. Mais ao sul, onde a Água Polar se mistura com a água atlântica de retorno, as fêmeas viriam de populações com outra história. Na região da Frente Polar do Mar de Barents, a população de *C. finmarchicus* se desenvolveu mais tarde, e a desova não acompanhou a floração (Melle & Skjoldal 1998). Só as fêmeas no último estágio de maturação desovam nas 24 h seguintes à coleta (Niehoff & Hirche 1996). Por isso uma incubação de 24 h registra "sem desova" para uma população imatura. A salinidade, nesse quadro, seria um traçador da origem das fêmeas. Esta é a explicação mais coerente com os dados, mas **não foi testada**: o conjunto não tem estágio de maturação das gônadas.
+
+**O que os estágios de T4 acrescentam.** Três observações das figuras de Hirche et al. (1991) vão na direção prevista por essa hipótese. Primeiro, a espécie estava presente: nas estações sem desova havia tantas fêmeas quanto nas com desova. A falha foi de reprodução, não de ausência. Segundo, quase não havia copepoditos jovens na água mais doce. Como CI–CIII nascem de desovas das semanas anteriores, a falha não foi um acaso da incubação de 24 h; ela já durava semanas. Terceiro, a população da água mais doce era dominada por CV, com menos fêmeas, como numa população atrasada, embora essa diferença fique no limite da significância. Uma ressalva: os CI–CIII da figura juntam as espécies de *Calanus*. A falta de jovens vale para o gênero, não só para *C. finmarchicus*.
+
+A desova de *C. glacialis* nas estações 113 e 107 pesa contra a fome como causa única. As duas espécies estavam na mesma água, com o mesmo alimento, e só a espécie ártica desovou. O argumento tem dois limites. São só duas estações. E *C. glacialis* pode desovar usando reservas de lipídios, sem depender do alimento do momento (Hirche et al. 1991; Hirche & Kattner 1993), de modo que sua desova não prova que o alimento bastava para *C. finmarchicus*. O que ela mostra é que a Água Polar daquele momento não impedia a reprodução de um copépode adaptado a ela.
 
 ### 4.4 Por que as fêmeas ficam em um terço do potencial
 
@@ -277,7 +294,8 @@ Nem todas as conclusões têm o mesmo apoio. A tabela separa o que os dados most
 | A regra vale em outro ano | mesma direção e fronteira parecida em 1987; P = 0,040, Holm P = 0,12; só 3 estações sem desova com CTD | **baixa a moderada** |
 | Onde desovam, as fêmeas usam cerca de um terço do potencial, e a fração cresce com o alimento | GLM Gama (Holm P = 0,008); teto estável entre 0,30 e 0,41 na sensibilidade | **alta** |
 | A temperatura age só pela fisiologia | sem efeito detectável, mas o teste de equivalência não rejeita | **inconclusiva** |
-| As fêmeas da água mais doce não desovam por estarem imaturas | coerente com a literatura; nenhuma medida de gônadas | **hipótese, não testada** |
+| Onde não houve desova, havia fêmeas, mas a reprodução já falhava havia semanas (T4) | fêmeas em número igual; CI–CIII quase ausentes (P = 0,0002; ρ = 0,84 com a salinidade); valores lidos de figura, só T4, CI–CIII de todas as espécies | **moderada** |
+| As fêmeas da água mais doce não desovam por estarem imaturas | coerente com a literatura, com a falta de jovens e com a desova de *C. glacialis* na mesma água; nenhuma medida de gônadas | **hipótese, não testada** |
 
 ---
 
@@ -293,6 +311,7 @@ Duas ressalvas limitam o quanto se pode afirmar. A explicação proposta, de que
 | **Data, latitude e seção confundidas.** O cruzeiro de 1988 foi para o norte ao longo do mês, e a falha aparece só nas seções finais. | O efeito da salinidade se mantém dentro das seções, mas um efeito adicional do momento da estação não pode ser excluído. | Repetir as mesmas seções em datas diferentes, ou percorrê-las em ordem inversa. |
 | **Poucas estações sem desova em 1988.** São 12, em duas seções; sem T4 restam 4. | Os intervalos dos efeitos sobre a ocorrência são largos. | Mais estações na Água Polar mais doce, onde a falha acontece. |
 | **Dependência espacial.** I de Moran 0,13 (P = 0,036). | Os valores-p da ocorrência são otimistas. | A validação cruzada por seção já contorna o problema. Com mais dados, usar modelos com efeito espacial explícito (Dormann et al. 2007). |
+| **Estágios só em T4, lidos de figura.** Os estágios e a desova de *C. glacialis* vêm das Figuras 6 e 7c de Hirche et al. (1991); os CI–CIII juntam as espécies de *Calanus*, e *C. glacialis* tem só duas estações com valor. | Não se sabe se o padrão se repete em T1–T3, nem se os jovens ausentes eram de *C. finmarchicus*. | Pedir a H.-J. Hirche as contagens de estágios por espécie de todas as seções. O relatório registra que foram amostradas em todas as estações (Spindler 1989). |
 | **Identidade da espécie.** *C. finmarchicus* e *C. glacialis* se confundem pelo tamanho (Choquet et al. 2017). | Na Água Polar, parte das fêmeas incubadas pode ter sido de *C. glacialis*, que tem outro calendário reprodutivo. | Identificação genética de uma amostra das fêmeas incubadas, em material preservado ou em campanhas novas. |
 | **Escala da clorofila.** A clorofila da planilha é 1,45 vez menor que a publicada para T4, e a profundidade de integração não está documentada. | Limiares de clorofila não se comparam diretamente entre fontes. | Consultar H.-J. Hirche sobre o método. O limiar foi testado nas duas escalas, com o mesmo resultado. |
 | **Potencial fisiológico.** EPRmax(T) vem de fêmeas de laboratório entre −1,5 e 8 °C (Hirche et al. 1997). | Fêmeas do campo podem ter outro tamanho e outra história. | Medir o comprimento do prossomo das fêmeas incubadas e ajustar o potencial pelo tamanho (Bunker & Hirst 2004). |
@@ -309,7 +328,8 @@ Duas ressalvas limitam o quanto se pode afirmar. A explicação proposta, de que
 5. Em 1987, o modelo de 1988 reduziu à metade o erro de previsão, com a fronteira de 50% quase no mesmo lugar. A confirmação vai na mesma direção, mas ainda é fraca estatisticamente.
 6. Onde houve desova, a produção cresceu com a clorofila e saturou em cerca de um terço do máximo fisiológico. Descontada a fisiologia, a temperatura não teve efeito detectável.
 7. A reprodução de *C. finmarchicus* na margem do Ártico tem dois níveis de controle: a água decide se a desova acontece, e o alimento regula quanto, bem abaixo do potencial.
-8. A explicação mais coerente é que as fêmeas da água mais doce vêm de longe e ainda estão imaturas. É uma hipótese: testá-la exige a maturação das gônadas, que pode vir das amostras preservadas da própria expedição.
+8. No Estreito de Fram, onde a desova falhou havia fêmeas, mas quase nenhum copepodito jovem, e *C. glacialis* desovou em duas dessas estações. A falha durava semanas e era da espécie, não da ausência de fêmeas.
+9. A explicação mais coerente é que as fêmeas da água mais doce vêm de longe e ainda estão imaturas. É uma hipótese: testá-la exige a maturação das gônadas, que pode vir das amostras preservadas da própria expedição.
 
 ---
 
@@ -329,6 +349,7 @@ Norma ABNT NBR 6023:2018. † = usada a partir do resumo; conferir no texto comp
 - HIRCHE, H.-J. Egg production of *Calanus finmarchicus* at low temperature. **Marine Biology**, v. 106, n. 1, p. 53-58, 1990. DOI: 10.1007/BF02114674.
 - HIRCHE, H.-J. *et al*. Plankton distribution and the impact of copepod grazing on primary production in Fram Strait, Greenland Sea. **Journal of Marine Systems**, v. 2, n. 3-4, p. 477-494, 1991. DOI: 10.1016/0924-7963(91)90048-Y.
 - HIRCHE, H.-J.; BOHRER, R. N. Reproduction of the Arctic copepod *Calanus glacialis* in Fram Strait. **Marine Biology**, v. 94, n. 1, p. 11-17, 1987. DOI: 10.1007/BF00392894.
+- HIRCHE, H.-J.; KATTNER, G. Egg production and lipid content of *Calanus glacialis* in spring: indication of a food-dependent and food-independent reproductive mode. **Marine Biology**, v. 117, n. 4, p. 615-622, 1993. DOI: 10.1007/BF00349773.
 - HIRCHE, H.-J.; KOSOBOKOVA, K. Distribution of *Calanus finmarchicus* in the northern North Atlantic and Arctic Ocean: expatriation and potential colonization. **Deep Sea Research Part II**, v. 54, n. 23-26, p. 2729-2747, 2007. DOI: 10.1016/j.dsr2.2007.08.006.
 - HIRCHE, H.-J.; MEYER, U.; NIEHOFF, B. Egg production of *Calanus finmarchicus*: effect of temperature, food and season. **Marine Biology**, v. 127, n. 4, p. 609-620, 1997. DOI: 10.1007/s002270050051.
 - HOLM, S. A simple sequentially rejective multiple test procedure. **Scandinavian Journal of Statistics**, v. 6, n. 2, p. 65-70, 1979.

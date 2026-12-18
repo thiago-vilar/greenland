@@ -42,6 +42,25 @@ Leitura da Figura 7c de Hirche et al. (1991, p. 488), com produção de ovos e c
 - **Escala confirmada pelo texto:** a maior taxa equivale a 37% do máximo de 24,4 ovos fêmea⁻¹ d⁻¹, ou cerca de 9,0 ovos (Hirche et al. 1991, p. 489). No `ARKV.csv`, a maior taxa de T4 é 8,91.
 - **Clorofila:** a da figura é 1,1 a 1,7 vez a do `ARKV.csv`, com a maior diferença onde a clorofila é baixa. Isso indica uma integração mais profunda na figura. A profundidade de integração da clorofila do `ARKV.csv` não está documentada nas fontes consultadas.
 
+## `hirche1991_fig6_estagios.csv`
+
+Leitura das Figuras 6c e 6d de Hirche et al. (1991, p. 487): abundância dos estágios de *C. finmarchicus* e dos copepoditos jovens de *Calanus* spp. nas 18 estações da seção T4 (a estação 98 não está na figura). Usada no passo 13 do Capítulo 2a.
+
+| Coluna | Significado |
+|---|---|
+| `station` | número da estação |
+| `cf_female`, `cf_cv`, `cf_civ` | fêmeas, copepoditos V e IV de *C. finmarchicus* (ind. m⁻³, Fig. 6c) |
+| `calanus_ci_ciii` | copepoditos I a III de *Calanus* spp., as espécies juntas (ind. m⁻³, Fig. 6d) |
+| `note` | leitura imprecisa ou barras lidas juntas |
+
+**Como foi feita:** página renderizada a 300 dpi; a altura de cada barra foi medida em pixels e convertida pelas marcas do eixo y. Precisão de cerca de ±1 ind. m⁻³ na Fig. 6c e ±3 na Fig. 6d. Nas estações 111 e 107 a barra de CI–CIII é visível, mas menor que 10; nas demais estações de 107 a 114 não há barra (registradas como 0). O programa está em `transcricao/digitaliza_hirche1991_fig6_fig7c.py`; foi rodado uma vez e não faz parte da análise em R.
+
+**Ressalva:** a Fig. 6d não separa as espécies. CI–CIII inclui *C. finmarchicus*, *C. glacialis* e *C. hyperboreus*.
+
+## `hirche1991_fig7c_glacialis.csv`
+
+Barras de *C. glacialis* da Figura 7c de Hirche et al. (1991, p. 488), na mesma unidade de `epr_fig7c` (carbono de ovos). Só as estações 113 e 107 têm barra. O texto diz que só quatro experimentos foram feitos com *C. glacialis*, por falta de fêmeas; por isso estação sem barra não quer dizer produção zero. O carbono de um ovo de *C. glacialis* não está no artigo, e os valores não foram convertidos em ovos.
+
 ## `constantes_literatura.csv`
 
 Valores fixados pela literatura antes da análise, usados como referência externa nas hipóteses (por exemplo, o efeito fisiológico máximo da temperatura de Hirche et al. 1997). A coluna `how_checked` diz como cada valor foi conferido; `used_in` diz qual script o usa.
